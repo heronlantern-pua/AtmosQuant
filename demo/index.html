@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtmosQuant · ETF research replay</title>
+<link rel="icon" href="atmosquant-192.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="normalize.js"></script>
+<script defer src="quant.js"></script>
+<script defer src="panels.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="atmosquant-192.png" alt="">AtmosQuant</div>
+  <nav><a href="https://btbuweather.com/carbon#lab">Live Quant Lab</a><a href="https://btbuweather.com/carbon#test">Live backtest</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><div class="kicker">SHENZHEN &nbsp; / &nbsp; ETF 516160 &nbsp; / &nbsp; HISTORICAL REPLAY</div>
+  <h1>Weather signals and ETF returns</h1>
+  <p>Change the entry rule and compare the strategy with a portfolio that holds the same average ETF weight.</p></div>
+ </div>
+ <div class="grid">
+  <aside class="card">
+   <div class="bar"><h2>Experiment</h2><button id="reset">Reset</button></div>
+   <fieldset><legend>Sample ending in 2026</legend><div class="switch">
+   <button id="first" aria-pressed="true">11 Dec</button><button id="last" aria-pressed="false">17 Dec</button></div></fieldset>
+   <label for="cut">Entry threshold <output id="cutVal"></output></label><input type="range" id="cut" min="-400" max="400" step="5" value="0">
+   <label for="fee">Fee per side <output id="feeVal"></output></label><input type="range" id="fee" min="0" max="50" value="8">
+   <p class="note">100 bp = 1%. Hold the ETF when the forecast exceeds the threshold. Otherwise hold cash at zero interest.</p>
+   <hr>
+   <h3>Model inputs</h3><p class="note">Mean temperature, maximum wind speed and shortwave radiation, lagged by two trading sessions.</p>
+   <button id="download">Download trade ledger</button>
+  </aside>
+  <section class="card panel">
+   <div class="bar"><h2>Strategy performance</h2><span id="period"></span></div>
+   <div id="metrics" aria-live="polite"></div>
+   <div class="legend"><span>Strategy, net</span><span>Buy and hold, gross</span><span>Matched weight, gross</span></div>
+   <svg id="plot" viewBox="0 0 720 245" role="img" aria-label="Cumulative value starting at 1"></svg>
+   <div id="finding"></div>
+   <p class="note">The matched weight uses realised exposure over the full test period. It is a retrospective comparison. The chart includes costs only for the strategy.</p>
+  </section>
+ </div>
+ <section class="card fixed"><h2>Forecast validation</h2>
+ <p id="validation"></p><p class="note">Validation holds the training coefficients fixed. The trading strategy refits each day. A negative R² means the fixed model had more squared error than the retrospective mean of the test sample.</p>
+ <details><summary>Inspect the daily decisions</summary><div class="scroll"><table><thead><tr><th>Weather date</th><th>Entry</th><th>Return date</th><th>Fixed model</th><th>Refitted model</th><th>Invested</th><th>ETF return</th><th>Net return</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
+ </section>
+ <footer>AtmosQuant &nbsp;·&nbsp; Fixed research samples &nbsp;·&nbsp; Open-Meteo and Tencent Finance via the project archive &nbsp;·&nbsp; For research only</footer>
+</main>
+</body></html>
