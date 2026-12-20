@@ -13,7 +13,7 @@ The primary question is whether lagged Shenzhen weather reduces forecast error o
 | 2023 | 242 | 1.48891 | 1.49619 | 1.49583 | +0.00692 |
 | 2024 | 242 | 2.16599 | 2.15982 | 2.16808 | +0.00209 |
 | 2025 | 243 | 1.79470 | 1.79540 | 1.79501 | +0.00031 |
-| Jan–Nov 2026 | 219 | 1.95400 | 1.96191 | 1.96417 | +0.01017 |
+| Jan–Nov 2026 | 219 | 1.95400 | 1.96191 | 1.96417 | +0.01018 |
 | All dates | 946 | 1.86508 | 1.86683 | 1.86966 | +0.00458 |
 
 The joint model's error was slightly higher in every test year. A paired 20-session circular block bootstrap gives a 95% interval of **−0.00631 to +0.01610 pp** for the pooled difference. With weather delayed 14 days the difference was +0.01118 pp [ +0.00181, +0.02121 ]. A constant training-mean forecast had RMSE of 1.86292 pp. These results provide little support for incremental forecast value.
@@ -55,6 +55,6 @@ For each test month, `train_end` is the final training label and `first_trade` i
 
 ## Sources and limits
 
-- [SSE listing notice](https://www.sse.com.cn/disclosure/announcement/listing/c/c_20210203_5316830.shtml) identifies the first trading day. [Tencent Finance](https://gu.qq.com/sh516160) supplies the `qfqday` adjusted close series. This choice accommodates the large change in share units in September 2024. The third download includes December 2026, which is excluded before feature engineering. The archived December exercise used unadjusted observations on a shorter window. Both projects retain that original study.
+- [SSE listing notice](https://www.sse.com.cn/disclosure/announcement/listing/c/c_20210203_5316830.shtml) identifies the first trading day. [Tencent Finance](https://gu.qq.com/sh516160) supplies the `qfqday` adjusted close series. This choice accommodates the large change in share units in September 2024. The third download includes December 2026, which is excluded before feature engineering. The archived December exercise used unadjusted observations on a shorter window. The main repository retains the original study.
 - [Open-Meteo](https://open-meteo.com/) provides 2,160 daily ERA5 observations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The request is for 22.54° N, 114.06° E, Asia/Shanghai. The returned cell is 22.50° N, 114.00° E. Inputs are mean temperature at 2 m (°C), maximum wind speed at 10 m (m/s) and total shortwave radiation (MJ/m²). The transformation selects lagged observations and standardizes within training fits. The free API is intended for non-commercial use.
 - No raw vendor files or individual account information are included. One city's weather is a weak proxy for a geographically dispersed fund. The test concerns one security selected for this project, and the recent period overlaps previously inspected dates. It is neither a prospective trial nor evidence of a tradable strategy.

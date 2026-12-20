@@ -1,16 +1,43 @@
-# AtmosQuant · 12 full-page screenshots
+# AtmosQuant · 16 full-page screenshots
 
 [Dashboard](https://heronlantern-pua.github.io/AtmosQuant/) · [Methods](METHODS.md) · [中文说明](README.zh-CN.md) · [Back to the project](../README.md)
 
-Captured on **20 December 2026**. Select any image to inspect the original file. The public dashboard starts at 1,000 paths per case. To reproduce screens 03–05 choose **10,000 paths** and **Run five seeds** on the power tab before opening the budget and brief.
+Captured on **20 December 2026**. Select any image to inspect the original file. Screens 01–12 document the earlier dashboard and live website. Screens 13–16 cover the new historical replays. The public dashboard starts at 1,000 paths per case. To reproduce screens 03–05 choose **10,000 paths** and **Run five seeds** on the power tab before opening the budget and brief.
 
 | Views | What to compare |
 | --- | --- |
+| [13–16 · Historical studies](#historical-studies) | 946 ETF sessions and 1,461 procurement days in English and Chinese |
 | [01–06 · Weather and finance](#weather-and-finance) | Weather, 24 hourly rows, two limits, five runs and the 23-date historical ledger |
 | [07–08 · Companion dashboard](#companion-dashboard) | A 20 MW reference run in both languages |
 | [09–12 · Original website](#original-website) | Newer rolling sample, 22-date ledger, company heatmap and Beijing option |
 
-图中保留了页面底部和明细。原站的行情已更新到 12 月 18 日，仓库中的两份固定样本分别截至 12 月 11 日和 17 日。请按日期区分这三次结果。
+新增的四张长图分别展示 47 期 ETF 检验和 48 个月电力风控回放。前 12 张保留新增入口前的页面记录。原站的行情已更新到 12 月 18 日，仓库中的两份固定样本分别截至 12 月 11 日和 17 日。请按日期区分这三次结果。
+
+## Historical studies
+
+### 13 · [ETF study in English](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en)
+
+The [longer study](LONG-RUN.md) scores the same 946 dates under each model. This view uses a seven-day publication lag and 8 bp per side.
+
+[![ETF forecast errors, wealth and costs, 1348 × 1369 pixels](images/etf-history-en.jpg)](images/etf-history-en.jpg)
+
+### 14 · [深圳气象与新能源 ETF](https://heronlantern-pua.github.io/AtmosQuant/history.html)
+
+47 个按月测试窗口覆盖 2023 年 1 月至 2026 年 11 月。拖动月份滑块可对照各模型与买入持有的累计净收益。
+
+[![ETF 按年比较、成本和区间估计，1348 × 1306 像素](images/etf-history-zh.jpg)](images/etf-history-zh.jpg)
+
+### 15 · [Electricity and carbon in English](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en)
+
+In the [DK1 portfolio](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md), the 360-day reserve was exceeded 193 times. The dashed line marks the nominal 5% rate.
+
+[![Historical power reserve and emissions, 1348 × 1354 pixels](https://raw.githubusercontent.com/heronlantern-pua/AtmosQuant-Risk/d5426e1e569754a2f979a4093a74321dd1718e3d/docs/history-en.jpg)](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/d5426e1e569754a2f979a4093a74321dd1718e3d/docs/history-en.jpg)
+
+### 16 · [电价风险与购电排放](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html)
+
+电网观测与假设采购组合分开说明。2021–2024 年共 1,461 个测试日，其中 1,459 天具有完整的碳排放因子。
+
+[![风险线、移峰成本和低风分组，1363 × 1311 像素](https://raw.githubusercontent.com/heronlantern-pua/AtmosQuant-Risk/d5426e1e569754a2f979a4093a74321dd1718e3d/docs/history-zh.jpg)](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/d5426e1e569754a2f979a4093a74321dd1718e3d/docs/history-zh.jpg)
 
 ## Weather and finance
 

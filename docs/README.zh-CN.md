@@ -1,5 +1,19 @@
 # 天象量化 AtmosQuant
 
+## 长期历史研究
+
+[深圳气象与 ETF](https://heronlantern-pua.github.io/AtmosQuant/history.html) · [电力与碳排放](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html) · [逐月数据](months.csv)
+
+从 2021 年 2 月 4 日至 2026 年 11 月 30 日，共有 1,408 个交易日收盘价。2023 年起每月重估参数，按顺序预测 946 个样本外收益。加入天气后，均方根误差从 1.86508 增至 1.86966 个百分点。差值的 95% 区间跨过零。单边收费 8 个基点时，联合模型累计亏损 51.08%，同期买入持有亏损 40.06%。
+
+网页可切换入场前 7 天或 14 天的气象记录，比较单边 0、8、20 个基点的交易费用。每一笔预测只使用训练截止日及以前的标签。数据可能事后修订，这项回溯研究无法证明实盘效果。详细日期和统计方法见[研究记录](LONG-RUN.md)。
+
+[![946 个交易日的样本外检验](images/etf-history-zh.jpg)](images/etf-history-zh.jpg)
+
+首次在项目根目录运行 `python -m pip install -r requirements.txt`，再运行 `python -m atmosquant.walkforward --fetch --check`。原始响应保存在本地，逐日预测与交易账本保存在 `results/history`。第二次可用 `python -m atmosquant.walkforward --out results/cached --check` 离线复核。
+
+## 原有短样本与单日模拟
+
 [在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [12 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
 
 深圳的天气曲线能回答两类问题。对售电公司来说，中午的日照关系到要补买多少电。对持有新能源 ETF 的投资者来说，一座城市的天气能否帮助判断基金涨跌，需要另外检验。这里用一个模拟用电日和两份历史行情分别做这两项研究。
