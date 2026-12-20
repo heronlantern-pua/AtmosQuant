@@ -1,5 +1,7 @@
 # Research design and implementation
 
+See the [47-month walk-forward study](LONG-RUN.md) for the longer evaluation with an explicit weather delay. The original two-window design below is preserved for comparison.
+
 [Overview](../README.md) · [Screens](GALLERY.md) · [Test record](VERIFICATION.md)
 
 ## Question and design

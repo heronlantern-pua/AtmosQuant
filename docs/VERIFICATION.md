@@ -1,5 +1,14 @@
 # Verification record
 
+## 20 December 2026 · Long-history checks
+
+- Fresh downloads and cached runs reproduced the published input fingerprints and aggregate statistics for [Shenzhen](LONG-RUN.md) and [western Denmark](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md). The 98 closing prices overlapping the December project snapshot matched. This overlap is a consistency check on one source.
+- A separate unscaled regression with an explicit intercept reproduced 7,568 forecasts across both delays within 1e−11 in decimal return units. Independent position accounting matched all ten terminal wealth values.
+- A separate vectorized settlement calculation matched both daily schedules, carbon availability, both reserve windows and tail costs to rounding for all 1,461 DK1 dates.
+- The regular tests check aggregate tables offline. Network requests require `--fetch`. The new reports contain embedded copies of their JSON summaries. Tests compare them with the source files. The two data sets are not joined.
+
+Historical checks below refer to earlier revisions.
+
 ## 20 December 2026 · Integrated dashboard
 
 Local versions were Python 3.12.16, NumPy 2.3.5 and Node.js 24.24.0. The [setup guide](../INTEGRATION.md) includes the two extra comparisons that require the companion repository.
