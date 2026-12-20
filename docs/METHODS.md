@@ -31,6 +31,23 @@ For return date T, the regressors are measured at T−2. The target is close(T) 
 
 The December 11 sample illustrates the distinction. The model identified the correct direction on 15 of 22 dates, yet its R² was −0.8553. The second sample overlaps substantially with the first, so it illustrates sensitivity to dates and does not provide an independent replication.
 
+## How much does weather add?
+
+A 68.2% hit rate looks different once the comparison is explicit. Down days outnumbered up days in training in both windows. Repeating “down” scored 15/22 and 13/23. The weather model scored 15/22 and 12/23.
+
+The [Python comparison](../atmosquant/benchmarks.py) fits once per window. The mean and weather models use the full training split. To isolate the marginal contribution of weather, start a second pair of fits on the third training row, the first with a T−2 return in the file. Both regressions include an intercept. Each uses the same 32 or 33 training labels, one gap and the original 22 or 23 test labels. The lagged input updates as past returns become available. The fitted coefficients stay fixed.
+
+| Forecast | RMSE through 11 Dec (pp) | RMSE through 17 Dec (pp) | Correct signs on the later dates |
+| --- | ---: | ---: | ---: |
+| Training mean | 2.303 | 2.213 | 13/23 |
+| Three weather variables | 3.125 | 2.996 | 12/23 |
+| Return at T−2 | 2.206 | 2.126 | 14/23 |
+| Return at T−2 plus weather | 3.192 | 2.831 | 10/23 |
+
+**One observation.** The [later file](../data/shenzhen_1217.csv) starts testing on Tuesday 17 November. The model can use Friday 13 November’s weather and the return ending that Friday (−2.483%). The execution time is the close on Monday 16 November. Tuesday’s realised return was −1.189%. The lag-only fit predicted −0.214%. Adding weather moved it just above zero, to +0.007%. Neither fit used Monday’s closing return as a predictor.
+
+Across each window the extra variables increased squared error. Nineteen dates occur in both test sets. The [comparison to six decimals](benchmarks.csv) and the short samples support a descriptive check only. The benchmark forecasts above do not drive the trading ledger.
+
 ## Decision rule and execution
 
 For every T in the test period, refit the regression with targets through T−2. At the T−1 close, invest fully if the predicted return exceeds the chosen threshold. Hold zero-yielding cash otherwise. A failed expanding fit produces no position. Charge the fee on each change of exposure and liquidate any remaining position at the last close.
@@ -54,8 +71,10 @@ The full-exposure benchmark compounds all daily ETF returns. A second portfolio 
 
 I worked on the mini program’s pages, weather curves and interactive charts. I connected heatmap selections to matching dates and sample sizes, aligned weather observations with trading sessions and helped model and backtest the ETF. I also worked on the carbon purchase calculator and its alert display. Comparing forecast errors with individual trading decisions showed me why an interface should expose the assumptions behind its summary metrics.
 
-A useful next study would compare a price-only model with the same model augmented by weather. I would use point-in-time weather releases, operating-site exposures weighted by the ETF holdings and longer non-overlapping evaluation windows. The current comparison cannot identify a causal effect of weather.
+The public replication, integration with the power model, tests and documentation were developed with AI assistance. The [17 December report](AtmosQuant_Project_Summary.pdf) predates the paired regressions above.
+
+A stronger test would use weather releases archived at decision time and weight operating sites by the fund’s holdings. Freeze the model and threshold before collecting a longer, non-overlapping set of observations. The current comparison cannot identify a causal effect of weather.
 
 ## Version boundaries
 
-V1.0 labels this public research edition and the application documentation. The original carbon module and the website inspected on 17 December display V2.0. The browser kernels are adapted from that module. No production deployment is implied by the research release. The English replay and Python replication package are additions to the public edition. The screenshots come from the live platform.
+V1.0 identifies the public research edition and the earlier application documentation. The live carbon module displays V2.0 and rolls its sample forward. The [20 December screenshots](GALLERY.md) show a later ETF window ending 18 December. Even when two samples have the same row count, check the endpoint before comparing their results.

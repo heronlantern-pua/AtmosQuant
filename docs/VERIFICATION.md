@@ -1,5 +1,21 @@
 # Verification record
 
+## 20 December 2026 · Integrated dashboard
+
+Local versions were Python 3.12.16, NumPy 2.3.5 and Node.js 24.24.0. The [setup guide](../INTEGRATION.md) includes the two extra comparisons that require the companion repository.
+
+| Check | Observed result |
+| --- | --- |
+| Python | 14 tests passed in AtmosQuant and 31 in AtmosQuant-Risk. The two new tables can be regenerated from their bundled inputs. |
+| JavaScript | 22 checks run with the main repository alone. With `AQ_COMPARE` and `AQ_STABILITY` set, all 24 passed locally. |
+| Browser export | After the 21 MW shifted run at 10,000 paths, the five CSV rows and the JSON `seedReview` agreed with [the Python table](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/stability.csv) on ES95, P95, cost headroom and pass status. Moving to 22 MW changed 4/5 to 5/5. |
+| ETF export | All four fixed forecasts in the downloaded brief matched the later row of [benchmarks.csv](benchmarks.csv) on sign counts and RMSE to six decimals. The ledger contained 23 dates. |
+| Full pages | The [gallery](GALLERY.md) includes the 24 procurement hours, all 23 archived ledger dates and all 22 dates in the newer website backtest. The source heatmap shows a row of missing entries. |
+
+GitHub runs the [main checks](https://github.com/heronlantern-pua/AtmosQuant/actions/workflows/research.yml) and [risk checks](https://github.com/heronlantern-pua/AtmosQuant-Risk/actions/workflows/checks.yml) separately. The two cross-repository tests above run when the comparison files are supplied locally.
+
+## 17 December 2026 · Original ETF replication
+
 Local checks on 17 December 2026 used Python 3.12, NumPy 2.3.5 and Node.js 24. The GitHub workflow runs separately after publication.
 
 | Check | Observed result |
@@ -15,6 +31,14 @@ For both original exports the verifier also compared forecasts, daily net return
 
 ## Recheck the release
 
-Run the Python and Node commands in the [README](../README.md). Compare the two sets of headline figures, then switch between the same windows in the English replay. For a fresh export, keep the downloaded JSON outside Git and run the snapshot command. The verifier compares to the values inside that export.
+Run the commands in the [README](../README.md). Compare both windows in the [offline replay](../demo/index.html).
+
+For a new snapshot, open the [original backtest](https://btbuweather.com/carbon#test) and select 深圳市 and 新能源 ETF (516160). Choose all three daily weather factors, 60 sessions, 60% training, a zero threshold, an 8 bp charge per side and a 2% annual reference rate. Use **导出报告** followed by **下载研究快照 JSON**. Keep the file outside Git.
+
+```sh
+python -m atmosquant --snapshot /path/to/export.json --out results/verification
+```
+
+The verifier compares against that export’s own dates, positions and returns. Supply matching `--fee`, `--threshold` and `--rf` if the rates change.
 
 The regression checks test numerical consistency and timing. They cannot establish that a feed was available at a historical decision time or that a signal will be profitable.

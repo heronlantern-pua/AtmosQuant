@@ -1,28 +1,39 @@
-# AtmosQuant 天象量化
+# 天象量化 AtmosQuant
 
-[在线量化实验室](https://btbuweather.com/carbon#lab) · [策略回测](https://btbuweather.com/carbon#test) · [英文摘要](AtmosQuant_Project_Summary.pdf) · [原站截图](GALLERY.md)
+[在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [12 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
 
-项目研究气象信息能否改善新能源 ETF 的持仓决策。现有网站用 Python 提供数据服务，在浏览器端计算模型。公开研究版增加了可独立复算的 Python 程序和两组固定样本，保留了原项目的前端量化计算模块。公开研究版和申请材料使用 V1.0，2026 年 12 月 17 日实测的线上模块标注为 V2.0。
+深圳的天气曲线能回答两类问题。对售电公司来说，中午的日照关系到要补买多少电。对持有新能源 ETF 的投资者来说，一座城市的天气能否帮助判断基金涨跌，需要另外检验。这里用一个模拟用电日和两份历史行情分别做这两项研究。
 
-## 体验与运行
+[![深圳合成样例的气温曲线和三个研究入口](images/weather-zh.jpg)](images/weather-zh.jpg)
 
-下载并完整解压，在浏览器打开 `demo/index.html`。可切换 12 月 11 日和 17 日两个样本窗口，调整入场阈值或单边费用，并下载逐日交易明细。网页直接运行，不需要安装软件包。
+## 把晚高峰的用电挪到中午，能省多少钱？
 
-安装 Python 3.10 或更高版本后，在仓库根目录执行以下命令。
+假设用户同意把 12 MWh 用电移到中午，售电公司支付 960 元补偿。在 20 MW 价格保护下，基准天气里预计能省约 1,310 元。如果遇到高温、低风、弱光，中午的光伏出力下降，同一安排反而让最贵的 5% 模拟日平均多花约 1,365 元。两笔账都已计入补偿。
+
+打开[电力风控](https://heronlantern-pua.github.io/AtmosQuant/#risk?case=joint&mw=21&plan=shifted&lang=zh)，选择 **10,000 条路径**，点击 **复算 5 组**。每组都检查五种天气下的成本和碳预算。21 MW 有四组通过，另一组的尾部成本超出 30 万元限额 710.55 元。拖到 22 MW，五组都通过。换随机数是为了看模拟误差有多大，五次通过不能换算成实际履约概率。
+
+在[碳预算与 ESG](https://heronlantern-pua.github.io/AtmosQuant/#esg?case=joint&mw=21&plan=shifted&lang=zh)页，单独改保护容量，排放量保持不变。切换用电计划，补电时段和排放才会改变。页面还会核对用户授权、受保护负荷和全天电量。这里的排放只覆盖新增购电，无法据此认定企业实现了碳中和。
+
+## 天气能改善新能源 ETF 的收益预测吗？
+
+[量化研究](https://heronlantern-pua.github.io/AtmosQuant/#etf?case=calm&lang=zh)用深圳气象数据和 516160 的历史收益回答这个问题。第一段样本里，天气模型猜对了 22 天中的 15 天。训练期里下跌更常见，如果每天都猜跌，恰好也能猜对 15 天。
+
+| 样本截至 | 只用滞后收益的预测误差 | 再加气温、风速和辐照 | 误差增加 |
+| --- | ---: | ---: | ---: |
+| 2026 年 12 月 11 日 | 2.206 | 3.192 | 0.986 |
+| 2026 年 12 月 17 日 | 2.126 | 2.831 | 0.705 |
+
+表中使用相同日期比较均方根误差，单位为百分点。两个测试期有 19 天重叠。逐日重新拟合后，第二段样本只持仓 6 天。策略费前亏损 3.16%，按事后平均仓位每天持有 6/23 份额的组合亏损 1.16%。这解释了为什么仅和满仓亏损 4.75% 相比，容易高估择时表现。
+
+## 本地复核
+
+解压后可直接打开 [index.html](../index.html)。如需切换两段历史样本，打开 [demo/index.html](../demo/index.html)。在仓库根目录用 Python 3.12 运行下列命令。
 
 ```sh
 python -m pip install -r requirements.txt
-python -m atmosquant
+python -m atmosquant.benchmarks
 python -m atmosquant --dec17 --out results/later
 python -m unittest discover -s tests -v
 ```
 
-默认生成 `results/summary.json` 与 `results/trades.csv`。摘要包含 ETF、天气期权与碳采购情景。收益率按小数记录，均方根误差和择时差异以百分点记录。
-
-在原站选择深圳市、新能源 ETF、60 期、训练比例 60%、当天均温、最大风速和短波辐射，保持入场阈值 0、单边成本 8 基点和无风险年利率 2%。从策略回测页的“导出报告”下载研究快照 JSON，再将文件路径传给 `python -m atmosquant --snapshot 文件路径.json`。程序会核对网站信号、仓位、净值与绩效指标。
-
-## 如何判断结果
-
-两个样本窗口高度重叠。固定模型对方向的判断从 15/22 变为 12/23，两个窗口的样本外 R² 都为负。逐日重新拟合后，策略相对全仓基准少亏，但其平均仓位较低。与相同平均仓位的组合比较，两个窗口的费前收益分别落后约 0.78 和 2.00 个百分点。固定仓位由事后持仓占比确定，不能当作事前可知的策略参数。
-
-仓库未包含生产系统账号、数据库、完整原始行情或软件著作权申请文件。模型用于研究展示。详细假设、个人分工及局限见[研究说明](METHODS.md)。
+逐日账本位于 `results/later/trades.csv`。另见[模型、数据和分工](METHODS.md)、[测试记录](VERIFICATION.md)和[原站](https://btbuweather.com/carbon#lab)。原站滚动更新，图集标明了截图时的样本日期。公开版默认使用固定数据，不执行下单或调度。

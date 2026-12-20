@@ -1,0 +1,3 @@
+through,train,test,overlap,training_direction,majority_hits,mean_hits,mean_rmse_pp,weather_hits,weather_rmse_pp,lag_hits,lag_rmse_pp,lag_weather_hits,lag_weather_rmse_pp
+2026-12-11,34,22,19,-1,15,15,2.302654,15,3.12479,18,2.205758,15,3.191662
+2026-12-17,35,23,19,-1,13,13,2.21263,12,2.995967,14,2.125601,10,2.830793
