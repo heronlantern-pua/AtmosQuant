@@ -12,6 +12,24 @@
 
 首次在项目根目录运行 `python -m pip install -r requirements.txt`，再运行 `python -m atmosquant.walkforward --fetch --check`。原始响应保存在本地，逐日预测与交易账本保存在 `results/history`。第二次可用 `python -m atmosquant.walkforward --out results/cached --check` 离线复核。
 
+## 用 Python 和 SQL 复核预测
+
+采用入场前 7 天的天气记录时，联合模型在 47 个月中有 25 个月的均方误差更小，但全部交易日的均方根误差仍高出 0.00458 个百分点。按月数看输赢，会忽略每月交易日多少和预测误差大小。逐一剔除某一年的测试记录后，误差差值仍为正。这个检验只改变计分范围，保留原来的预测值。
+
+在项目根目录用 Python 3.12 运行 `python -m atmosquant.review` 即可离线生成 [月末回撤与分年报告](REVIEW.md)。[Python](../atmosquant/monthly.py) 核对训练日期、复合收益和加权误差，[SQL](../atmosquant/research.sql) 负责关联预测、计算滚动 12 个月表现。用 SQLite 打开 `results/review/research.sqlite`，运行下面的查询，查看联合模型相对价格模型误差增加最多的月份。
+
+```sql
+SELECT month, n, ROUND(extra_squared_error, 3) AS added_error,
+       ROUND(return_gap_pp, 3) AS net_gap_pp
+FROM weather_effect
+WHERE delay_days = 7
+ORDER BY extra_squared_error DESC, month LIMIT 5;
+```
+
+`added_error` 是当月残差平方和之差，正值表示加入天气后误差更大。`net_gap_pp` 是当月扣费收益差，单位为百分点。7 天和 14 天两组在同一批交易日上比较，不能合并计数。
+
+生成逐日账本后，可再运行 `python -m atmosquant.review --daily results/history --out results/audit`。程序会逐笔检查当时可用的信息、持仓和交易费。`fees.csv` 中，7 天联合模型共发生 214 次单边交易，费用使累计收益下降约 9.14 个百分点。`allocation.csv` 按两种模型是否持仓分组，展示日收益差的算术和。月末最大回撤和逐日最大回撤采用不同频率，后者能捕捉月中低点。再次运行时用 `--out` 指定新目录。
+
 ## 原有短样本与单日模拟
 
 [在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [12 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
