@@ -117,3 +117,58 @@ if (process.env.AQ_COMPARE) test('cross-repository parity with local bridge outp
     for(const row of got.grid) assert.deepEqual({...row,over:C.over(got.costs[row.mw],300000)},ref.grid[row.mw]);
   }
 });
+test('training rule, lagged price and paired weather model agree with NumPy', () => {
+  const table=read('docs/benchmarks.csv').trim().split(/\r?\n/);
+  const header=table.shift().split(',');
+  assert.equal(table.length,2);
+  table.forEach((line,i)=>{
+    const cells=line.split(',');
+    const ref=Object.fromEntries(header.map((k,j)=>[k,Number(cells[j])]));
+    const b=C.history(i,8,0,'base').comparison;
+    assert.equal(b.direction,ref.training_direction);
+    assert.equal(b.majority,ref.majority_hits);
+    for(const [key,column] of [['weather','weather'],['mean','mean'],['lag','lag'],['lagWeather','lag_weather']]){
+      assert.equal(b[key].hits,ref[column+'_hits']);
+      assert.equal(C.round(b[key].rmse,6),ref[column+'_rmse_pp']);
+    }
+    for(const f of ['temp','wind','sun']) {
+      const single=C.history(i,0,10,'calm',f).comparison;
+      assert.deepEqual(single.lag,b.lag);
+      assert.notEqual(single.lagWeather.rmse,b.lagWeather.rmse);
+    }
+  });
+});
+
+test('paired reruns keep the same physical paths across capacity and limit changes', () => {
+  const set=[C.stabilityRow(run)];
+  for(let seed=1730;seed<=1733;seed++)set.push(C.stabilityRow(C.simulate(S.rows,1000,seed)));
+  const counts=[20,21,22].map(mw=>C.stabilityAt(set,'shifted',mw,300000,230).filter(x=>x.passes).length);
+  assert.deepEqual(counts,[1,1,5]);
+  assert.ok(C.stabilityAt(set,'original',22,300000,230).every(x=>!x.passes));
+  assert.ok(C.stabilityAt(set,'shifted',22,300000,100).every(x=>!x.passes));
+  const second=C.stabilityAt(set,'shifted',22,300000,230)[1];
+  assert.equal(second.headroom,2.09);
+  assert.equal(second.p95,229.9785);
+  assert.throws(()=>C.simulate(S.rows,1000,-1),/seed/);
+});
+
+if(process.env.AQ_STABILITY) test('match both Python plans across all seeds and simulation sizes',()=>{
+  const [columns,...lines]=fs.readFileSync(process.env.AQ_STABILITY,'utf8').trim().split(/\r?\n/);
+  const rows=lines.map(line=>{
+    const fields=line.split(',');
+    return Object.fromEntries(columns.split(',').map((k,i)=>[k,fields[i]]));
+  });
+  assert.equal(rows.length,20);
+  for(const n of [1000,10000])for(let seed=1729;seed<=1733;seed++){
+    const run=C.stabilityRow(C.simulate(S.rows,n,seed));
+    for(const plan of ['original','shifted']){
+      const ref=rows.find(r=>+r.paths===n&&+r.seed===seed&&r.plan===plan);
+      for(const q of [20,21,22]){
+        const [actual]=C.stabilityAt([run],plan,q,300000,230);
+        assert.equal(actual.es,+ref['worst_es95_at_'+q]);
+        assert.equal(actual.p95,+ref.carbon_p95);
+        assert.equal(actual.passes,ref['passes_at_'+q]==='True');
+      }
+    }
+  }
+});
