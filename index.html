@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c7068">
+<meta name="description" content="AtmosQuant 天象量化 · 从逐小时天气到电力风险、碳预算和 ETF 研究。Weather, power, carbon and quantitative research in one workspace.">
+<meta name="referrer" content="no-referrer">
+<title>AtmosQuant · 天象量化</title>
+<link rel="stylesheet" href="hub/style.css">
+</head>
+<body>
+<header><div class="shell bar">
+<a class="brand" href="#weather" aria-label="AtmosQuant">
+<svg width="39" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="24" cy="12" r="8" fill="#ffad48"/><path d="M3 28 14 9l9 15 5-9 9 15" stroke="#0c837b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 34h24c6 0 6-8 1-8-1 0-2 .5-3 1.5M10 28h8" stroke="#113750" stroke-width="3.3" fill="none" stroke-linecap="round"/></svg>
+AtmosQuant</a>
+<nav id="nav"></nav>
+<div class="tools"><button id="inputBtn"></button><button id="lang">EN</button></div>
+</div></header>
+<main class="shell">
+<div id="strip"></div>
+<div id="notice" role="status" hidden></div>
+<div id="page"></div>
+<footer id="foot"></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="busy" hidden role="status"></div>
+<noscript>请开启 JavaScript 以运行本地模型。 Please enable JavaScript to run the model.</noscript>
+<script src="demo/engine.js"></script>
+<script src="demo/quant.js"></script>
+<script src="demo/panels.js"></script>
+<script src="hub/inputs.js"></script>
+<script src="hub/model.js"></script>
+<script src="hub/app.js"></script>
+</body>
+</html>
