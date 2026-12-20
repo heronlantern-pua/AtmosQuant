@@ -1,5 +1,11 @@
 # Research edition history
 
+## 20 December 2026 · Longer tests
+
+- Added 47 chronological monthly tests, two weather delays, paired block intervals and fee sensitivity for ETF 516160.
+- Linked a four-year DK1 historical reserve and carbon replay. The dashboard keeps both markets separate from its synthetic inputs.
+- Added aggregate downloads, normalized input hashes, offline reconciliation checks and independently reproducible data adapters.
+
 ## 20 December 2026
 
 - Linked the weather dashboard, procurement simulation, carbon budget and historical ETF replay. The [guide](INTEGRATION.md) describes the CSV, JSON and SQLite outputs.
