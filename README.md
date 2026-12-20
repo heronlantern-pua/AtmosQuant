@@ -2,6 +2,10 @@
 
 [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
 
+**Source mix** · [Python 52.88%](atmosquant/downside.py) · [JavaScript 31.79%](hub/app.js) · [HTML 7.56%](hub/history.template.html) · [CSS 5.30%](hub/style.css) · [SQL 2.47%](atmosquant/tail.sql)
+
+<sub>Local Linguist 9.8.2 scan of <a href="https://github.com/heronlantern-pua/AtmosQuant/commit/5b4d8c0a00a3b17bcd7739c85c20e1c44a5c12d9">5b4d8c0</a> · <a href="#source-breakdown">How to reproduce</a></sub>
+
 The first version of this project asked whether Shenzhen weather could help time a clean energy ETF. The model got 15 of 22 directions right. Predicting a decline every day did just as well. Extending the sample gave a more useful answer.
 
 ## Two historical studies
@@ -98,3 +102,13 @@ The first analysis prints the two rows in [benchmarks.csv](docs/benchmarks.csv).
 **Rebuild the static page.** Run `python -m atmosquant.site --check` for a byte comparison or `python -m atmosquant.site` to rebuild [history.html](history.html) from the [handwritten template](hub/history.template.html) and validated monthly evidence. The page embeds its data and works offline. The [repository attributes](.gitattributes) count both executable SQL files and mark only this reproducible HTML output as generated. The template, styles and browser scripts remain source files.
 
 The [original weather site](https://btbuweather.com/) and its [quant lab](https://btbuweather.com/carbon#lab) update independently. The public project supports research and manual review. It places no orders and certifies no emissions reductions.
+
+### Source breakdown
+
+The percentages above describe a specific revision. To inspect the files counted at that revision, run [GitHub Linguist](https://github.com/github-linguist/linguist) 9.8.2 in a full clone.
+
+```sh
+github-linguist --rev 5b4d8c0a00a3b17bcd7739c85c20e1c44a5c12d9 --breakdown
+```
+
+The scan includes tests and both SQLite programs, [ETF performance](atmosquant/research.sql) and [downside calibration](atmosquant/tail.sql). The sidebar is computed separately by GitHub for the default branch.
