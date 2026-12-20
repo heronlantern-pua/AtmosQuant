@@ -179,7 +179,7 @@ function energyPage(){
   tile(t('预计补电量','Expected purchases'),mark(fmt(sum(gap),1),'MWh'),t('按小时累计正缺口','Sum of hourly shortfalls'))+
   tile(t('预计日成本','Daily mean cost'),cash(cost.mean),t('含保护费及适用的移峰补偿','Includes fees and any incentives'))+
   tile('VaR 95%',cash(cost.var95),t('日成本超过上限概率 ','Above limit ')+pct(Climate.over(c.costs[q],limit)/paths))+
-  tile('ES 95%',cash(cost.es95),t('最贵 5% 模拟日的均值','Mean cost of worst 5%'),'dark')+'</div>'+
+  tile('ES 95%',cash(cost.es95),t('成本最高的 5% 模拟日均值','Mean cost of worst 5%'),'dark')+'</div>'+
   '<div class="split sep"><section class="panel"><div class="row flow"><h2>'+t('逐小时补电缺口','Hourly shortfall')+' · MW</h2>'+legend(series)+'</div>'+
   chart('gapChart',series,hrs,'MW',false,231)+
   '<div class="under">'+t('平均缺口峰值 ','Peak mean gap ')+hrs[peak]+' · '+fmt(gap[peak],1)+' MW · '+t('该时段平均现货价 ','Mean spot price ')+cash(c.hours[peak].spot)+'/MWh</div>'+
@@ -194,6 +194,7 @@ function energyPage(){
   '<section class="panel sep"><div class="row flow"><h2>'+t('五种天气的成本与排放','Cost and emissions across weather cases')+'</h2>'+pathsSwitch()+'</div>'+
   table([t('天气','Case'),'MWh',t('平均成本','Mean'),'VaR 95%','ES 95%',t('成本超限','P(over)'),t('排放 P95','CO₂e P95'),t('两项限额','Both limits')],comp,Climate.scenarios.indexOf(key))+
   '<div class="row under"><span>'+t('日成本 ES 上限 ','ES ceiling ')+cash(limit)+' · '+t('碳预算 ','Carbon budget ')+fmt(budget,2)+' tCO₂e</span><a href="#esg" class="btn primary">'+t('调整双限额','Adjust limits')+' →</a></div></section>'+
+  stabilityPanel()+
   ledgerPanel(t('查看供需明细与价格','Hourly balance and prices'),table([t('时刻','Time'),t('负荷','Load'),t('固定电量','Firm'),t('风电','Wind'),t('光伏','PV'),t('补电','Gap'),t('均价','Spot')],c.hours.map((r,i)=>[hrs[i],...[r.load,dayRows[i].firm_mw,r.wind,r.solar,r.gap,r.spot].map(v=>fmt(v,2))]))+
     '<p class="small sep">'+t('单位为 MW 和元/MWh。每条路径先对缺口取非负值再计算均值。','MW and CNY/MWh. Each gap is clipped to zero before averaging.')+'</p>')+
   '<div class="row under">'+riskJump()+download('hourCsv',t('供需数据','Hourly data'))+'</div>';
@@ -205,7 +206,7 @@ function carbonPage(){
   const rate=c.carbon.mean*shadow;
   const rows=screen.plans.map(p=>[planName(p.plan),p.choice?p.choice.mw+' MW':'—',p.choice?cash(p.choice.base):'—',p.choice?cash(p.choice.es):'—',
      fmt(p.carbon,2),p.total===null?'—':cash(p.total),pass(p.eligible)]);
-  return subtitle(t('碳中和路径与 ESG 审核','Net-zero planning & ESG controls'),origin()+' · '+q+' MW',planToggle())+
+  return subtitle(t('补电碳预算与 ESG 审核','Carbon budget & ESG checks'),origin()+' · '+q+' MW',planToggle())+
   '<div class="metrics">'+tile(t('当前情景 · 平均补电排放','Mean emissions'),mark(fmt(c.carbon.mean,2),'tCO₂e'),t('仅计算额外购电部分','Incremental purchases only'))+
   tile(t('移峰前后平均排放差','Shift effect on mean'),mark(signed(change),'tCO₂e'),t('移峰方案减去原计划','Shifted minus original'))+
   tile(t('五种天气 · 最高排放 P95','Worst emissions P95'),mark(fmt(arm.p95,2),'tCO₂e'),t('日碳预算 ','Budget ')+fmt(budget,2)+' tCO₂e')+
@@ -226,6 +227,59 @@ function carbonPage(){
   table([t('方案','Plan'),t('容量','Cap'),t('基准均值','Base mean'),t('最高 ES','Worst ES'),t('最高排放 P95','Worst CO₂e P95'),t('含内部碳成本','With shadow cost'),t('双限额','Both limits')],rows,plan==='original'?0:1)+
   '<p class="under">'+t('固定每一项计划，分别求成本合格且基准成本最低的容量，再审核碳预算。这里只估算额外补电的排放，未扣除抵消量，也不能证明企业已碳中和。','Find the lowest baseline expense within the ES limit per plan, then test carbon. Only incremental purchases are counted. No offsets or corporate neutrality claims.')+'</p></section>';
 }
+function modelCheck(h) {
+  const b=h.comparison;
+  const metric=(name,obs,count)=>[name,count,obs.hits+' / '+b.count,pct(obs.hits/b.count,1),fmt(obs.rmse,3)];
+  const change=b.lagWeather.rmse-b.lag.rmse;
+  const dir=b.direction<0?t('跌','down'):b.direction>0?t('涨','up'):t('持平','flat');
+  return '<section class="panel sep"><div class="row flow"><h2>'+
+    t('加入气象因子，预测误差变小了吗？','Does weather reduce forecast error?')+'</h2>'+
+    tag('Δ RMSE '+signed(change,3)+' pp',change>0?'bad':'good')+'</div>'+
+    table([t('固定模型','Fixed forecast'),t('训练日','Training days'),t('方向命中','Correct signs'),
+      t('准确率','Accuracy'),t('均方根误差（百分点）','RMSE (pp)')],[
+      metric(t('训练期平均收益','Training mean'),b.mean,b.train),
+      metric(t('所选气象因子','Selected weather'),b.weather,b.train),
+      metric(t('T−2 当日收益率','Return at T−2'),b.lag,b.train-2),
+      metric(t('T−2 收益率 + 所选气象因子','T−2 return + weather'),b.lagWeather,b.train-2)],3)+
+    '<p class="muted sep">'+t('只比较后两行。两组都从第 3 个交易日开始训练，测试日期相同。误差差值为正，表示加入天气后误差变大。',
+    'Compare the last two rows. Both train from session three and use the same test dates. A positive difference means weather increased the error.')+'</p>'+
+    '<div class="under">'+t('按训练期多数方向始终预测“','The most frequent direction in training was “')+dir+
+    t('”，命中 ','”. Repeating it gave ')+b.majority+' / '+b.count+t(' 天。两个测试期有 19 天重合。',' correct signs. The windows share 19 test dates.')+'</div></section>';
+}
+
+// Keep scenario draws fixed when a reviewer changes a limit, plan or cap.
+let sweep=null;
+function stabilityTable(){
+  return sweep ? Climate.stabilityAt(sweep,plan,q,limit,budget) : [];
+}
+async function repeatRuns(){
+  const inputs=dayRows, n=paths, rows=[Climate.stabilityRow(getRun())];
+  for(let seed=1730;seed<=1733;seed++){
+    $('busy').textContent=t('正在复算第 ','Simulating run ')+(seed-1728)+' / 5';
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(inputs!==dayRows || n!==paths)return;
+    rows.push(Climate.stabilityRow(Climate.simulate(inputs,n,seed)));
+  }
+  sweep=rows;
+}
+function stabilityPanel(){
+  const rows=stabilityTable();
+  const header='<section class="panel sep"><div class="row flow"><h2>'+
+    t('换一组随机数，方案还通过吗？','Does the same cap pass across seeds?')+'</h2>';
+  const scope=planName(plan)+' · '+q+' MW · '+fmt(paths)+t(' 条路径 / 情景',' paths per case');
+  if(!rows.length)return header+action('repeat',t('复算 5 组','Run five seeds'),'primary')+'</div>'+
+    '<p class="muted sep">'+scope+t('。默认结果使用种子 1729。保持输入不变，用另外四组随机数检查成本和排放限额。',
+    '. The default uses seed 1729. Repeat with four more seeds at the same physical inputs and limits.')+'</p></section>';
+  const passes=rows.filter(r=>r.passes).length;
+  return header+tag(passes+' / 5 '+t('组通过','pass'),passes===5?'good':'bad')+'</div>'+
+    '<p class="muted sep">'+scope+t('。每组均取五种天气下各指标的最差值。',' · Worst ES and P95 across all five cases in each run.')+'</p>'+
+    table([t('随机种子','Seed'),t('成本 ES（元）','Cost ES (CNY)'),t('成本余量（元）','Headroom (CNY)'),
+      t('排放 P95（吨）','Emissions P95 (tCO₂e)'),t('双限额','Both limits')],
+      rows.map(r=>[r.seed,fmt(r.es,2),signed(r.headroom,2),fmt(r.p95,4),pass(r.passes)]),0)+
+    '<div class="row flow under"><span>'+t('通过次数反映抽样波动，不能推算实际履约概率。','These counts measure sampling variation. They do not estimate real-world success rates.')+
+    '</span>'+download('stability',t('复算记录 CSV','Seed results CSV'))+'</div></section>';
+}
+
 function etfPage(){
  const h=history(),bt=h.bt, opts=[['all',t('三因子','All three')],['temp',t('气温','Temp')],['wind',t('风速','Wind')],['sun',t('辐照','Solar')]];
  const series=[{label:t('策略净值','Strategy net'),color:teal,values:bt.nav.map(r=>(r.value-1)*100)},
@@ -243,6 +297,7 @@ function etfPage(){
   '<section class="panel"><h2>'+t('回测参数','Backtest inputs')+'</h2><div class="sep">'+chips('factor',opts,factor)+'</div>'+
     slider('fee',t('单边交易成本','One-way cost'),fee,0,50,1,'bp')+slider('cut',t('入场阈值','Entry threshold'),cut,-100,100,5,'bp')+
     dataLine(t('样本外 R²','Holdout R²'),h.test.r2===null?'—':fmt(h.test.r2,3))+dataLine('RMSE',fmt(h.test.rmse*100,3)+t(' 个百分点',' pp'))+'</section></div>'+
+  modelCheck(h)+
   '<section class="panel sep"><div class="row wrap"><h2>'+t('历史天气切片','Historical weather filter')+' · '+weatherCase(key)+'</h2>'+tag(condition,'multiline')+'</div>'+
   '<p class="big">'+h.count+' / '+h.ledger.length+' <small>'+t('个交易日','test sessions')+'</small></p><p>'+ (h.mean===null?t('符合条件的交易日不足 5 个，隐藏均值。','Fewer than five matches. Mean withheld.'):t('这些交易日的 ETF 平均日收益为 ','Average daily ETF return on these dates: ')+pct(h.mean))+'</p>'+
   '<p class="muted sep">'+t('选择天气只改变历史分组。ETF 使用深圳日均温、10 米最大风速和日总辐射，电力模型使用逐小时值及 80 米风速。两者不拼接。分组只作描述，不给出交易信号。','Weather selection only filters historical sessions. Shenzhen daily means, maximum 10 m wind and daily radiation differ from hourly weather and 80 m wind. No forecast is inserted or traded.')+'</p>'+
@@ -272,6 +327,7 @@ function briefing(){
     briefLine('03',t('移峰的取舍','Shifting tradeoff'),t('固定保护容量，移峰使情景 ES 变化 ','At fixed coverage the shift changes scenario ES by ')+signed(calcChange)+' CNY · '+t('平均补电排放变化 ','Mean emissions change ')+signed(coChange)+' tCO₂e · '+t('转移电量 ','Moved energy ')+fmt(run.moved,1)+' MWh · '+t('补偿 ','Incentive ')+cash(run.payout))+
     briefLine('04',t('独立历史研究 · 深圳 516160','Independent history · Shenzhen 516160'),h.ledger[0].date+' – '+h.ledger.at(-1).date+' · '+t('策略净收益 ','Net strategy ')+pct(h.bt.total)+' · '+t('与等敞口的费前差异 ','Gross timing gap ')+signed(h.delta)+t(' 个百分点。该结果不参与用电计划筛选。',' pp. Excluded from the operating decision.'))+
     '<div class="under">'+sourceText()+' '+t('不代表实际收益、调度指令或碳中和证明。','No realized returns, dispatch instructions or neutrality claims.')+'</div></section>'+
+    stabilityPanel()+
     '<section class="panel sep"><h2>'+t('复核清单','Review checklist')+'</h2><ol class="list"><li>'+t('核对预报时效、供电合同和现货报价。','Check forecast date, contracts and prices.')+'</li><li>'+t('验证每小时用户同意额度、受保护负荷及排放因子。','Verify enrollment, protected demand and emissions factors.')+'</li><li>'+t('复算更多路径，检查限额余量。保存输入和筛选记录，待交付后用表计复盘。','Rerun with more paths, review headroom and save the inputs before checking actual meters.')+'</li></ol>'+
     '<div class="row under">'+pathsSwitch()+download('input',t('导出原始输入 CSV','Input CSV'))+download('planCsv',t('方案审核表','Screen CSV'))+'</div></section>';
 }
@@ -313,14 +369,16 @@ function exportFile(which) {
   const plans=screen.plans.map(s=>({day:cityDay(),source:src,paths,plan:s.plan,cost_candidate_mw:s.choice?.mw??'',
     expected_cny:s.choice?.base??'',max_es95_cny:s.choice?.es??'',limit_cny:limit,
     max_p95_tco2e:s.carbon,budget_tco2e:budget,shadow_cny_t:shadow,internal_total:s.total??'',eligible:s.eligible}));
+  if(which==='stability')return save(prefix+'-seeds.csv',Climate.csv(stabilityTable().map(r=>({
+    date:cityDay(),source:src,...r,limit_cny:limit,budget_tco2e:budget}))));
   if(which==='json'){
     const scenarios=Climate.scenarios.map(k=>({weather:k,...arm.cases[k].grid[q],
       emissions:arm.cases[k].carbon,over:Climate.over(arm.cases[k].costs[q],limit)}));
     const result={schema:1,timestamp:new Date().toISOString(),source:src,place:name(),forecastRetrieved:stamp,
       attribution:src==='forecast'?'Open-Meteo.com CC BY 4.0. Hourly alignment, synthetic economic assumptions.':null,
       sampleVersion:Sample.version,day:cityDay(),utcOffset:8,case:key,plan,mw:q,passes,paths,config:{...Sample.config,paths,limit},
-      carbonSettings:{...Sample.carbon,shadow,budget},inputs:dayRows,scenarios,physical,decision:screen,
-      etf:{symbol:'516160',source:'frozen Shenzhen',feeBp:fee,thresholdBp:cut,factor,hit:hist.test.hit,matchedGapPP:hist.delta,
+      carbonSettings:{...Sample.carbon,shadow,budget},inputs:dayRows,scenarios,physical,decision:screen,seedReview:stabilityTable(),
+      etf:{symbol:'516160',source:'frozen Shenzhen',feeBp:fee,thresholdBp:cut,factor,hit:hist.test.hit,matchedGapPP:hist.delta,comparison:hist.comparison,
         filter:key,matchedDays:hist.count,matchedMean:hist.mean,ledger:hist.ledger}};
     return save(prefix+'.json',JSON.stringify(result,null,2),'application/json');
   }
@@ -341,7 +399,7 @@ function inputs(){
  d.showModal();
 }
 function openData(rows,type,locationId=0) {
-  dayRows=Climate.validate(rows);src=type;calc=null;city=cityChoice=locationId;
+  dayRows=Climate.validate(rows);src=type;calc=null;sweep=null;city=cityChoice=locationId;
   key='base';plan='original';hour=14;stamp=src==='forecast'?new Date().toISOString().slice(0,16).replace('T',' ')+' UTC':'';
   if($('modal').open)$('modal').close();
   status='';
@@ -398,7 +456,7 @@ document.addEventListener('click',async e=>{
    if(set==='factor')factor=value;
    if(set==='window')windowId=+value;
    if(set==='metric')metric=value;
-   if(set==='paths'&&paths!==+value)return working(()=>{paths=+value;calc=null});
+   if(set==='paths'&&paths!==+value)return working(()=>{paths=+value;calc=null;sweep=null});
    render();
    document.querySelector('[data-set="'+set+'"][aria-pressed="true"]')?.focus({preventScroll:true});
    return;
@@ -408,6 +466,7 @@ document.addEventListener('click',async e=>{
  if(act==='template')return save('template.csv',Climate.csv(Sample.rows,Climate.fields));
  if(act==='close')return $('modal').close();
  if(act==='live')return working(fetchDay);
+ if(act==='repeat')return working(repeatRuns);
  if(act==='sample'){
    paths=1000;resetLimits();q=20;openData(Sample.rows,'sample');
    if(location.hash!=='#weather')location.hash='weather';else render();

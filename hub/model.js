@@ -68,7 +68,7 @@ const Climate = (() => {
 
   // Standard MT19937 simulation with a single unsigned seed. Match Python's
   // init_by_array and paired Gaussian order for direct numerical comparisons.
-  function disturbances(paths) {
+  function disturbances(paths,seed) {
     const mt=new Uint32Array(624);
     mt[0]=19650218;
     const mix=(n,a)=>Math.imul(n^(n>>>30),a);
@@ -77,7 +77,7 @@ const Climate = (() => {
     for(const phase of [0,1]){
       for(let i=0;i<624-phase;i++){
         const a=phase?1566083941:1664525;
-        mt[k]=(mt[k]^mix(mt[k-1],a))+(phase?-k:Sample.config.seed);
+        mt[k]=(mt[k]^mix(mt[k-1],a))+(phase?-k:seed);
         if(++k===624){mt[0]=mt[623];k=1}
       }
     }
@@ -160,13 +160,14 @@ const Climate = (() => {
     });
     return {hours,carbon,grid,costs};
   }
-  function simulate(rows,paths=1000){
+  function simulate(rows,paths=1000,seed=Sample.config.seed){
     validate(rows);
     if(![1000,10000].includes(paths))throw Error('paths');
-    const shocks=disturbances(paths);
+    if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('seed');
+    const shocks=disturbances(paths,seed);
     const moved=sum(rows.map(r=>Math.max(r.shift_mw,0)));
     const payout=round(moved*Sample.carbon.incentive);
-    const output={paths,moved,payout};
+    const output={paths,seed,moved,payout};
     for(const plan of ['original','shifted']) {
       const cases={};
       for(const key of scenarios)cases[key]=priceCase(rows,key,plan==='shifted',shocks,paths,payout);
@@ -198,6 +199,48 @@ const Climate = (() => {
     }
     return values.length-lo;
   }
+
+// The constant direction, mean and weather forecast use the same train/test split.
+  // Both price models below start two rows later to accommodate the T-2 return.
+  function benchmarks(rows, factors, lab) {
+    const n=lab.n, train=rows.slice(0,n), test=rows.slice(n+1);
+    const direction=Math.sign(sum(train.map(r=>Math.sign(r.y))));
+    const average=sum(train.map(r=>r.y))/n;
+    const paired=rows.slice(2).map((r,i)=>({...r,x:{...r.x,lag:rows[i].y}}));
+    const laggedFit=keys=>Quant.fit(paired.slice(0,n-2),keys);
+    const price=laggedFit(['lag']), both=laggedFit(['lag',...factors]);
+    const stats=predicted=>({
+      hits:predicted.filter((value,i)=>Math.sign(value)===Math.sign(test[i].y)).length,
+      rmse:100*Math.sqrt(sum(predicted.map((v,i)=>(test[i].y-v)**2))/test.length)
+    });
+    const pairedTest=paired.slice(n-1);
+    return {
+      train:n, count:test.length, direction,
+      majority:test.filter(r=>Math.sign(r.y)===direction).length,
+      mean:stats(test.map(()=>average)),
+      weather:stats(test.map(lab.model.predict)),
+      lag:stats(pairedTest.map(price.predict)),
+      lagWeather:stats(pairedTest.map(both.predict))
+    };
+  }
+
+  // Store only the capacity frontier for each rerun, not a second copy of all paths.
+  function stabilityRow(run) {
+    const row={seed:run.seed,paths:run.paths};
+    for (const plan of ['original','shifted']) {
+      row[plan]={es:run[plan].frontier.map(r=>r.es),p95:run[plan].p95};
+    }
+    return row;
+  }
+
+  function stabilityAt(sequence,plan,mw,limit,budget) {
+    return sequence.map(run=>{
+      const es=run[plan].es[mw],p95=run[plan].p95;
+      return {seed:run.seed,paths:run.paths,plan,mw,es,p95,
+        headroom:round(limit-es),passes:es<=limit && p95<=budget};
+    });
+  }
+
   // Historical sign filters are descriptive. Never append synthetic or forecast observations.
   function history(index, fee, cut, key, factor='all') {
     const rows=windowsETF[index];
@@ -211,8 +254,8 @@ const Climate = (() => {
       gross*=1+test[i].y*l.pos; matched*=1+test[i].y*bt.ratio;
       return {...l,actual:test[i].y,matched};
     });
-    return {test:lab.test,bt,ledger,gross:gross-1,matched:matched-1,delta:(gross-matched)*100,
+    return {test:lab.test,bt,ledger,comparison:benchmarks(rows,opts.factors,lab),gross:gross-1,matched:matched-1,delta:(gross-matched)*100,
       count:same.length,mean:same.length>=5 ? sum(same.map(r=>r.y))/same.length : null};
   }
-  return {readCSV,csv,validate,forecast,weather,simulate,history,screen,scenarios,fields,over,dateAt,sum,round,pad};
+  return {stabilityRow,stabilityAt,readCSV,csv,validate,forecast,weather,simulate,history,screen,scenarios,fields,over,dateAt,sum,round,pad};
 })();
