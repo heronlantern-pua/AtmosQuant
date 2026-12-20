@@ -25,6 +25,14 @@ python -m atmosquant.walkforward --out results/cached --check
 
 [Monthly evidence](docs/months.csv) · [Data fingerprints](docs/walkforward.json) · [Feature dates and fees](atmosquant/walkforward.py) · [Risk engine](https://github.com/heronlantern-pua/AtmosQuant-Risk) · [Verification record](docs/VERIFICATION.md)
 
+## Audit the ETF forecasts with Python and SQL
+
+With a seven-day weather lag, the joint forecast has lower error in **25 of 47 months**, yet its pooled RMSE is higher. A small win in one month can be outweighed by a large miss in another. [See the year-by-year comparison](docs/REVIEW.md) or inspect the largest misses in [SQLite](atmosquant/research.sql).
+
+Run `python -m atmosquant.review` offline with Python 3.12. It reads the checked-in monthly CSV and JSON, checks both calendars and builds `results/review/research.sqlite`. [Python](atmosquant/monthly.py) compounds returns and checks session-weighted errors. SQL views pair the two forecasts by month and compute rolling 12-month results. Keep `delay_days` in your grouping to avoid counting each realised return twice.
+
+For a [daily audit](atmosquant/ledger.py) after the long test, run `python -m atmosquant.review --daily results/history --out results/audit`. It verifies the training cut-off, dates, position changes and final exit fees. In the seven-day joint model, 214 one-way trades reduced the compounded result by 9.14 percentage points. Monthly outputs alone cannot recover daily drawdowns. Use a new output directory for each run.
+
 ## Explore the synthetic weather dashboard
 
 A buyer pays customers to move 12 MWh of evening demand to midday, expecting strong solar generation. Change the wind, temperature and sunlight to see what happens when those expectations fail.
