@@ -1,14 +1,37 @@
 # AtmosQuant
 
-[Open the dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [中文说明](docs/README.zh-CN.md) · [12 full-page screenshots](docs/GALLERY.md) · [Risk engine](https://github.com/heronlantern-pua/AtmosQuant-Risk)
+[Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
 
-A power buyer expects strong solar generation at noon and pays customers to move 12 MWh of evening demand into those hours. What happens if the clouds arrive first?
+The first version of this project asked whether Shenzhen weather could help time a clean energy ETF. The model got 15 of 22 directions right. Predicting a decline every day did just as well. Extending the sample gave a more useful answer.
 
-AtmosQuant follows a day of weather through electricity purchases, contract payments and a carbon budget. A separate study asks how much Shenzhen weather adds to a forecast of clean energy ETF returns. The power example uses simulated inputs. The ETF study uses two short historical samples.
+## Two historical studies
+
+| Question | Evidence | Finding |
+| --- | --- | --- |
+| Does weather improve the ETF forecast? | [1,408 closes and 47 monthly refits](docs/LONG-RUN.md) | Across 946 out-of-sample sessions, adding weather raised RMSE by 0.00458 percentage points. The 95% interval crosses zero. |
+| When does a buyer exhaust its power reserve? | [52,608 hours in western Denmark](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md) | Low-wind days accounted for 150 of 193 reserve breaches. A shift in consumption lowered both the bill and CO₂ on 611 of 1,459 complete test days. |
+
+The ETF test uses historical adjusted prices and delayed weather reanalysis. The electricity study values a hypothetical portfolio using observed grid conditions, prices and emissions factors. Each study has its own calendar. Neither uses the interactive dashboard's synthetic forecast as an observation.
+
+[![Monthly test results, fees and forecast uncertainty](docs/images/etf-history-en.jpg)](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en)
+
+**Reproduce the long ETF test** with Python 3.12 in a clean checkout. The first analysis downloads the public inputs. Subsequent runs reuse the local cache. These results are separate from the two short panels below.
+
+```sh
+python -m pip install -r requirements.txt
+python -m atmosquant.walkforward --fetch --check
+python -m atmosquant.walkforward --out results/cached --check
+```
+
+[Monthly evidence](docs/months.csv) · [Data fingerprints](docs/walkforward.json) · [Feature dates and fees](atmosquant/walkforward.py) · [Risk engine](https://github.com/heronlantern-pua/AtmosQuant-Risk) · [Verification record](docs/VERIFICATION.md)
+
+## Explore the synthetic weather dashboard
+
+A buyer pays customers to move 12 MWh of evening demand to midday, expecting strong solar generation. Change the wind, temperature and sunlight to see what happens when those expectations fail.
 
 [![Shenzhen on the synthetic day, with hourly weather and links to the three studies](docs/images/weather-en.jpg)](docs/images/weather-en.jpg)
 
-## How close is the buyer to the limit?
+## One simulated day · How close is the buyer to the limit?
 
 Under the base weather assumptions, shifting demand saves **¥1,310** in expected cost at 20 MW of price protection. Under combined heat, low wind and weak sunlight the same shift raises the average bill in the most expensive 5% of simulations by **¥1,365**. The retailer has bought extra power at midday, when the panels deliver less than expected.
 
@@ -25,7 +48,7 @@ That narrow margin disappears when the simulation grows from 1,000 to 10,000 pat
 2. Move the slider to **22 MW**. All five pass. The [individual runs](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/stability.csv) measure sampling variation on one synthetic day. They cannot tell the buyer how often a limit will hold in practice.
 3. Check [customer consent and protected load](https://heronlantern-pua.github.io/AtmosQuant/#esg?case=joint&mw=21&plan=shifted&lang=en). Price protection changes the bill. Moving demand changes the hours in which energy is bought. The [brief](https://heronlantern-pua.github.io/AtmosQuant/#brief?case=joint&mw=21&plan=shifted&lang=en) records the assumptions for human review.
 
-## Did weather improve the ETF forecast?
+## The two short ETF windows that prompted the longer test
 
 In the first window the weather model got 15 of 22 directions right. Predicting a decline every day, the most frequent direction in training, also scored 15 out of 22. In the later window that simple rule beat the model by one day.
 
