@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AtmosQuant · ETF study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#133449;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;--ink:#112f45;--teal:#007970;--muted:#526c7b;--line:#dae5e8;--blue:#376ea7;--rust:#b45422;font-variant-numeric:tabular-nums}
+main,nav{max-width:1192px;margin:auto;padding:0 28px}header{background:white;border-bottom:1px solid var(--line)}nav,.row,.filters,.mark,.legs,.rule,.navGroup,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{min-height:70px;justify-content:space-between;padding-block:12px}a{color:var(--teal);text-decoration:none;font-weight:570}a:hover{text-decoration:underline}
+.mark{gap:9px;letter-spacing:-.8px;font-weight:760;color:var(--ink);font-size:21px}.navGroup{gap:24px;font-size:14px}
+button,.download{font:inherit;font-size:14px;line-height:1.3;color:var(--ink);background:white;border:1px solid #ccdade;border-radius:7px;padding:8px 13px;cursor:pointer;font-weight:600}button:hover,.download:hover{border-color:var(--teal)}.download{background:var(--teal);color:white;border-color:var(--teal)}.row,footer{justify-content:space-between}.intro{margin:26px 0 22px}.filters{gap:10px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.35vw,31px);line-height:1.32;letter-spacing:-.7px;margin:8px 0}h2{font-size:18px;line-height:1.4;letter-spacing:-.28px}
+.sub,.caption,.soft,footer{color:var(--muted)}.sub{font-size:14px}.over{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.3px;color:var(--teal)}.select{display:inline-flex;background:#e4ecee;border-radius:9px;padding:3px}
+.select button{border:0;white-space:nowrap;color:#425e6d;background:transparent}
+.select button[aria-pressed=true]{color:white;background:#153a50;box-shadow:0 1px 3px #06343f1a}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,section{border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 2px 4px #15334203}
+.stat{padding:16px 19px;line-height:1.5}.stat>span{font-weight:600;font-size:14px}.stat strong{display:block;font-size:clamp(22px,2vw,28px);letter-spacing:-.7px;margin:5px 0}.stat small{font-size:13px;color:var(--muted)}
+.stat:first-child{background:#12344c;border-color:#12344c;color:white}.stat:first-child small{color:#cadfe8}.stat:first-child strong{color:#9ee6d7}
+section{margin:16px 0;padding:22px 24px}.caption{font-size:13px;margin-top:12px}.legs{gap:16px;font-size:13px}.legs span{display:flex;align-items:center;gap:6px}.legs i{display:inline-block;width:18px;height:3px;border-radius:4px}
+figure{margin:12px 0 0}svg.plot{width:100%;display:block;overflow:visible;font:12px ui-monospace,monospace;color:#567280;touch-action:pan-y}svg.plot text{fill:currentColor}
+.rule{gap:18px;justify-content:space-between;background:#f0f6f6;padding:10px 13px;border-radius:9px;margin-top:8px;font-size:13px}.rule input{flex:1;min-width:85px;accent-color:var(--teal);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:16px}.two section{margin:0}
+table{width:100%;font-size:13px;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:10px 8px;border-bottom:1px solid #e7edef}td:first-child,th:first-child{text-align:left}th{font-size:12px;font-weight:600;color:var(--muted);background:#f6f9fa}tr.em{background:#edf8f5;font-weight:650;color:#00665f}.scroll{overflow-x:auto;margin-top:16px}
+.call{background:#e5f3f0;border-color:#d5e9e4;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline}.call b{color:#006960}.call p{font-size:14px}
+footer{border-top:1px solid var(--line);padding:16px 0 26px;margin-top:21px;font-size:13px}footer .navGroup{gap:16px;font-size:13px}.rust{color:var(--rust)}
+@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.call{display:block}.call b{display:block;margin-bottom:5px}.navGroup{gap:15px}section{padding:18px}.rule input{order:3;flex-basis:100%}.rule{gap:8px}}
+@media(max-width:560px){main,nav{padding-inline:14px}.navGroup{gap:10px;font-size:12px}.navGroup button{padding:6px 9px}.mark{font-size:18px}.stats{gap:8px}.stat{padding:12px}.stat>span{font-size:13px}.stat small{font-size:12px}.stat strong{font-size:20px}.intro{margin:18px 0}.row{gap:10px}.leg{font-size:12px}.legs{gap:10px}section{padding:15px 13px}.two{gap:12px}h2{font-size:16px}td,th{padding:9px 6px}.download,button{font-size:13px}.rule span{flex-basis:100%}footer{padding-bottom:36px}.intro .filters{width:100%;justify-content:space-between}.select button{padding:8px 10px}}
+@media print{header,.filters,input{display:none}body{background:white}section,.stat,table{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="mark" href="./"><svg width="35" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle fill="#ffac44" cx="25" cy="12" r="8"/><path d="M3 28 14 9 23 24 30 14 38 28" fill="none" stroke="#0c8077" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 34H24Q34 34 29 29 M11 27H16" fill="none" stroke="#15364c" stroke-width="3" stroke-linecap="round"/></svg>AtmosQuant</a>
+<div class="navGroup"><a id="home" href="./"></a><a id="other"></a><button id="language" type="button"></button></div>
+</nav></header>
+<main id="report"></main>
+<noscript>请开启 JavaScript 查看历史统计。 Please enable JavaScript to view this report.</noscript>
+<script type="application/json" id="evidence">{{ETF_EVIDENCE}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('evidence').textContent);
+const params=new URLSearchParams(location.search);
+let en=params.get('lang')==='en';
+const t=(zh,english)=>en?english:zh;
+const number=(v,p=2)=>v.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p});
+const signed=(v,p=2)=>(v>0?'+':'')+number(v,p);
+const percent=v=>number(v,1)+'%';
+const stat=(label,val,note)=>'<div class="stat"><span>'+label+'</span><strong>'+val+'</strong><small>'+note+'</small></div>';
+const table=(cols,rows,hi=-1)=>'<div class="scroll"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===hi?'em':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const tag=(color,str)=>'<span><i style="background:'+color+'"></i>'+str+'</span>';
+const switches=(choices,chosen,name)=>'<div class="select">'+choices.map(([k,label])=>'<button type="button" data-action="'+name+'" data-val="'+k+'" aria-pressed="'+(chosen===k)+'">'+label+'</button>').join('')+'</div>';
+const caption=txt=>'<p class="caption">'+txt+'</p>';
+const chartShell=()=>'<figure><div id="chart"></div><div class="rule"><b id="month"></b><input aria-label="'+t('查看月份','Inspect month')+'" type="range" id="slider" min="0" step="1" max="'+(months.length-1)+'" value="'+cursor+'"><span id="hover" aria-live="polite"></span></div></figure>';
+const csv=()=>'<a class="download" download href="docs/months.csv">'+t('月度 CSV ↓','Monthly CSV ↓')+'</a>';
+function footer(repo,source,guide){
+ const project='https://github.com/heronlantern-pua/'+repo;
+ return '<footer><span>'+source+'</span><div class="navGroup"><a href="'+project+'/blob/main/docs/'+guide+'">'+t('方法与数据','Methods')+' ↗</a><a href="'+project+'">GitHub ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></div></footer>';
+}
+let months, series, bounds, describe, cursor;
+const teal='#087e77', blue='#356aa6', orange='#bd5c29';
+function draw(){
+ const wrap=$('chart'), w=Math.max(230,wrap.clientWidth), h=218, top=12, end=h-30, x0=48, width=w-61;
+ const [min,max,step]=bounds;
+ const X=i=>x0+width*(i+.5)/months.length, Y=v=>top+(end-top)*(max-v)/(max-min);
+ let svg='<svg class="plot" role="img" aria-label="'+$('chartTitle').textContent+'" viewBox="0 0 '+w+' '+h+'">';
+ for(let v=min;v<=max;v+=step){
+  svg+='<line x1="'+x0+'" x2="'+(w-8)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#b0c2cb':'#e3ecee')+'"/><text x="'+(x0-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+ }
+ months.forEach((m,i)=>{
+   if(i%12===0){
+    svg+='<text x="'+X(i)+'" y="'+(h-7)+'">'+m.month.slice(0,4)+'</text>';
+    if(i)svg+='<path d="M'+(X(i)-width/months.length/2)+' '+top+'V'+end+'" stroke="#dee7ea" stroke-dasharray="4 5"/>';
+   }
+ });
+ for(const line of series){
+  if(line.bars){
+    const bw=width/months.length*.69;
+    line.values.forEach((v,i)=>{svg+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(v)+'" width="'+bw+'" height="'+(end-Y(v))+'" rx="1.5" fill="'+line.color+'"/>';});
+  }else{
+    const path=line.values.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+    svg+='<path d="'+path+'" fill="none" stroke="'+line.color+'" stroke-width="2.6" stroke-linejoin="round" '+(line.dashed?'stroke-dasharray="6 4"':'')+'/>';
+  }
+ }
+ svg+='<g id="pointer"></g></svg>';
+ wrap.innerHTML=svg;
+ function inspect(i){
+   cursor=Math.min(months.length-1,Math.max(0,i));
+   $('slider').value=cursor;
+   $('month').textContent=months[cursor].month;
+   $('hover').textContent=describe(cursor);
+   $('pointer').innerHTML='<path d="M'+X(cursor)+' '+top+'V'+end+'" stroke="#395365" stroke-dasharray="3 3"/>'+series.filter(s=>!s.dashed).map(s=>'<circle cx="'+X(cursor)+'" cy="'+Y(s.values[cursor])+'" r="4.5" fill="'+s.color+'" stroke="#fff" stroke-width="1.8"/>').join('');
+ }
+ $('slider').oninput=e=>inspect(Number(e.target.value));
+ wrap.onpointerdown=e=>inspect(Math.floor((e.clientX-wrap.getBoundingClientRect().left-x0)*months.length/width));
+ inspect(cursor);
+}
+const otherTitle=()=>t('电力与碳回放','Power & carbon');
+const otherRepo='AtmosQuant-Risk';
+let lag=params.get('delay')==='14'?14:7,fee=8;
+cursor=46;
+function choose(field,value){if(field==='lag')lag=value;else fee=value}
+function report(){
+ const s=data.studies.find(q=>q.delay_days===lag);
+ months=s.months;
+ const model=s.models.joint;
+ function cumulative(key){
+  let wealth=1;
+  return months.map(m=>{wealth*=1+m[key+'_pct']/100;return (wealth-1)*100;});
+ }
+ series=[{color:blue,values:cumulative('hold')},{color:orange,values:cumulative('lag')},{color:teal,values:cumulative('joint')}];
+ const vals=series.flatMap(a=>a.values);
+ bounds=[20*Math.floor(Math.min(0,...vals)/20),20*Math.ceil(Math.max(1,...vals)/20),20];
+ describe=i=>[t('买入持有','Hold'),t('滞后收益','Lag'),t('联合模型','Joint')].map((label,j)=>label+' '+signed(series[j].values[i],1)+'%').join('  ·  ');
+ const labels={train_mean:t('训练期均值','Train mean'),lag:t('滞后收益','Lagged return'),weather:t('只用天气','Weather'),joint:t('滞后收益 + 天气','Lag + weather')};
+ const years=[...new Set(months.map(m=>m.month.slice(0,4)))].map(year=>{
+  const subset=months.filter(m=>m.month.startsWith(year));
+  const n=subset.reduce((n,m)=>n+m.n,0);
+  const rmse=key=>Math.sqrt(subset.reduce((a,m)=>a+m[key+'_mse']*m.n,0)/n);
+  return [year+(subset.length===12?'':'*'),n,number(rmse('lag'),4),number(rmse('joint'),4),signed(rmse('joint')-rmse('lag'),5)];
+ });
+ const modelRows=Object.keys(labels).map(k=>[labels[k],s.models[k].held,s.models[k].sides,signed(s.fee_grid[fee][k])+'%']);
+ const buy=s.hold_net_pct;
+ const limit=t('天气延迟','Weather lag');
+ return '<div class="row intro"><div><div class="over">516160 &nbsp; / &nbsp; SHENZHEN &nbsp; · &nbsp; 2023.01 — 2026.11</div>'+
+  '<h1>'+t('天气能改善新能源 ETF 的收益预测吗？','Does weather improve the ETF forecast?')+'</h1>'+
+  '<p class="sub">'+t('1,408 个交易日 · 2021 年起积累训练样本，每月重新拟合，按时间顺序验证。','1,408 sessions since February 2021. Refit monthly and score each future return once.')+'</p></div>'+
+  '<div class="filters">'+switches([[7,limit+' 7 '+t('天','d')],[14,'14 '+t('天','d')]],lag,'lag')+csv()+'</div></div>'+
+  '<div class="stats">'+stat(t('样本外交易日','Test sessions'),s.n,t('47 次按月滚动验证','47 monthly test windows'))+
+  stat(t('联合模型 RMSE','Joint RMSE'),number(model.rmse_pp,4)+' pp',t('只用滞后收益 ','Lag alone ')+number(s.models.lag.rmse_pp,4)+' pp')+
+  stat(t('加入天气的误差变化','Change in RMSE'),signed(s.joint_minus_lag_pp,5)+' pp',t('低于零代表误差下降','Below zero favours weather'))+
+  stat(t('联合模型最大回撤','Joint drawdown'),signed(model.mdd_pct)+'%',t('单边成本 8 个基点','At 8 bp per side'))+'</div>'+
+  '<section><div class="row"><h2 id="chartTitle">'+t('样本外累计净收益 · 月末','Cumulative net return at month end')+'</h2><div class="legs">'+tag(teal,t('滞后收益 + 天气','Lag + weather'))+tag(orange,t('只用滞后收益','Lagged return'))+tag(blue,t('买入持有','Buy and hold'))+'</div></div>'+
+  chartShell()+caption(t('拖动滑块查看当月末。图中统一按单边 8 个基点扣费，月间连续持仓。买入持有期末收益 ','Move the slider to inspect a month. All paths pay 8 bp per side and carry positions across months. Buy and hold ended at ')+signed(buy)+'%.')+'</section>'+
+  '<div class="two"><section><h2>'+t('按年比较预测误差','Forecast error by year')+'</h2>'+
+  table([t('年份','Year'),t('天数','Days'),t('滞后收益','Lag'),t('联合模型','Joint'),t('差值','Δ RMSE')],years)+
+  caption(t('均方根误差以百分点计。* 2026 年截至 11 月 30 日。','RMSE in percentage points. * 2026 ends on 30 November.'))+'</section>'+
+  '<section><div class="row"><h2>'+t('交易成本敏感性','Trading costs')+'</h2>'+
+  switches([0,8,20].map(k=>[k,k+' bp']),fee,'fee')+'</div>'+
+  table([t('信号','Signal'),t('持仓日','Held'),t('单边次数','Sides'),t('累计净收益','Net return')],modelRows,3)+
+  caption(t('费率仅影响本表。预测为正时满仓，否则持有现金。','Fees change only this table. Go long on a positive forecast, otherwise hold cash.'))+'</section></div>'+
+  '<section class="call"><b>'+t('误差差值的 95% 区间','95% interval for the difference')+'</b><p>['+s.block95_pp.map(v=>signed(v,5)).join(', ')+'] pp. '+
+  (lag===7?t('区间跨过零。现有样本无法确认加入天气能提高预测精度。','The interval includes zero. These data do not show a reliable improvement from weather.'):t('延迟 14 天的对照中，加入天气后误差更大。','Errors increased when using the 14-day weather lag.'))+
+  t(' 对相同交易日的误差按 20 天分块，重复抽样 2,000 次。',' Paired 20-session blocks, 2,000 resamples.')+'</p></section>'+
+  '<p class="sub">'+t('数据时点 · 使用入场前 ','Timing · Weather inputs are ')+lag+t(' 个自然日的 ERA5 再分析，以及入场前一个交易日已结束的收益。数据可能修订，单城结论不能外推到整只基金的各地资产。',' calendar days old at entry. Returns stop one session before execution. Revised ERA5 and adjusted prices limit historical realism. One city cannot represent all holdings.')+'</p>'+
+  footer('AtmosQuant','Tencent Finance · ERA5 via Open-Meteo · '+t('历史研究，无交易接口','Historical research only'),'LONG-RUN.md');
+}
+
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('language').textContent=t('EN','中文');
+ $('home').textContent=t('项目首页','Dashboard');
+ $('other').textContent=otherTitle();
+ $('other').href='https://heronlantern-pua.github.io/'+otherRepo+'/history.html?lang='+t('zh','en');
+ $('report').innerHTML=report();
+ draw();
+}
+$('language').onclick=()=>{en=!en;render()};
+$('report').onclick=e=>{
+ if(!e.target.dataset.action)return;
+ choose(e.target.dataset.action,Number(e.target.dataset.val));
+ render();
+ const selected=document.querySelector('button[data-action="'+e.target.dataset.action+'"][aria-pressed="true"]');
+ if(selected)selected.focus({preventScroll:true});
+};
+window.addEventListener('resize',draw);
+render();
+</script>
+</body>
+</html>
