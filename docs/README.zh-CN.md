@@ -30,6 +30,30 @@ ORDER BY extra_squared_error DESC, month LIMIT 5;
 
 生成逐日账本后，可再运行 `python -m atmosquant.review --daily results/history --out results/audit`。程序会逐笔检查当时可用的信息、持仓和交易费。`fees.csv` 中，7 天联合模型共发生 214 次单边交易，费用使累计收益下降约 9.14 个百分点。`allocation.csv` 按两种模型是否持仓分组，展示日收益差的算术和。月末最大回撤和逐日最大回撤采用不同频率，后者能捕捉月中低点。再次运行时用 `--out` 指定新目录。
 
+## 天气能帮助识别单日下跌 2% 的风险吗？
+
+沿用收益回测的 946 个样本外交易日，ETF 单日下跌至少 2% 的情况共出现 108 次，实际频率为 11.42%。模型每月重新拟合，基础变量包括已知的滞后收益、过去 20 个交易日收益的均方根和年度季节项。联合模型再加入温度、风速与太阳辐射。7 天和 14 天两种延迟只改变天气数据的可用日期，交易日和对照组一致。
+
+用预测概率与实际结果（发生记为 1，未发生记为 0）的平均平方差评价预测，这就是 Brier 分数，越低越好。对照组为 0.101799，加入 7 天和 14 天前的天气后分别为 0.102239 和 0.102449。主要的 20 日分块重抽样区间均包含零。这段历史未提供天气能改善下跌风险预测的明确证据。
+
+[分年结果与概率校准](DOWNSIDE.md) · [Python 模型](../atmosquant/tail_features.py) · [SQL 视图](../atmosquant/tail.sql)
+
+安装仓库依赖后，运行 `python -m atmosquant.downside --verify` 即可离线核对公开的汇总数据与报告。首次下载行情和天气的步骤与收益回测相同。已有 `results/sources` 缓存时，运行 `python -m atmosquant.downside --check` 会从头拟合，逐日结果只保存在本机。再次运行请用 `--out` 指定新目录。
+
+在生成的 `results/downside/downside.sqlite` 里运行下面的查询，可以看到每个概率区间的实际发生频率。空区间不会显示，`band` 从 0 到 4 分别对应低于 5%、5% 至不足 10%、10% 至不足 20%、20% 至不足 40% 和 40% 以上（含 40%）。
+
+```sql
+SELECT band, n, events, ROUND(mean_probability * 100, 2) AS predicted_pct,
+       ROUND(observed_rate * 100, 2) AS actual_pct
+FROM reliability
+WHERE delay_days = 7 AND model = 'joint'
+ORDER BY band;
+```
+
+## 复核网页构建
+
+[页面模板](../hub/history.template.html) 保留完整的样式、图表和交互代码。[构建程序](../atmosquant/site.py) 先核对月表与研究数据，再把数据嵌入独立网页。运行 `python -m atmosquant.site --check` 可检查每个字节是否一致，运行 `python -m atmosquant.site` 可以重新构建。仅生成的 `history.html` 标记为构建产物。两个实际执行的 SQL 文件均纳入语言统计。
+
 ## 原有短样本与单日模拟
 
 [在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [12 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)

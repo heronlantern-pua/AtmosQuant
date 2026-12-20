@@ -53,6 +53,44 @@ The first run stores five responses in `results/sources` and two daily ledgers, 
 
 For each test month, `train_end` is the final training label and `first_trade` is the first execution date. Fields ending in `_pct` are net monthly returns including actual turnover across month boundaries. Fields ending in `_mse` are mean squared errors in squared percentage points. Weight each MSE by `n` and take the square root after pooling. Multiplying the monthly growth factors reproduces net wealth up to display rounding.
 
+## Downside risk
+
+The [downside study](DOWNSIDE.md) asks a separate question on the same calendar. Define an event as an adjusted close-to-close return of −2% or worse, rounded to 12 decimal places before comparison. The threshold is an exploratory choice made after inspecting this sample. We report both delays, all years and all tested feature omissions.
+
+### What was available at entry?
+
+For a target ending at session T, reserve T−1 for execution. The last return ends at T−2. Compute the root mean square of the 20 simple returns ending there. Use sine and cosine of the entry date's annual phase (365.2425 days) to control for seasonality. The weather observations are dated 7 or 14 calendar days before entry. The longer warm-up leaves 439 training labels in the first fit. The first out-of-sample date is unchanged.
+
+Estimate logistic regression on the expanding training sample. Standardize within each fit and minimize summed binary log loss plus half the sum of squared slopes. The intercept is unpenalized. The penalty is fixed at one. Refit each month and update predictors each session. Also record the training event frequency and refit three variants dropping one weather input at a time. Overlapping training windows make the coefficient signs dependent across fits.
+
+### How are the forecasts scored?
+
+- **Brier score** averages squared differences between the probability and the zero-or-one outcome. A negative joint-minus-market difference favours weather.
+- **Log loss** uses natural logs and clips probabilities to [10⁻¹⁵, 1 − 10⁻¹⁵] for scoring. **AUC** gives tied scores half credit.
+- **Calibration** compares observed frequencies with mean predictions in fixed bands cut at 5%, 10%, 20% and 40%. The summary includes the count-weighted absolute gap. Bands with fewer observations carry more sampling uncertainty.
+- **Uncertainty** uses 2,000 circular paired block draws for each length, with seed 516160. Twenty sessions is the main comparison. At a 14-day weather delay the 60-session interval lies just above zero. The main interval crosses zero. These are exploratory comparisons using the same observations. No multiple-testing correction is applied.
+
+### Refit and inspect
+
+```sh
+python -m atmosquant.downside --verify
+python -m atmosquant.downside --cache results/sources --check
+```
+
+The first command checks the [public aggregate file](downside.json) against the return study's dates, sample fingerprints and subtotals. The second requires the same source cache as the return replay. It checks both model outputs and writes local evidence into a new `results/downside` folder. Use `--out` for subsequent runs.
+
+In `downside.sqlite`, `observation` has one row per session. `forecast` stores the six forecasts for each delay. This [SQL](../atmosquant/tail.sql) query pairs the control and full model on the same days and pools by calendar year.
+
+```sql
+SELECT SUBSTR(day, 1, 4) AS year, COUNT(*) AS sessions, SUM(event) AS events,
+       ROUND(AVG(brier_gap), 6) AS gap
+FROM paired_loss
+WHERE delay_days = 7
+GROUP BY year ORDER BY year;
+```
+
+The daily prediction files, fitted slopes, local database and vendor responses stay in the ignored results directory. The published note can be checked without those files. This test estimates forecast quality for one ETF. It does not estimate a trading profit.
+
 ## Sources and limits
 
 - [SSE listing notice](https://www.sse.com.cn/disclosure/announcement/listing/c/c_20210203_5316830.shtml) identifies the first trading day. [Tencent Finance](https://gu.qq.com/sh516160) supplies the `qfqday` adjusted close series. This choice accommodates the large change in share units in September 2024. The third download includes December 2026, which is excluded before feature engineering. The archived December exercise used unadjusted observations on a shorter window. The main repository retains the original study.
