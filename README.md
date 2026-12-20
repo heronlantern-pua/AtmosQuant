@@ -33,6 +33,14 @@ Run `python -m atmosquant.review` offline with Python 3.12. It reads the checked
 
 For a [daily audit](atmosquant/ledger.py) after the long test, run `python -m atmosquant.review --daily results/history --out results/audit`. It verifies the training cut-off, dates, position changes and final exit fees. In the seven-day joint model, 214 one-way trades reduced the compounded result by 9.14 percentage points. Monthly outputs alone cannot recover daily drawdowns. Use a new output directory for each run.
 
+## Can weather flag a 2% ETF loss?
+
+The ETF lost at least 2% on **108 of 946** test days. The seven-day weather model assigned an average probability of 13.24% to a loss of that size. The observed frequency was 11.42%. Its Brier score was 0.102239, slightly worse than 0.101799 for the same regression without weather. The main 20-session interval for the difference spans zero.
+
+[Probability calibration and feature tests](docs/DOWNSIDE.md) · [Study design](docs/LONG-RUN.md#downside-risk) · [Python implementation](atmosquant/downside.py) · [SQL views](atmosquant/tail.sql)
+
+Run `python -m atmosquant.downside --verify` to check the published aggregate tables offline. After the long ETF test, run `python -m atmosquant.downside --check` to refit all 47 monthly windows at both delays. The second command writes dated probability forecasts, training coefficients and `downside.sqlite` under `results/downside/`.
+
 ## Explore the synthetic weather dashboard
 
 A buyer pays customers to move 12 MWh of evening demand to midday, expecting strong solar generation. Change the wind, temperature and sunlight to see what happens when those expectations fail.
@@ -86,5 +94,7 @@ node --test tests/*.test.cjs
 ```
 
 The first analysis prints the two rows in [benchmarks.csv](docs/benchmarks.csv). The second writes `summary.json` and `trades.csv`. For the procurement case, follow the [two-repository setup](INTEGRATION.md) to build a SQLite review file and compare Python with the browser. See the [verification record](docs/VERIFICATION.md) for the checks and their limits.
+
+**Rebuild the static page.** Run `python -m atmosquant.site --check` for a byte comparison or `python -m atmosquant.site` to rebuild [history.html](history.html) from the [handwritten template](hub/history.template.html) and validated monthly evidence. The page embeds its data and works offline. The [repository attributes](.gitattributes) count both executable SQL files and mark only this reproducible HTML output as generated. The template, styles and browser scripts remain source files.
 
 The [original weather site](https://btbuweather.com/) and its [quant lab](https://btbuweather.com/carbon#lab) update independently. The public project supports research and manual review. It places no orders and certifies no emissions reductions.

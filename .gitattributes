@@ -2,3 +2,8 @@
 *.jpg binary
 *.png binary
 *.pdf binary
+
+# Executable SQLite schemas and views used by the research commands.
+/atmosquant/*.sql linguist-language=SQL linguist-detectable
+# Rebuilt from hub/history.template.html and the checked research data.
+/history.html linguist-generated=true
