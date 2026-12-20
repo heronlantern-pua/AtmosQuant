@@ -1,5 +1,12 @@
 # Research edition history
 
+## 20 December 2026
+
+- Linked the weather dashboard, procurement simulation, carbon budget and historical ETF replay. The [guide](INTEGRATION.md) describes the CSV, JSON and SQLite outputs.
+- Added the paired return-lag comparison and a check for overlap between the two test windows.
+- Exposed five-seed repeats and per-run downloads for the selected price cap. Cross-checked the exported 21 MW case against both Python and browser results.
+- Replaced four viewport captures with full pages and added the integrated dashboard and companion views to the [gallery](docs/GALLERY.md). The archived research samples remain unchanged.
+
 ## V1.0 · 17 December 2026
 
 - Extracted the quantitative browser kernels and prepared a reduced, dated research panel.
