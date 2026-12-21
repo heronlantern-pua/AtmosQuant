@@ -23,14 +23,14 @@ section{background:white;border:1px solid var(--edge);border-radius:12px;padding
 .row>span:nth-child(n+3){text-align:right}
 .heading{color:var(--muted);font-size:13px;border:0;padding-top:2px}
 .series b{display:inline-block;width:62px}
-.track{height:24px;position:relative;background:linear-gradient(90deg,#eff8f6 0 40%,#fff6ef 40% 100%)}
-.track:before{content:"";position:absolute;left:40%;height:100%;width:1px;background:#6a7d83}
+.track{height:24px;position:relative;background:linear-gradient(90deg,#eff8f6 0 var(--zero),#fff6ef var(--zero) 100%)}
+.track:before{content:"";position:absolute;left:var(--zero);height:100%;width:1px;background:#6a7d83}
 .track i{position:absolute;top:11px;height:2px;background:currentColor}
 .track em{position:absolute;margin-left:-5px;top:7px;border-radius:50%;height:10px;width:10px;background:currentColor}
 .negative{color:var(--teal)}
 .positive{color:var(--rust)}
 .axis{display:flex;justify-content:space-between;position:relative}
-.axis b{position:absolute;left:40%;transform:translateX(-50%)}
+.axis b{position:absolute;left:var(--zero);transform:translateX(-50%)}
 .note,footer{font-size:14px;color:var(--muted)}
 .note{margin:10px 0 4px}
 h2{margin:24px 0 5px;font-size:21px}
@@ -58,7 +58,7 @@ header,nav{gap:11px}button{padding:9px 10px}
 <button value="510500" aria-pressed="false">510500 · CSI 500</button>
 </div>
 <section aria-label="Change in root mean squared error">
-<div class="row heading"><span>ETF / Model</span><span class="axis">−0.02<b>0</b>+0.03</span><span>Δ RMSE</span><span>95% interval</span></div>
+<div class="row heading"><span>ETF / Model</span><span class="axis"><span></span><b>0</b><span></span></span><span>Δ RMSE</span><span>95% interval</span></div>
 <div id="chart" aria-live="polite">Loading the <a href="comparison.csv">published comparisons</a>…</div>
 <div class="note">Units are percentage points of daily return. Each dot marks the change in RMSE. The line shows its paired 95% interval. Values left of zero favour adding weather.</div>
 </section>
@@ -72,17 +72,35 @@ header,nav{gap:11px}button{padding:9px 10px}
 <p>Adjusted closes from Tencent Finance. ERA5 via <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Weather features are lagged and aligned to trading dates.</p>
 </footer>
 </main>
+<script id="comparison-scale">
+function comparisonData(csv) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  if (lines.length !== 9 || !header.endsWith('delta_pp,ci_low,ci_high')) {
+    throw Error('Unexpected results file');
+  }
+  const points = lines.map(line => {
+    const fields = line.split(',');
+    const [symbol, model] = fields;
+    const [delta, low, high] = fields.slice(6).map(Number);
+    if (fields.length !== 9 || fields.some(x => !x.trim()) ||
+        ![delta, low, high].every(Number.isFinite) || low > high) {
+      throw Error('Invalid interval');
+    }
+    return { symbol, model, delta, low, high };
+  });
+  // Include the estimate itself, even if a percentile interval misses it.
+  // Keep the same axis while switching funds so lengths stay comparable.
+  const start = Math.floor(100 * Math.min(-0.01, ...points.map(p => Math.min(p.low, p.delta)))) / 100;
+  const end = Math.ceil(100 * Math.max(0.01, ...points.map(p => Math.max(p.high, p.delta)))) / 100;
+  const position = x => (x - start) / (end - start) * 100;
+  return { points, start, end, position };
+}
+</script>
 <script>
 const chart = document.querySelector('#chart');
 const filters = document.querySelectorAll('button');
-const position = x => (x + 0.02) / 0.05 * 100;
-const signed = x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(5);
-function series(fields) {
-  const [symbol, model] = fields;
-  const [delta, low, high] = fields.slice(6).map(Number);
-  if (!(low >= -0.02 && low <= delta && delta <= high && high <= 0.03)) {
-    throw Error('Check the scale against the data');
-  }
+const signed = (x, digits = 5) => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(digits);
+function series({symbol, model, delta, low, high}, position) {
   const row = document.createElement('div');
   row.className = 'row series';
   row.dataset.symbol = symbol;
@@ -101,9 +119,12 @@ function series(fields) {
 async function load() {
   const response = await fetch('comparison.csv');
   if (!response.ok) throw Error('Comparison file unavailable');
-  const [header, ...lines] = (await response.text()).trim().split(/\r?\n/);
-  if (lines.length !== 9 || !header.endsWith('delta_pp,ci_low,ci_high')) throw Error('Unexpected data');
-  const rows = lines.map(line => series(line.split(',')));
+  const { points, start, end, position } = comparisonData(await response.text());
+  document.querySelector('section').style.setProperty('--zero', position(0) + '%');
+  const axis = document.querySelector('.axis');
+  axis.firstChild.textContent = signed(start, 2);
+  axis.lastChild.textContent = signed(end, 2);
+  const rows = points.map(point => series(point, position));
   function show(selected) {
     for (const button of filters) button.setAttribute('aria-pressed', String(selected === button));
     chart.replaceChildren(...rows.filter(row => !selected.value || selected.value === row.dataset.symbol));
