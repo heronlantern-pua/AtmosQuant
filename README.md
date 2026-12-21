@@ -2,6 +2,20 @@
 
 [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
 
+## Does Shenzhen weather help across three ETFs?
+
+[Explore the nine estimates](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html) · [Methods and replication](docs/COMPARISON.md) · [Python](atmosquant/multifund.py) · [Monthly errors](docs/comparison-months.csv) · [SQL checks](tests/database.mjs)
+
+I compared the same 946 out-of-sample dates for the clean energy (516160), CSI 300 (510300) and CSI 500 (510500) ETFs. Each month I refit a return-only model and a second model with three weather variables. The table shows the change in daily return RMSE in percentage points. Negative values favour adding weather.
+
+| ETF | OLS | Random forest | XGBoost |
+| --- | ---: | ---: | ---: |
+| 516160 | +0.00458 | −0.00204 | +0.01374 |
+| 510300 | +0.00052 | +0.00236 | +0.00298 |
+| 510500 | +0.00216 | −0.00137 | +0.01072 |
+
+Only two estimates improved, both for the random forest. Both 95% intervals included zero. This gave me little reason to trade on the weather signal. In the [companion study](https://github.com/heronlantern-pua/AtmosQuant-Risk#what-happens-when-demand-moves), weather enters a different decision through the volume of power that must be purchased. The ETF forecasts do not drive that simulation.
+
 [Forecast and risk console](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en) · [Flask API](atmosquant/service.py) · [Forecast SQL](atmosquant/forecast.sql) · [Installation and methods / 中文](SERVICE.md) · [Scheduled checks](https://github.com/heronlantern-pua/AtmosQuant/actions/workflows/weather.yml)
 
 ## From a weather forecast to a procurement decision

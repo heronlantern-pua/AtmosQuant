@@ -7,3 +7,4 @@ __pycache__/
 results/
 *.sqlite*
 *check.json
+node_modules/
