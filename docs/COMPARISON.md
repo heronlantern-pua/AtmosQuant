@@ -8,6 +8,12 @@ I wanted to see whether a linear specification or a single fund could explain th
 
 The difference is RMSE with weather minus RMSE with only the lagged return, in **percentage points of daily return**. A negative number indicates lower error. For 516160, adding weather to the random forest moved RMSE from 1.88644 to 1.88440. Its paired 95% interval for the change runs from −0.01867 to +0.01488. Both directions remain plausible. Eight intervals include zero. The ninth, for XGBoost on 510500, points to a larger error. These results offer little support for a repeatable forecasting gain.
 
+## How sensitive is the result to one month?
+
+In the [monthly check](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html#sensitivity), each row compares the original score with the same score after removing one month of target dates. For the 516160 random forest, the 22 trading days in January 2024 had a mean squared error of 5.62663 with returns alone and 4.79563 with weather, in squared percentage points. Across the other 924 dates, adding weather raised RMSE by 0.00317 percentage points.
+
+Of the 47 possible single-month omissions, three reverse the sign for this comparison (February 2023, January 2024 and September 2025). This diagnostic keeps every fitted forecast, including later forecasts trained on those months. It measures how individual months affect the score. It supplies neither a new holdout period nor a new confidence interval.
+
 ## Recreate the comparison
 
 1. Tencent Finance supplies adjusted daily closes for sh516160, sh510300 and sh510500. All three required the provider’s qfqday field. An initial solar ETF candidate, 515790, supplied only the day field and was excluded before fitting to keep a consistent adjustment basis. The source URLs and date slices appear in [multifund.py](../atmosquant/multifund.py).

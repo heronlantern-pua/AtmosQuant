@@ -34,6 +34,12 @@ section{background:white;border:1px solid var(--edge);border-radius:12px;padding
 .note,footer{font-size:14px;color:var(--muted)}
 .note{margin:10px 0 4px}
 h2{margin:24px 0 5px;font-size:21px}
+#sensitivity{scroll-margin:20px}
+#month{font:inherit;padding:4px 8px;color:var(--ink);background:white;border:1px solid #879da2;border-radius:4px}
+table{font-size:14px;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;margin:12px 0}
+td,th{text-align:right;border-bottom:1px solid var(--edge);padding:6px 3px}
+th:first-child{text-align:left}tbody th{font-weight:400}
+@media(max-width:450px){table{font-size:13px}tbody th span{display:block}}
 footer{border-top:1px solid var(--edge);padding-top:14px}
 @media(max-width:760px){
 main{padding:16px}section{padding:12px}.heading{display:none}
@@ -61,6 +67,13 @@ header,nav{gap:11px}button{padding:9px 10px}
 <div class="row heading"><span>ETF / Model</span><span class="axis"><span></span><b>0</b><span></span></span><span>Δ RMSE</span><span>95% interval</span></div>
 <div id="chart" aria-live="polite">Loading the <a href="comparison.csv">published comparisons</a>…</div>
 <div class="note">Units are percentage points of daily return. Each dot marks the change in RMSE. The line shows its paired 95% interval. Values left of zero favour adding weather.</div>
+</section>
+<h2 id="sensitivity">How much did one month matter?</h2>
+<p>For 516160 the random forest made smaller errors with weather over the full period. Remove the 22 dates in January 2024 from the score and the result goes the other way. Try another month or use the ETF filter above.</p>
+<section aria-labelledby="sensitivity">
+<label for="month">Month to leave out </label><select id="month" disabled></select>
+<div id="recheck" aria-live="polite">Loading <a href="comparison-months.csv">monthly errors</a>…</div>
+<p class="note">Both columns show the change in RMSE from adding weather, in percentage points. Negative values favour weather. Only the scoring dates change. The fitted models and the full-sample intervals above stay fixed.</p>
 </section>
 <h2>What changed between forecasts?</h2>
 <p>Each model first used the last available return. Its second fit added Shenzhen temperature, wind and solar radiation from seven days before entry. Both fits used the same 946 target dates and 47 monthly refits. Intervals use 2,000 paired block resamples without a multiple-testing adjustment.</p>
@@ -95,6 +108,58 @@ function comparisonData(csv) {
   const position = x => (x - start) / (end - start) * 100;
   return { points, start, end, position };
 }
+
+// Pool squared errors by test date before taking either square root.
+function monthScores(csv, points) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  const groups = points.map(({symbol, model}) => ({symbol, model, data: new Map()}));
+  const counts = new Map();
+  if (header !== 'symbol,model,month,train_end,first_entry,sessions,lag_mse_pp2,joint_mse_pp2') {
+    throw Error('Unexpected monthly columns');
+  }
+  for (const line of lines) {
+    const fields = line.split(',');
+    const [symbol, model, month] = fields;
+    const group = groups.find(g => g.symbol === symbol && g.model === model);
+    const [n, lag, joint] = fields.slice(5).map(Number);
+    if (fields.length !== 8 || fields.some(x => !x.trim()) || !group || group.data.has(month) ||
+        !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || !Number.isInteger(n) || n < 1 ||
+        (counts.has(month) && counts.get(month) !== n) ||
+        ![lag, joint].every(x => Number.isFinite(x) && x >= 0)) {
+      throw Error('Invalid monthly record');
+    }
+    counts.set(month, n);
+    group.data.set(month, {n, lag, joint});
+  }
+  const months = [...counts.keys()].sort();
+  const total = [...counts.values()].reduce((a, b) => a + b, 0);
+  if (months.length !== 47 || total !== 946 || groups.some(g => g.data.size !== months.length)) {
+    throw Error('Incomplete comparison panel');
+  }
+  function score(data, skip) {
+    let n = 0, lag = 0, joint = 0;
+    for (const [month, row] of data) {
+      if (month === skip) continue;
+      n += row.n;
+      lag += row.n * row.lag;
+      joint += row.n * row.joint;
+    }
+    return Math.sqrt(joint / n) - Math.sqrt(lag / n);
+  }
+  for (const [i, group] of groups.entries()) {
+    group.full = score(group.data);
+    if (Math.abs(group.full - points[i].delta) > 1e-8) throw Error('Mismatched releases');
+  }
+  function omit(month) {
+    if (!counts.has(month)) throw Error('Unknown month');
+    return {
+      sessions: total - counts.get(month),
+      rows: groups.map(({symbol, model, full, data}) =>
+        ({symbol, model, full, reduced: score(data, month)}))
+    };
+  }
+  return { months, omit };
+}
 </script>
 <script>
 const chart = document.querySelector('#chart');
@@ -116,6 +181,49 @@ function series({symbol, model, delta, low, high}, position) {
   interval.textContent = '[' + signed(low) + ', ' + signed(high) + ']';
   return row;
 }
+const monthSelect = document.querySelector('#month');
+const recheck = document.querySelector('#recheck');
+async function loadMonths(points) {
+  const reply = await fetch('comparison-months.csv');
+  if (!reply.ok) throw Error('Monthly file unavailable');
+  const panel = monthScores(await reply.text(), points);
+  for (const month of panel.months) monthSelect.add(new Option(month, month));
+  monthSelect.value = '2024-01';
+  function update() {
+    const month = monthSelect.value;
+    const { sessions, rows } = panel.omit(month);
+    const filter = document.querySelector('.filters [aria-pressed="true"]').value;
+    const table = document.createElement('table');
+    const heading = table.createTHead().insertRow();
+    for (const title of ['ETF / Model', 'All 946 dates', 'Without ' + month + ' (' + sessions + ' dates)']) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = title;
+      heading.append(th);
+    }
+    const body = table.createTBody();
+    for (const result of rows) {
+      if (filter && filter !== result.symbol) continue;
+      const tr = body.insertRow();
+      const label = document.createElement('th');
+      label.scope = 'row';
+      const model = document.createElement('span');
+      model.textContent = result.model;
+      label.append(result.symbol + ' ', model);
+      tr.append(label);
+      tr.insertCell().textContent = signed(result.full);
+      tr.insertCell().textContent = signed(result.reduced);
+    }
+    recheck.replaceChildren(table);
+  }
+  for (const button of filters) button.addEventListener('click', update);
+  monthSelect.onchange = update;
+  update();
+  monthSelect.disabled = false;
+}
+function unavailable() {
+  recheck.innerHTML = 'Monthly check unavailable. <a href="comparison-months.csv">Open the monthly CSV</a>.';
+}
 async function load() {
   const response = await fetch('comparison.csv');
   if (!response.ok) throw Error('Comparison file unavailable');
@@ -131,8 +239,10 @@ async function load() {
   }
   for (const button of filters) button.onclick = () => show(button);
   show(filters[0]);
+  loadMonths(points).catch(unavailable);
 }
 load().catch(() => {
+  unavailable();
   chart.innerHTML = 'Could not load the chart. <a href="comparison.csv">Open the results CSV</a>.';
   for (const button of filters) button.disabled = true;
 });

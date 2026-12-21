@@ -1,26 +1,32 @@
 # 天象量化 AtmosQuant
 
-## 两个项目的整体研究逻辑
+[一页英文摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [六城天气预报](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=zh) · [ETF 回测](https://heronlantern-pua.github.io/AtmosQuant/history.html) · [购电与碳排放](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html) · [English](../README.md)
 
-[一页英文项目摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [查看中文高清流程图](research-map-zh.png) · [English flowchart](research-map-en.png)
+最早做新能源 ETF 516160 的回测时，天气模型在 22 个交易日里猜对了 15 天的涨跌。那段时间恰好有 15 天下跌，每天都猜跌也能得到同样的结果。于是我们把样本扩展到三只 ETF，在同一批交易日上对照加入天气前后的预测误差。
 
-![多源气象数据经过清洗、特征工程和气象因子构建，进入 AtmosQuant 的 ETF 收益预测、策略回测和因子检验。AtmosQuant-Risk 将气象因子用于能源金融风险管理、极端天气压力测试和碳排放与 ESG 分析，支持金融风险与低碳决策。](research-map-zh.png)
+<a id="两个项目的整体研究逻辑"></a>
 
-[六城气象看板](../SERVICE.md)将 Open-Meteo 和 MET Norway 的逐小时预报对齐。主项目另取深圳历史天气和 ETF 价格，分别检验天气能否改善收益预测，以及计入交易成本后策略表现如何。
+![多源气象资料经过清洗与因子构建，分别用于 ETF 预测、回测与因子检验，以及购电风险、天气压力测试和碳排放分析。](research-flow.webp)
 
-虚线表示研究问题的延伸。即使天气对 ETF 收益的预测作用有限，高温仍会增加用电需求，弱风和低光照也会影响发电量。[AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk)据此测算补电缺口，比较成本与排放，并核对用户授权、保底负荷和电量平衡。购电方案由人工复核，计算过程不依赖 ETF 预测结果。
+[查看研究逻辑原图](research-flow.webp) · [16 张完整页面截图](GALLERY.md)
+
+图左边研究的是收益率。已知最近一期收益后，深圳的气温、风速和太阳辐射还能提供多少信息？右边的 [AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md) 研究的是购电缺口。高温时用电需求上升，风小、日照弱时发电量可能下降，缺口要花多少钱补上？两个项目各自取数，购电模型不使用 ETF 的预测结果。
 
 ## 多 ETF 与机器学习对照
 
 [交互结果](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html) · [方法与复跑命令](COMPARISON.md) · [Python 实现](../atmosquant/multifund.py) · [九组汇总](comparison.csv) · [逐月误差](comparison-months.csv) · [数据库验证](../tests/database.mjs)
 
-深圳气温、风速、辐射能否改善次日 ETF 收益预测？选取 516160、510300、510500 三只 ETF，每只保留 1,408 个共同交易日收盘价。用相同的 946 个样本外目标日，按月重估线性回归、随机森林和 XGBoost，分别比较仅含滞后收益与加入气象因子的结果。每组有 47 个测试月。
+每只 ETF 有 1,408 个收盘价。我们用 2023 年 1 月至 2026 年 11 月的 946 个交易日检验预测，按月重新拟合线性回归、随机森林和 XGBoost。每个模型先只用滞后收益，再加上入场日往前推 7 个自然日那一天的气象数据。
 
 九组中，只有 516160 和 510500 的随机森林误差小幅下降，分别下降 0.00204 和 0.00137 个百分点，两组的 95% 区间都跨零。现有样本不足以证明天气能稳定提升预测精度。价格和再分析气象资料都可能修订，结论限于本次历史回放。
 
+以 516160 的随机森林为例。[把 2024 年 1 月从评分中剔除](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html#sensitivity)，保留其余 924 天的原始预测。加入天气后，剩余样本的均方根误差反而增加了 0.00317 个百分点。可以在页面上换一个月份，查看另外八组结果是否也会改变方向。
+
 用内存 PostgreSQL（PGlite）从 423 条月度记录重算九组误差差值，另测重复键、时间重叠、外键失配。在线天气页仍读取定时 Flask 产物，运行记录仍使用 SQLite。[购电风险联测](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)单独考察采购尾部成本、排放和用电约束。
 
-## 长期历史研究
+<a id="长期历史研究"></a>
+
+## 516160 的线性回归与交易回测
 
 [深圳气象与 ETF](https://heronlantern-pua.github.io/AtmosQuant/history.html) · [电力与碳排放](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html) · [逐月数据](months.csv)
 
@@ -28,7 +34,12 @@
 
 网页可切换入场前 7 天或 14 天的气象记录，比较单边 0、8、20 个基点的交易费用。每一笔预测只使用训练截止日及以前的标签。数据可能事后修订，这项回溯研究无法证明实盘效果。详细日期和统计方法见[研究记录](LONG-RUN.md)。
 
+<details>
+<summary>展开查看 946 个交易日的回测全页</summary>
+
 [![946 个交易日的样本外检验](images/etf-history-zh.jpg)](images/etf-history-zh.jpg)
+
+</details>
 
 首次在项目根目录运行 `python -m pip install -r requirements.txt`，再运行 `python -m atmosquant.walkforward --fetch --check`。原始响应保存在本地，逐日预测与交易账本保存在 `results/history`。第二次可用 `python -m atmosquant.walkforward --out results/cached --check` 离线复核。
 
@@ -76,11 +87,16 @@ ORDER BY band;
 
 ## 原有短样本与单日模拟
 
-[在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [12 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
+[在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [16 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
 
-深圳的天气曲线能回答两类问题。对售电公司来说，中午的日照关系到要补买多少电。对持有新能源 ETF 的投资者来说，一座城市的天气能否帮助判断基金涨跌，需要另外检验。这里用一个模拟用电日和两份历史行情分别做这两项研究。
+天气页提供一段可调节的模拟数据。把中午的光照调低，观察光伏发电量、补电量和成本如何一起变化。切换到 ETF 页时，程序读取另存的历史行情。
+
+<details>
+<summary>展开查看模拟天气页面</summary>
 
 [![深圳合成样例的气温曲线和三个研究入口](images/weather-zh.jpg)](images/weather-zh.jpg)
+
+</details>
 
 ## 把晚高峰的用电挪到中午，能省多少钱？
 
