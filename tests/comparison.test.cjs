@@ -31,3 +31,42 @@ test('a wider interval expands the axis, and invalid data fails validation', () 
   assert.throws(() => prepare(csv.replace(upper, '-1')), /Invalid interval/);
   assert.throws(() => prepare(csv.trim().split('\n').slice(0, -1).join('\n')), /Unexpected results/);
 });
+
+const panel = vm.runInNewContext(source + '\nmonthScores');
+const monthly = read('comparison-months.csv');
+const estimates = prepare(csv).points;
+
+test('all nine pooled scores match the published changes, even with unordered months', () => {
+  const [header, ...lines] = monthly.trim().split('\n');
+  const results = panel([header, ...lines.reverse()].join('\n'), estimates);
+  assert.equal(results.months.length, 47);
+  for (const month of results.months) {
+    const { rows, sessions } = results.omit(month);
+    assert.equal(rows.length, 9);
+    assert(sessions < 946 && sessions > 900);
+    rows.forEach(({full, reduced}, i) => {
+      assert(Math.abs(full - estimates[i].delta) < 1e-8);
+      assert(Number.isFinite(reduced));
+    });
+  }
+});
+
+test('omitting January 2024 from scoring reverses the 516160 forest comparison', () => {
+  const results = panel(monthly, estimates);
+  const { rows, sessions } = results.omit('2024-01');
+  const clean = rows.find(r => r.symbol === '516160' && r.model === 'Random forest');
+  assert.equal(sessions, 924);
+  assert.equal(clean.full.toFixed(5), '-0.00204');
+  assert.equal(clean.reduced.toFixed(5), '0.00317');
+  assert.throws(() => results.omit('2022-12'), /Unknown month/);
+});
+
+test('the monthly check rejects incomplete, duplicate and inconsistent records', () => {
+  const lines = monthly.trim().split('\n');
+  assert.throws(() => panel(lines.slice(0, -1).join('\n'), estimates), /Incomplete/);
+  assert.throws(() => panel([...lines, lines[1]].join('\n'), estimates), /Invalid monthly/);
+  for (const bad of ['NaN', '', '-0.1']) {
+    assert.throws(() => panel(monthly.replace('2.1213021715', bad), estimates), /Invalid monthly/);
+  }
+  assert.throws(() => panel(monthly.replace('2.1213021715', '10'), estimates), /Mismatched/);
+});
