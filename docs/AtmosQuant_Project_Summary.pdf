@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2+0 20 0 R /F3+0 24 0 R
+/F1 2 0 R /F2+0 30 0 R /F3+0 34 0 R
 >>
 endobj
 2 0 obj
@@ -30,83 +30,154 @@ endobj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/images/AtmosQuant-lab.jpg)
->> /Border [ 0 0 0 ] /Rect [ 36 735.3898 80.33921 748.7898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 36 738.3898 80.33921 751.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/images/AtmosQuant-backtest.jpg)
->> /Border [ 0 0 0 ] /Rect [ 112 735.3898 189.51 748.7898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 112 738.3898 189.51 751.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/images/AtmosQuant-heat.jpg)
->> /Border [ 0 0 0 ] /Rect [ 222 735.3898 290.2449 748.7898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 222 738.3898 290.2449 751.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/images/AtmosQuant-weather.jpg)
->> /Border [ 0 0 0 ] /Rect [ 323 735.3898 390.2758 748.7898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 323 738.3898 390.2758 751.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html)
->> /Border [ 0 0 0 ] /Rect [ 36 320.8898 290.6378 582.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant/blob/main/SERVICE.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 635.8898 535.2756 663.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk)
->> /Border [ 0 0 0 ] /Rect [ 304.6378 320.8898 559.2756 582.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant/blob/main/atmosquant/forecast.py)
+>> /Border [ 0 0 0 ] /Rect [ 60 594.8898 535.2756 622.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant)
->> /Border [ 0 0 0 ] /Rect [ 36 57.38976 66.31987 70.83976 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant/blob/main/atmosquant/multifund.py)
+>> /Border [ 0 0 0 ] /Rect [ 60 553.8898 535.2756 581.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html)
->> /Border [ 0 0 0 ] /Rect [ 97 57.38976 176.0991 70.83976 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant)
+>> /Border [ 0 0 0 ] /Rect [ 110.5 496.8898 336.5 535.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 13 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk)
->> /Border [ 0 0 0 ] /Rect [ 226 57.38976 305.3307 70.83976 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html)
+>> /Border [ 0 0 0 ] /Rect [ 36 434.8898 156 474.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en)
->> /Border [ 0 0 0 ] /Rect [ 336 57.38976 423.6252 70.83976 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en)
+>> /Border [ 0 0 0 ] /Rect [ 163.5 434.8898 283.5 474.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 15 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant/blob/main/docs/COMPARISON.md)
->> /Border [ 0 0 0 ] /Rect [ 463 57.38976 541.6228 70.83976 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 291 434.8898 411 474.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 16 0 obj
 <<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk)
+>> /Border [ 0 0 0 ] /Rect [ 418.5 434.8898 559.2756 474.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md)
+>> /Border [ 0 0 0 ] /Rect [ 95.27559 372.8898 243.2756 411.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/MODEL.md)
+>> /Border [ 0 0 0 ] /Rect [ 253.2756 372.8898 401.2756 411.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/PILOT.md)
+>> /Border [ 0 0 0 ] /Rect [ 411.2756 372.8898 559.2756 411.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en)
+>> /Border [ 0 0 0 ] /Rect [ 149.2756 310.8898 505.2756 351.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant)
+>> /Border [ 0 0 0 ] /Rect [ 36 68.38976 65.9811 81.73976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html)
+>> /Border [ 0 0 0 ] /Rect [ 97 68.38976 175.2153 81.73976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant-Risk)
+>> /Border [ 0 0 0 ] /Rect [ 224 68.38976 302.4444 81.73976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en)
+>> /Border [ 0 0 0 ] /Rect [ 338 68.38976 424.6462 81.73976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/heronlantern-pua/AtmosQuant/blob/main/docs/COMPARISON.md)
+>> /Border [ 0 0 0 ] /Rect [ 470 68.38976 547.7443 81.73976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
 /Annots [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 
-  15 0 R ] /Contents 28 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 27 0 R /Resources <<
+  15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 
+  25 0 R ] /Contents 38 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
 /FormXob.ea2b95cd4b7000a7a66afba284647204 3 0 R
 >>
@@ -116,7 +187,7 @@ endobj
 >> /Type /Page
 >>
 endobj
-17 0 obj
+27 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 670
 >>
@@ -124,7 +195,7 @@ stream
 xœmÕÛjQÆñ{Ÿb.[JÑí:¥ BxÑM_Àè6â(£¹ÈÛw}~’nÚèú3›ùÝ­ñíânÑoOÝøû°_=ÔS·Ùöë¡÷/ÃªvõiÛÊ´[oW§ËÝùµ[Fã<üðz<ÕÝ¢ßìG³Y7þ‘§áµ{w}¾>,úS>ÞìŸ×ïGãoÃºÛþéÿO^‡çº«ý©›Œæón]7ù‰/ËÃ×å®vãŽüyáçë¡vÓó}¡rµ_×ãa¹ªÃ²ª£Ùd2ïfq?Õ~ý×³2½â™ÇÍê×r¸¼;Ékž]šž6-MkÓÖ´7M_5ý©éë¦oš¾mú®éÏMßÿéÒøKã/¿4þÒøKã/¿4þÒøKã/¿4þÒøKã/¿4þ)ýÓsÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽlúsdÓŸ#›þÙôçÈ¦?G6ý9²éÏ‘MŽÑLèø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_èø…~_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…_éWø•~…ßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßè7ø~ƒßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡ßéwø~‡?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþ€?èøƒþË†¸lì
 ì¹·´z†\Oçex^<X9Û¾¾íËÃþ€SøýÚž3endstream
 endobj
-18 0 obj
+28 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 8302 /Length1 12392
 >>
@@ -156,16 +227,16 @@ J„Ö2Tóû°ôµeÀwð£0o
 úfz÷ÆÈW% ãü¸ß[‡
 öä‘™ý@¤.‚žBøô§¡Sÿ™ìo­“à	ýË5{Ê¾¾(Nº3¸¨ÄËÐ™Û)Ø]×mÉ+œãühÔø¸eu9™ã†õÀW5Q&h{*Ðï#xXŸ~|¹ÈÄcÉ¿q`ÿÈ'ìïôÿüww/ÜÇ¼†þ;–m”endstream
 endobj
-19 0 obj
+29 0 obj
 <<
-/Ascent 968.75 /CapHeight 727.5391 /Descent -241.2109 /Flags 262148 /FontBBox [ -787.5977 -334.4727 2583.008 1112.793 ] /FontFile2 18 0 R 
+/Ascent 968.75 /CapHeight 727.5391 /Descent -241.2109 /Flags 262148 /FontBBox [ -787.5977 -334.4727 2583.008 1112.793 ] /FontFile2 28 0 R 
   /FontName /AAAAAA+Inter-Bold /ItalicAngle 0 /MissingWidth 656.25 /StemV 165 /Type /FontDescriptor
 >>
 endobj
-20 0 obj
+30 0 obj
 <<
-/BaseFont /AAAAAA+Inter-Bold /FirstChar 0 /FontDescriptor 19 0 R /LastChar 127 /Name /F2+0 /Subtype /TrueType 
-  /ToUnicode 17 0 R /Type /Font /Widths [ 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
+/BaseFont /AAAAAA+Inter-Bold /FirstChar 0 /FontDescriptor 29 0 R /LastChar 127 /Name /F2+0 /Subtype /TrueType 
+  /ToUnicode 27 0 R /Type /Font /Widths [ 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
   585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
   585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
   585.9375 585.9375 236.8164 337.8906 551.7578 648.9258 654.7852 1015.625 671.875 338.8672 
@@ -180,14 +251,14 @@ endobj
   580.0781 602.0508 572.7539 468.75 371.582 468.75 678.7109 656.25 ]
 >>
 endobj
-21 0 obj
+31 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 684
 >>
 stream
 xœuÕÝjQ†ás¯b[JÑ=ë/Ò¤ô‡¦7`t'â(£9ÈÝw}~’nJ; ëg˜ƒ5½¾»¹6Çnú}Ü­îë±{Üë±v/ãªvõi3LJß­7«ãùìô½Ú.÷“i>|ÿz8ÖíÝð¸›ÌçÝôG^<Ç×îÝÕéøp7ëø1~y^Žï'ÓoãºŽ›áé¿7Ü¿ì÷Ïu[‡c7›,Ýº>æ}Yî¿.·µ›þë©?÷ü|Ý×®?rW»u=ì—«:.‡§:™Ïf‹n·‹IÖ]+ýŸyx\ýZŽç{gy,²Kv?»èÑý©Ë%Zš{´ikÚ›Ž¦/š¾lúªéOM_7}Óôç¦oÿtiü¥4Ý7ÝøKã/¿4þÒøKã/¿4þÒøKã/¿4þÒø{úûSÓŸ#›þï¢§?G6ý9²éÏ‘MŽlúsdÓŸ#›þï´§?G6ý9²éÏ‘MŽlúsdÓŸc2ú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_á7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßàwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáúþ ?àúþ ?àúþ ?àúþ ?àúþ ?àúþ ?àúþ ?àúþ ÿ¼!Î› »ïm­^Æ17Ôi+žVÎf¨o‹s¿Ûã)|~@ý¢>endstream
 endobj
-22 0 obj
+32 0 obj
 <<
 /Filter [ /FlateDecode ] /Length 8279 /Length1 12396
 >>
@@ -221,16 +292,16 @@ j[I]~ÔÏ!8yœj=TñfqÉ¥J·;=À§qõ”f'rz(dã™îNÀ?³Ûéh k!¡ÍûŒ‹g|šË ¼i_ef<Ñˆ
 à@ë*`UÀ™²¥””Âh…@Q9ÌÍ„¥”º…”ûRJ[ôTüKO.å¡v*|n°¾f”¡U0–	³ŸÆO5mçÑ½Jú2Ðb!¥Ç®-¥ûäA|A»”ÒìFi-§T¯x_´ü‡ã9*§ÔúéüT†¶@Eì\ý/ûD<µáb¬Œ¦CO1å=g\O9ôÔŒkç^ÂãïQVB×Æ£•0#“òkKá:^þÌ‘U1•z%Å°‚®?'›êSÇ­N?d¿rÐÂ
 x/£úws`N9ô¡,j7ã÷°EÓá»„rWHe“'`ª¥«KõB_ö3<Ø‚Ï‘‰ÕÑµÿi§1¹eÓ1"ùr”}#¶ü¬•DÆ*`¬ÍE3áS"`Ê¥x+¿%=D³îÔF—žA¨æ«/U ÷Éëf<Ag5„_"ÅæÐÕ¡ÔjÆ8Ãñ†ç g± ý9ÏÊÈc;Ž²§÷¡&U	ÖH~Û[HGÆ,5“î«F±® ™Øþ?%ôì*Bm<îðí8ªÓ"¡J=*‘rø¼#óCé:Y-‚–-©DŠãGFx³bX6yDÔ_rá{Œ‚±•n@Gµ¥B:ûY¹zÂìYôwÖó«rƒÈL>ž©—ÁH|ÆSò4¾ñëÉ/­#á™÷öº56o!•ú*­t²µ¥g9't:ÏyF"1Ô¿ò¡¥‹·jÀJt\Bù#žù¬†–VP	¹ž7¦·™4bé°»ª‡üã_"¿Õÿ×¯ãáÆSÜVô`šœwendstream
 endobj
-23 0 obj
+33 0 obj
 <<
-/Ascent 968.75 /CapHeight 727.5391 /Descent -241.2109 /Flags 4 /FontBBox [ -738.7695 -322.2656 2583.008 1107.91 ] /FontFile2 22 0 R 
+/Ascent 968.75 /CapHeight 727.5391 /Descent -241.2109 /Flags 4 /FontBBox [ -738.7695 -322.2656 2583.008 1107.91 ] /FontFile2 32 0 R 
   /FontName /AAAAAA+Inter-Regular /ItalicAngle 0 /MissingWidth 656.25 /StemV 87 /Type /FontDescriptor
 >>
 endobj
-24 0 obj
+34 0 obj
 <<
-/BaseFont /AAAAAA+Inter-Regular /FirstChar 0 /FontDescriptor 23 0 R /LastChar 127 /Name /F3+0 /Subtype /TrueType 
-  /ToUnicode 21 0 R /Type /Font /Widths [ 585.9375 441.8945 260.7422 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
+/BaseFont /AAAAAA+Inter-Regular /FirstChar 0 /FontDescriptor 33 0 R /LastChar 127 /Name /F3+0 /Subtype /TrueType 
+  /ToUnicode 31 0 R /Type /Font /Widths [ 585.9375 441.8945 260.7422 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
   585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
   585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 585.9375 
   585.9375 585.9375 281.25 287.5977 465.8203 633.3008 641.6016 981.9336 644.043 299.8047 
@@ -245,31 +316,31 @@ endobj
   545.8984 562.0117 552.2461 426.2695 332.5195 426.2695 661.6211 656.25 ]
 >>
 endobj
-25 0 obj
+35 0 obj
 <<
-/PageMode /UseNone /Pages 27 0 R /Type /Catalog
+/PageMode /UseNone /Pages 37 0 R /Type /Catalog
 >>
 endobj
-26 0 obj
+36 0 obj
 <<
-/Author (AtmosQuant) /CreationDate (D:20261221204107+08'00') /Creator (AtmosQuant) /Keywords () /ModDate (D:20261221204107+08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Financial technology project summary and research design) /Title (AtmosQuant | Weather, ETF forecasts and electricity procurement) /Trapped /False
+/Author (AtmosQuant) /CreationDate (D:20261221205212+08'00') /Creator (AtmosQuant) /Keywords () /ModDate (D:20261221205212+08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Research framework for AtmosQuant and AtmosQuant-Risk) /Title (AtmosQuant | Weather data, quantitative finance and climate risk) /Trapped /False
 >>
 endobj
-27 0 obj
+37 0 obj
 <<
-/Count 1 /Kids [ 16 0 R ] /Type /Pages
+/Count 1 /Kids [ 26 0 R ] /Type /Pages
 >>
 endobj
-28 0 obj
+38 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 4795
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 5609
 >>
 stream
-GatU7>Edf"Z@:E/^rodGfsM\!i:Z?!1[uaInh$FnPtfeSTd\-@0eWl*Gs(oqq_^"=82DJ_S&DQ3&`&Gdf8]bpLbg.QErH$N@dM->p;8b#>d2sE`WIl%\*r#)gQg*t5]R`8k/fRi@a<^)<K0;$N4^E-',II=-fQgh+_qh)qoA!JQ'>H)rfRkOPJB;J=0!FGS$r0;Zh@?FenLLiJp$GWIMQQnPhiGtOTa#Sr.+aqXF=H#IO*nqA0*\04eZ^9'4<K&;i"BM-]F)?$I]RdoU1eI9N)O[([/F-rCpWVh66^Wmf/'urkWLPna,lpZ@bDe&J#%<r9us=l>c2Ahb/Z(E;f4bRu^Y>hRmL1Dm+Wcq!%aTT7<K3Js6*d8HqUi5]]"baFtE7Oi3LZJ\m'U74\!DXmkqK:]G`fFj"\%n&'o>?[cY_k6Lk@:N*G(n3o06^;uMF>%)`MQ:G8]4m@=1l@&$.:&Xq/XA^(84^.J\?[Pf=?2[K?IAQ5#I8QQXg3h(-QW\fnAO")uA;<j=VOuT,8&bt>RD$qtds6]7i<f$]IKjDl<(r%B<`i0ob#Il8Y@KR>/`R+u"fC,JD:Ycb8%-_6Y<?-rcpT+-Y`U<4(S5?7&;r*PcLS\`fiD[4Q0f?UB4MP8M%l$WK(M/-V3"=Yr!es/<Qgh:?SqH(-.]@,"!ng%LWS>eKn1(]0Ar?BfIF;2Ts`DRrhm370C#WL?/@&2GMB"`F=:IDSD#"$DD."_6mD5cd"b0iPp@OjnL89PX]UBEe7j'h>NB$Omg"U[/8aO*>itfuS+USrC`$F$mY\I=#GeY3PpNK\s3@o?lLQi!f&4Uka<C[W>s=r$P<87KS.lfY;-l'Hg:+.u2QC<"<c*`,=2p7pdAi]PRl,C@03)%/<N?m4o_/!IKfn?,p8Y!dVohMakBKOY!gEu"9i9fS:%m4b(E":3]MjQ72Wg0sN,;O#(:@W:Rqa$:Z1d?&H[%71fE7Z-Z$5O8.>k"SYYHY@YZ2Ujfg]3C?m/iU]=.Nia0LUs%hg5N';cuTX#qW]o![dDp_uaM^NM0/2f.52%+\s5GA:6D]YPH[GeJSPMg*EuC;"3UM?\1`[`o@&ZA,[oCmi'fSK:HPoNB*G:X7qB/UZYgDYTO*7CFgK2mk'.0XK'A5e(830cn@dP2+$DDF3\$?@T,fa!ncBp+I[0&L+c2M-YqU-_XR;$7f7)n@03E4(9S]G"CN77ekbsO.,M,I-@d996:<(9#OX]2?P51%S@?.5WAYHO[E8.rKa3($c]FV`oa=kkN57W[N\X\W#*>GC$\F)8;<;7HWYEX7n%uNp:*T+i[L$lLr*rk,9*A6LnS[Nd$UM^U[2Hb$m'cSTYr_YeS)qs^gO\gEB'/0V/c8!imJ_sDXM[['9&G&:Xb?Dn^5uo5$lOT:\=\`AE4#6(>PO;%cCq4!J6G#k>kSEL#QY#W_(Pg`kB;hOU.Lt'"N4"Q=s%-PsPRTU^!$-FP=sd_<9]s:["Z0:"7^,-MDFeQF%<a`Mbp@S'WedYpi8IG.a(]:Re.CRXZDnm?,j=C@0tbH`UL8BU<4mjrTLV)GeW!X9Tf;2KS&?nU!RUd0uNq;N5GKBn(HVV%(RGMuHq3*8g.Jg0ClEX$@S)3kl1GW&*Fd"YrPaPo/t(qZ@^qN?!uaT$M[;I6^VX)?cFnE'`bMJ,gZ,NoRYRLK<=OoXqM<I)&iD8=7YP*/_;!Lr1@nPZ()^"Tb?:$FiN&UkT"2lf@rJ('M`A1mq(XG]]o9PO#$P7lNfAqF`+?O)mOV=bAjd!:N,/)ZRT;#ZbrZJ"/q-7uZhMAeD:l+7/k5s+k4J+6f7+5'OC]edST:[H?_(%!2Mk3Zr@012@aBXk<`eYr4d5;9T6,,*tk(c;7bG@pbTm8+'_0C`%t3-BargWGo;Mj+1-;M+-h=%Rt#XlD8(ui\n#MYTU9dE[j+hG&D#PpX2m6!MlSnH>6QKX%I)IdE_n$B(dD][Ocjh^^HpSjCm%9A#?Jd=Vr0O*uRnjYL2qH<6N@_!9V]d('eR_=\UGM%?6f`M@RkFaMCq:=eD75848XJi^8UFWHL'dH>8?0/+>L<.4ilq7'9N<53d%*08"qN("f6D8d(E8<%)2nD.Gu6*;3\NV\ZZq*>+0'o7Rf;/f](S["9QkN.5H<#!bGoDa=^h$8\'XoV#P/@F5L<:IAh"oO(H%;3C(b\/IC@i&.>A?7]$DY9aQe[JPp=%XVIAbHZs@@kugs@onW$NmJ/^+',uCfRA5rhL3[NKD+8>CRlJp@"&%@6mn'^E.tHJSRb0Q'+OZYidQOg;:6I-3[]*/#Vi=<r]psg_u`W6$)?s1<Y,]f\dkT1Yft:f;]tKs^L]?.<W@b;QY8m(1.BIrg>+m[g88>MqPJ"UEl$=aGWJcGh`f=fp(Ca<Ys/Ec/20g$Rl7f+Y[,u`>K4j;%:+$_#7/luY_.T>^`G\#^`L&qE/3DTREU4&`6fRW5o^BM*^5Y#*l#/778mSi`%M49&0Dq%9nE73h%`)RR_%CBNss3)R7oOm_KHL\PM!U(_GBW=?D5*32ZO\'MGAU3<<)sna+d?2#iul%LQ>5^S+Mg?B&=+":%MCg^84Bl:;$oMJ4*X]"sd`l3KR'"%R>',-U;]X(+=(1D*%1hOH@rR5SDHM,klQcUu?*)DEJ$L."3>$`*n?R"4C1Jm4p.Mge")PgSVXm6sQ5bd0GqZH`5DKJD70>=0/?'gGAmdS]l8,mU=B&,5&["&k%%dXSE(eU`]`Sdd-&`FdH+?;B]On*NJ8t8T/'RQW1sKUq_$ao0UP8--N>J)'-C*dtdt7VAI)8:bpq_[3:=u%h0POeoXe`VsE.bjVF$Pd<[g&);RM8fX:.RU@)-T<Q],/ZgdE!T%Y6!5'ltnUujN3)^a=?p01R@plq-B%CXg%<82X6EgmAfJ8H^uU\JXdE]e:jCbZqR?5o=V"!%\Y#g?'@b,OSL3Wf:(#9&1$):.%(=8E\n09Hm.>?&drJr=n_T\gj9,s4t"?5Pmi:87>i/a+1[o(l#,I6ITn2uG!IYj)CNjef!MAO_@lWhf5nC(IXS_HP0QYm-J$[k7%?]:P"^BMYC)+]"2cd,Z&M!Z;QnMpob&13ZoJ5Z:KcU#%QV-'"tJbH`,LR2eN(^,_0u7Z7?USLWnJ,F-ZsO0cQ@.XFj)?@q0o,fOl&2dnY/50HddHrJ%)3)Z,`E[/mR9C[j7T;(qpRA@*#i$4FL93F_UNmis`7cH4-2*<a"mN`gt00eEZfkISWPeP4mDL*SpNi>q<4\/Ds5I,1AgS'!?(`G6&s.XI/^475Pcu3PQ[`*,[D`0I%67qpHT3q_g;)SrOgTZ>UFo*)IE8/.%\#)#TAn3[qqN4eMNchJV]%Q-@A"L%UMC*.Rm$gH)Z7$W:dhkLuGFF>J08Q>/Q(%?A#>m>IV+Jo%UF;QnA`I9b2"i1b;)Id;;3E/#'5*%i;)CHo=rn\Pd@>$D)+>p/f*<"No_HCC>>l"Dc),U>2lnJeLHEV'pg(\P>eRkK!iaAPC9oRuX3du&=2+.0>uk3.5E@]RTOKu^V"R>(@s>n9m%D4N7o1K!AoY-cN?]Maq])LPfA2Rl$22=m)TS`qc3?j-ccDb+IISI!*=EhZNDsc%8jnGJ*$cQLmijT[?uK87J(5iu\T"7B_JknB!WWU1S-*1(,*h!=lPr;c_!2sZ](Ud!]t+"nN**mW$jp_"Uc&[5`gpjc<VH[<*8&ZsN&dT<B2tpV?'E;)mo)+8_!92rH'^4t2u9,.!Y`7Wqg*msW7+uDjX'/*B(smPL7p5Jb("VW>q5o_@/\WRrs,4Iq+P_6k9Sr3o+I5?VGljHj6oNYW9l_hG\?ULU?__,VqaUQfC(YP0%1-b%u3)q4@TiUCFF8cCeoi!"er5HW*Nt1Ir'g=e@Y[L.keDP-fUnI:0R!,.0Lm!GfSD4U?p2:2s:MXBbKq\Mbc^(XE;-$<DaQKf/EA?<WNo/)a'A&?T&3j!4+\OZe%HF:1.hA;eDl:OpBQLSomOV`F%mSo2-/A>uI/]^K+Pg/no1p-,3?m)Pp)K)8.$*hW:W].Qjr?)r(#MT=,GIr2RsQ,c_thYHj%/?1Ze7,2:p"OlpT5fJ;aJ4j)&PhDK7i\V!2T35?I+hD-H>gU(oS5g_$VB^KI'\GD3l%G1%=XBia;X@0UieX*oZ+o>]Fs0DU75gjjBpAi!HhZ>)0jn4(DYPL&MJL?3hf8l]cQf^T7gY'3tHI4@6*5)G<&Js'QdtHQGYB;2EADMFbAF8Lo].UGXWrZ<-]!H>"+h^'Jm7c@2BrC7J+&oE^]tPTFhQi2:qiEsem,t,CA\Yt#ll\G+%r_)GfFFse/rOU_nU^XN?P9k^<r2fm\JY4$Ln-q>8N,QQ8t/l^RfaJ=q=Qm;T8F2;SdJWg1,*\cS-k"''5HRH5fhn9LlGc*U+N:lagkE$+CB>VE`kngqOT3+#;C:ulAMqq(]LBF.#SG3kES'Am7:)?Dog05dBr<Q]Pi,pik3&hm-S>".C4G?_*.6d(E9;F-MP0.50Z8-s'EU&RN?4_p.%6ZXWbFIb/U%7\+XGPkJ_Q(+)4B[e6RZeNL&U4Gknfc@7"&d[1B"Q6hR%hA)EH]mV0>TY$8L&r7]pgd'9q(`&+'SLii^O;LY3o67h`aB,q-OPYl)k`P9H\\P`3sLW]Ng2p-j?HgS[r8=rQ,HG8#4?%s&e36t4n8^nA'Of5b6`b`VLf3;RcOi1%3$rO/q66pUkQWLE=e55tjDmoj^5H.mfCTKVr<bqL#f&V/&:eI)^CcDTj<jchK7Q14t(k0n1\jD!K/QI5$hIUc9RH>p+q@@+Sk)0~>endstream
+Gatm?>BAT.'n5%IJX=ZhWPoEmnu6+LEpS`<M60OAC&:/8+Y=?[G>3,FW5$%OGE=>Y\4VoU7%>P652][c!+;&/^Y&J!hBMUO)L_Jq,>?JW/]'&KkkYb"\mFJH@h_j5;+@Bi&u5GDe\O`Z'j4Cu"l^iSLu\VWe15Y<c0Ec8'#POb:k<09?ECW:DdVr/mD!g'RB">&am1grOa3O"Z4`nC]r=Q=TF[2Ao\FEXdjiNEOc6%DgTE>AY\4;m(V:j3!m-VY5-D@K%.a-4&ZQ(&A1$q6rq_#tmY7>D<B'md?2oeb^\R0I'#olm9OLUlOinX>1;d^unuO+6K9re!4b%\OqY;(PI<GANh>9/"^],VE$>(^L71hT'QlamWLR;VB#n#^dZOR?p&^t/pQk"WDnG\3DbA6b?T5WUNs6pDJJ%jJ5qsN_^Odq67o0q-,74%H)>:d).9Os_,fC/[Jfl\)aW^3bLRF,WJ`oaToYIi+q(q6Lad0DP-WinAFa0ln)60;h(]#MSK3!p#qL+b(ddkc;Kh5')lkfX(p5C<tKX1?Y6.lGp1#W/<`,WO4Uo^Pdh(p%3J[#\^(NU#pQh,O&c,>?3GLk^>rLl4%KB-JU3&]0l74mmX';:W1Yp']gsh@UeX5p[?ucN?_S/f+Nc)3A]7O*:E*fl]qVXEd<d<!/AtQi^N+L`C%9@m%Y$%9Do$>/PjI2g7tt[:lLcV7L*A)[Bl1Qg[i-&o_J]'OZbG.sMOTiD3;^QKVt!qq<7>9C#LYD:.F]qft32@-Tk0n=J[jmL+X"7H9^TG\h#kqgS:?WW@FZlT09X\;rDcV#[uU_1@+U+gM(fa.8-ObU-!/P+=4g;:G>PeY..f_gHlP12aPI2n4pLl^%Ta4S0WqO.kiR(l*U6T/Wc+MY^"rn/M5PFDFjlIk?Ug3-9"Y[i#3ge()]H4[V*rYIZ*TQS@T`TN<^=:#FIF#hFF6#P>p2\K0($D)J21VdTW!AiFT-'TBh8<SM+&5`phO,euUGP0P_b1]\5a?fAaA<`r!?iIJ?N3T/G;NTpN/9Tg"i"fMso5kNb5>*K>1*Sh&bFb*fufrg^'c[jXK9kLI<aa:*?rEDAt&@5;mMgk=Kd\r,;4H8G?cG=`,F)O/QJu@*&Ui3Xk_D>=/#mot8o@&aW5gV)&3]AVq3:QEI9';mSD,r=(0pDThS`L9P%MrNA<Zf,BjKSlg;c)hPH$ld>2in`A(1X]6gqO"61UQe\k6pf?4P+8Qq?SKF_]o1'#88a56qctt:414Taf"5\T<e)f7d$Br:"ZrrC-M;h\I/Jgq^ETif%!lr@<^pN2&s/+;&2/D;'q9rJ2%VX8a-:+jCSQhNcV4tM9G*YQam<`>I]Wh^7j&rVW$Nn>Ia.rWk3MV7^Y$1s7Y^r^"`3eWr)#*StW1qcT0]9",,S/R4j*,:bZG$I3J5bb@W(Xg#rgCR@l=Cm"CZ0b;N7CR#aho#qmFBRW!FO@`O8?+AuC4o#>"QRh]K.J(-8G8WGo3TI$0Yd"6b0P0H+QPiBb?JKc(Z-4(2]c]mU6cf?P+1\k)2R61d\Not$r7H0^:T[pR(e2)e5V=SYlB0,,foWfWDVi7a]jpp4)lI7>5k1`k5`t4Vq/8$8?ApoAma-6&(?@csY4;T4;S\r;mIW&GN]6Rbm_.,5scfAk4`rgP[>d'=IrU1Mms*fR5f#ihlQL73H0nN2U('p(U-\*NW-"@-2VS79K%)%RXe(c@4s'9<S6jB@L8*:-h_+7<u_>mg'@6/ARodTtRI^]SGKBWZs!)LbPOK&/+l\,0RdrQ?ioBjE;%pD^0YSJtaAMcT'd:"]En2o26%c?$,oE0&L@HEi'c)l@&GOFRbo^74<kkt/gluVtiGg`pb$nW$LpiQ;:dgp,OHqj'`QTqSMSbU(j`5jkk#YdNE7hA^K#m4VtCH<#5rX",E]1(p$9Ll<XrY,/^*k-WbRlLmHinD\,U#dTYmCS>'7YSMYK7>Qfp@`E/d6_[(gMd#DgNOO-lW)BFUH*Gaq^M4`q_.@'7JdSuCVFAIIW++THoBj%MpME0=S[7ITh0jN1'DO0Ob("11-X<j"@2b<,4l;@,;93^,K8*@+%rjk>@lAYYbZl)<+f+2ZW!r%I'Y8fPf6R!/.M?Y'^N:13At)Qf2[U/d7Ml*>MZ!bC2\s5%'N-SJ9IjAW9O#2EHkZe'iUBN-HOl>('s1ReI&ZAjdlF^W><InW><InW><JE</]1MWo`j91tCU`37WUH:JrdKQ!(+%-mmIOXdEi,P0Ta@5P)tF</^<(eae4m%mQq5*mS$ol<9GY9-k0S/Qasi_7mm)V9$+G%kC#*Vr+a'Bs#Za1J*BNNu@SJ6dr2*C$!pqq9E>(8PUWK*>\P8=Z#&bbbD;kG-CaW4S7p,XmHODV/1iufX4_?qJ+hcZRXm7Jsk,r3?c'p=qSj#'*9RS=_(Es=TaXM<j,jB<dT5#nG6T#TrQ[i![^qu4[U*%%]3#>b74`@N27>iKs)6@P5n3cBH)4N&CV,6>2OLB4g-Q0kmV6J:P3+[b%BS$FS/ZO4.Rc7d<d2_,Y6M.f/HJJG&%ls]WtEc!';ZrQPhHE5XOW<1GpSO()0=phesap2I4k`$LNn`%R+TZ4].o-N6+-/i:mp'nKL48;C_YG+dSD#?%-AJ$c?r!0>QeUE#&L]3t`_r=SsJjr"I;A3)TT4+%>;a"Mmu0O"_/kqu@]PIc1):dl75/\"\@:0d0e6@-dso\/5G_Z:kP+AORu?m3IeHd)0*>JtqGF-[<"KfE@<!G6XqdA@f<WKSP.B:$7:@3L_/7NR!-jhPVJfn7O)dlep)4/R[:^(YWrJ?WQ;7%K6bB*6KfLMqDj>=_Q\e+q51s&9bGggB^4Wdq$;pQmTa7mAhEUmMY8\Gc5D^fRPVl>Rm">-g@:1-(VNG'UJXO@noMWUAAB3,N)KhJH^G"$P0R'C9.9P)*P>;EV=h_-q_T-LUeSd:1rE:pH(p"h4249oZHNM5V>-ekO!/hg.AJt6lRhi6_8%GG)AE4$,X1[N1NM+0bHYK^6o\I$mBA?,<2)\L-..HI7EUCW"KO_V$gp%T1I,R[A'f`6IZfI#cd5/##1`8`'V_b\o,>-F*g;rN])@4f,G/1Q3VGmhYal&)P%c!FjI!BV="iL.eT]R%cM!!2\`,9d2JCWR4"[`R=<lr)Io45?VJp?2DX9C&PdJfi/!gg\<qOT_@tbc'.kr`W$A_g$F=4(=!f.uW#oVK=#0T=If)<"bL+cqKEuuS"VR7M)KNBf\iU(Ri8Db>lMFk:]H.7tLJD9.DTU#f?b>b/U.S<5-BDWnf02,*ONDbNA9&^l/^J])r\oOQ%n?A%)#5'o8Br<0l4WlTfn.UP+/t+Aei'4+\eKLoMp)5<TfI,jF:C;C4@_HSohM_bpREB-/dobroD*Y;Ii?19a5J_3qL)?!0KTiNW%40,mD0o`-*EJuSnA<6)Q_A7gf-Ef_&c]@SsZJl/]9KeE9p0uM9"NWgT!N3EQH#Q>L"Q/9(3j`(*,rA3P1?r]iU"$U+:4CUGJSIRtVkdO<j2&<cfaM&7(/@GeY%3#.HR_RhP*C#5Ti<q2ctlSBOXWA/?>ViOA'g9GE*DAJm&ia\`k]/A[<#p7MMMDIFl.03=_0+eG+->2*k9?*0amk#Wh+*=/.8_D\*5onU2MdQ&m^[[c^DpsX)UnWGHs<g\Jm&G&btg0q[[5G>J6oDF/N`(@1$Ddgo+#22(FM;Ds7JV@,"&_Md4fjKjEPmHguY`+D`YRG>c%Q7`ZYD8PZR8.14ScT7:dMACq#^_FZP@"!+,fOII,E0,T\o[;#=fk6_A]Wn\DpGI$#rD_/e%J1Tg(5^,e.QIa/5/O%X'u:qKeIEM#Xp0<7&WPQ3sg^lK$f6`O,045/G"N+$Dim)6QmSG\a`)MIa#j=j`7&+nHRu7!?"bQ+g[Z(Qcb7H+-TKJN:nc8>BSJedRQjScAQe($sY\V>i\EJVW5m'T@/T%Zo2ZI#J'H:IP(DHTMl/VjV-,<,K`XbSp.Q9@SVPH,j7pIWSfSo9di;Q,:tB`6F6M'R<o[-&>J_bW)7gH`*lIrQDcs<>6^[g&$Wol1M]pX2o`Wq)!oXdSYa!WO5L6K_Fp-fpTXsO%2JU<R`"XEe/g@`-:')HW:2<Y-;pIfI.0\f\Z-Vo6r`8=q\)ttb48)g6_9UBEldAE/L5^0oEchBEhl-(:2%U'<K,ck5_uE[Tgi%Zi7b'.$k(aVS]J>rRDnWW.OR&kRXo`<hkSjc99lJ?]-=1YU<8g&J$ZJN_,h_nLVHi95;_P=Z-J(3,0NDYI-"/D3X)\;BW,h!h4a,c_irQn7#*"(Wl&KGGIE%\o!C&Y(MWLjBchaGm@t2fI<:cHjmEgFYrdFQZ'$sp3UC$&.gg3gbQibcCOtWVGQWp32`KY2h#;;h`3QVFE>&#,,L,TtHfb=S1\^#uJqXE-JYqbfg_l6P@8*TC'*=5rkR;0pdbK'Ko.]=effHP."pU*/#n@4V6F1MfXI&frKnldI]JLR9:"@tQaEdQ=g=kdpeW$i(#PR5m[e.IB(TL)>[e8g\l$$a-X&VG"6"AHP&"R3#2bFmN:pnnfpN>#kElP/@_e0:OT,-:nTFf0lQ_#`Vk!6K#8(S]6f%%"P42cOXiN@%/hZe.k+l$W'FF`;M6"W[&^,N$_.B'#ZTSE:)3*J8SWlOfsHYe=[L/o"pWXXckF;q.%SRC;RUV1E9o)Y3u^p8F3h#tUXf208:;L^R?Wlt8Ll0['X@D(7K?4>A-hs/=8Y+LD&f8"?H$.Q@KI1^"6Mn5d,82Km)?XP;X?f:*Eoq/:.J>]tAXIk<@b#t_&)#sV8^WXu>Ld5We[YNFMqEM;)V)8ZZqmSe.oGrj,ZX-`-AhYMQ2]$hkf<Ae!@(_>NhBSn'r-8&:5C&8(\q/K1WmTGL?nS$-$:lE*,>tI(WudQ\`b>"?C?][0Zhf*RMg(d.Jm!dL#(TtOc-@HFI.n#ccZI/9k'rsDlJ9_*o^M7]^=G+6%EuYiI(4:b=O)otGjMVBNgnU7r3ki.IAuG5YI6.b,hcP;WI!`'[.UH,^P@PYeUjBDJDn2=\%6?NJllS*Rf=h`c.DZng=%kj_s6tN:%Uum:3M_R5_9Hbi3ucQo.6gn]3^+K5Aor+E2kJk^[/B=m1,_51$f*Ikedl7h!Ud?TCGEOnA^t!W_d!/[5K8CeY!r1T_;B(k#;^Z_9/S]C?gCCeO"r:V_86rg[DT5`S3c7UAY*tCGfcU>2Q<9LL5)0%HHKLD1Q:p'eR(mC:,&pUGQq1G6k3fCU/AhK2W['cG,7+6h'&d+\8<j[)9`al9+)N\J"3\i4a"X#hJ_Fh-p3@]mKbRe!i-H_;b8]$[j)Gh353-9&DSfX2>fV@"l,t#s>[fkQ3Q[OgO2(@4<#/1)np`FsDDp[*tl@$&$)X6&>41#]k;57&!HZ0#2-n5c1i(FFWg4=I*El3TP1=Z1BYII<oi5`g8kgl^[-M#A^'1U4s-jP`2h?0L<uOa^i*kj]_oR^UCjoIXq1r7a4-5aI16t@l%gP:*(9GJ_H)8k(.!2dh7VR;mk?9JDg)8q/C!GQ+<",kZb%&=kg`%'+o3Tl-3#m%)JXPgR5hWrXujp":NcG5hDLSCUI?DIM/d^%gB"[rr~>endstream
 endobj
 xref
-0 29
+0 39
 0000000000 65535 f 
 0000000061 00000 n 
 0000000118 00000 n 
@@ -280,35 +351,45 @@ xref
 0000042367 00000 n 
 0000042591 00000 n 
 0000042818 00000 n 
-0000043030 00000 n 
-0000043234 00000 n 
-0000043427 00000 n 
-0000043640 00000 n 
-0000043839 00000 n 
-0000044053 00000 n 
-0000044276 00000 n 
-0000044632 00000 n 
-0000045378 00000 n 
-0000053772 00000 n 
-0000054033 00000 n 
-0000055383 00000 n 
-0000056143 00000 n 
-0000064514 00000 n 
-0000064771 00000 n 
-0000066129 00000 n 
-0000066199 00000 n 
-0000066563 00000 n 
-0000066624 00000 n 
+0000043031 00000 n 
+0000043257 00000 n 
+0000043484 00000 n 
+0000043677 00000 n 
+0000043885 00000 n 
+0000044098 00000 n 
+0000044316 00000 n 
+0000044517 00000 n 
+0000044751 00000 n 
+0000044979 00000 n 
+0000045207 00000 n 
+0000045426 00000 n 
+0000045618 00000 n 
+0000045831 00000 n 
+0000046030 00000 n 
+0000046244 00000 n 
+0000046467 00000 n 
+0000046896 00000 n 
+0000047642 00000 n 
+0000056036 00000 n 
+0000056297 00000 n 
+0000057647 00000 n 
+0000058407 00000 n 
+0000066778 00000 n 
+0000067035 00000 n 
+0000068393 00000 n 
+0000068463 00000 n 
+0000068825 00000 n 
+0000068886 00000 n 
 trailer
 <<
 /ID 
-[<7ab7d235433a3b341862254a7694225f><7ab7d235433a3b341862254a7694225f>]
+[<35d4c6240c0332d69a58873ab5122365><35d4c6240c0332d69a58873ab5122365>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 26 0 R
-/Root 25 0 R
-/Size 29
+/Info 36 0 R
+/Root 35 0 R
+/Size 39
 >>
 startxref
-71511
+74587
 %%EOF

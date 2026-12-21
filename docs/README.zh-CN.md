@@ -1,12 +1,14 @@
 # 天象量化 AtmosQuant
 
-## 气象数据怎样用于金融决策
+## 两个项目的整体研究逻辑
 
-[一页英文项目摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [查看中文原图](research-map-zh.png) · [English diagram](research-map-en.png)
+[一页英文项目摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [查看中文高清流程图](research-map-zh.png) · [English flowchart](research-map-en.png)
 
-![研究逻辑图。气温、风速和太阳辐射分别用于三只 ETF 的收益预测检验，以及用电移峰的购电成本与碳排放压力测试。](research-map-zh.png)
+![多源气象数据经过清洗、特征工程和气象因子构建，进入 AtmosQuant 的 ETF 收益预测、策略回测和因子检验。AtmosQuant-Risk 将气象因子用于能源金融风险管理、极端天气压力测试和碳排放与 ESG 分析，支持金融风险与低碳决策。](research-map-zh.png)
 
-两条路径分别从上往下读。左侧用深圳历史天气和 ETF 价格检验预测误差，右侧用同一组模拟天气情景比较两种用电计划。两项研究共用气象变量，购电模型独立计算供需缺口，不使用 ETF 预测信号。
+[六城气象看板](../SERVICE.md)将 Open-Meteo 和 MET Norway 的逐小时预报对齐。主项目另取深圳历史天气和 ETF 价格，分别检验天气能否改善收益预测，以及计入交易成本后策略表现如何。
+
+虚线表示研究问题的延伸。即使天气对 ETF 收益的预测作用有限，高温仍会增加用电需求，弱风和低光照也会影响发电量。[AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk)据此测算补电缺口，比较成本与排放，并核对用户授权、保底负荷和电量平衡。购电方案由人工复核，计算过程不依赖 ETF 预测结果。
 
 ## 多 ETF 与机器学习对照
 
