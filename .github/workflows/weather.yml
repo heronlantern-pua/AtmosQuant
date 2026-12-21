@@ -1,41 +1,79 @@
-name: Forecast availability
+name: Flask forecasts and GitHub Pages
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    # 00:11, 03:11, ... in China. No old-day carry at midnight.
+    - cron: "11 1,4,7,10,13,16,19,22 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/weather.yml", "atmosquant/forecast.py", "atmosquant/collect.py"]
 permissions:
   contents: read
 concurrency:
-  group: scheduled-weather
+  group: atmosphere-pages
   cancel-in-progress: false
+
 jobs:
-  collect:
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
+    env:
+      AQ_REQUIRE_RISK: '1'
+      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Check both providers and write hourly rows to temporary SQLite
-        run: python -m atmosquant.collect --summary results/summary.json
-      - name: Publish only aggregate coverage and differences
-        if: always()
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned companion and check both calculation paths
         run: |
-          echo '### Forecast coverage · UTC+08 delivery day' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Open-Meteo and MET Norway · aligned hourly comparison · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)' >> "$GITHUB_STEP_SUMMARY"
-          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-          cat results/summary.json >> "$GITHUB_STEP_SUMMARY"
-          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          python -m pip install -r requirements-api.txt
+          python -m unittest discover -s tests
+          node --test tests/*.test.cjs
+          python -m atmosquant.site --check
+      - name: Stage the original website and public assets
+        run: |
+          mkdir -p results/pages
+          git archive HEAD -- index.html service.html history.html hub demo docs data | tar -x -C results/pages
+      - name: Serve Flask on loopback and export verified responses
+        run: python -m atmosquant.publish
+      - name: Record six-city coverage
+        if: always() && hashFiles('results/summary.json') != ''
+        run: |
+          {
+            echo '### Forecast coverage · UTC+08 delivery day'
+            echo 'Open-Meteo and MET Norway · hourly alignment and aggregated differences · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)'
+            echo '~~~json'
+            cat results/summary.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && hashFiles('results/summary.json') != ''
         with:
           name: forecast-coverage
           path: results/summary.json
           retention-days: 14
-          if-no-files-found: warn
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: results/pages
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - name: Publish the tested site
+        id: release
+        uses: actions/deploy-pages@v4
