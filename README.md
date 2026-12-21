@@ -1,22 +1,22 @@
 # AtmosQuant
 
-[Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
+[Project summary (one page)](docs/AtmosQuant_Project_Summary.pdf) · [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md)
 
-## Research framework
+Our first weather model got the direction of a clean energy ETF right on **15 of 22 days**. Predicting a decline every day would have scored exactly the same. We extended the test to three ETFs and compared each model with and without weather on the same dates.
 
-[One-page project summary (PDF)](docs/AtmosQuant_Project_Summary.pdf) · [Full-size flowchart](docs/research-map-en.png) · [中文研究逻辑图](docs/research-map-zh.png)
+<a id="research-framework"></a>
 
-![Weather collection, cleaning and factor construction lead to AtmosQuant forecasts, strategy backtests and factor tests. AtmosQuant-Risk applies weather factors to energy costs, extreme events and carbon constraints, supporting a review of risk and low-carbon choices.](docs/research-map-en.png)
+![The two studies start with weather data. AtmosQuant tests ETF forecasts and trading rules. AtmosQuant-Risk estimates power shortfalls, purchase costs and emissions.](docs/research-flow.webp)
 
-The [weather dashboard](SERVICE.md) aligns Open-Meteo and MET Norway forecasts for six cities. The [ETF study](docs/COMPARISON.md) pairs historical Shenzhen weather with market data to test whether weather improves forecasts and trading decisions.
+[Open the diagram](docs/research-flow.webp) · [16 full-page screenshots](docs/GALLERY.md)
 
-The dashed arrow shows how the research question changes. Even if the weather signal has little predictive value for an ETF, heat can raise electricity demand while low wind and sunlight reduce renewable generation. [AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk) models that shortfall directly, then weighs purchase costs, emissions and operating limits before human review. The ETF forecasts never enter the power calculation.
+The diagram splits at the weather variables. On the left, we test whether Shenzhen temperature, wind and sunlight improve a return forecast. On the right, [AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk) asks how much power a buyer has to purchase if demand rises and wind or solar output falls. The power calculation uses its own weather inputs and receives no ETF forecasts.
 
 ## Does Shenzhen weather help across three ETFs?
 
 [Explore the nine estimates](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html) · [Methods and replication](docs/COMPARISON.md) · [Python](atmosquant/multifund.py) · [Monthly errors](docs/comparison-months.csv) · [SQL checks](tests/database.mjs)
 
-I compared the same 946 out-of-sample dates for the clean energy (516160), CSI 300 (510300) and CSI 500 (510500) ETFs. Each month I refit a return-only model and a second model with three weather variables. The table shows the change in daily return RMSE in percentage points. Negative values favour adding weather.
+We scored 946 trading days from January 2023 to November 2026 for the clean energy (516160), CSI 300 (510300) and CSI 500 (510500) ETFs. Each month we refit each model twice, first with the last available return and then with the three weather variables added. The table shows the change in daily return RMSE in percentage points. Negative values favour adding weather.
 
 | ETF | OLS | Random forest | XGBoost |
 | --- | ---: | ---: | ---: |
@@ -24,11 +24,11 @@ I compared the same 946 out-of-sample dates for the clean energy (516160), CSI 3
 | 510300 | +0.00052 | +0.00236 | +0.00298 |
 | 510500 | +0.00216 | −0.00137 | +0.01072 |
 
-Only two estimates improved, both for the random forest. Both 95% intervals included zero. This gave me little reason to trade on the weather signal. In the [companion study](https://github.com/heronlantern-pua/AtmosQuant-Risk#what-happens-when-demand-moves), weather enters a different decision through the volume of power that must be purchased. The ETF forecasts do not drive that simulation.
-
-[Forecast and risk console](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en) · [Flask API](atmosquant/service.py) · [Forecast SQL](atmosquant/forecast.sql) · [Installation and methods / 中文](SERVICE.md) · [Scheduled checks](https://github.com/heronlantern-pua/AtmosQuant/actions/workflows/weather.yml)
+The two small improvements came from random forests. Both 95% intervals include zero. [Leave January 2024 out of the score](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html#sensitivity) and the 516160 result changes from −0.00204 to +0.00317 percentage points. The forecasts stay fixed. The other 924 dates still count.
 
 ## From a weather forecast to a procurement decision
+
+[Forecast and risk console](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en) · [Flask API](atmosquant/service.py) · [Forecast SQL](atmosquant/forecast.sql) · [Installation and methods / 中文](SERVICE.md) · [Scheduled checks](https://github.com/heronlantern-pua/AtmosQuant/actions/workflows/weather.yml)
 
 Choose one of six cities and select **Load forecast**. The chart compares hourly temperature forecasts from Open-Meteo and MET Norway. The simulation uses that delivery day to estimate power costs and grid emissions. Switch the load schedule or cap to see which limit binds. The ETF card replays archived Shenzhen sessions independently. The weather input is a forecast and all commercial terms in this exercise are illustrative.
 
@@ -36,18 +36,21 @@ Choose one of six cities and select **Load forecast**. The chart compares hourly
 
 For the combined Python service, run `python -m pip install -r requirements-api.txt` and `python -m atmosquant.service`. Open [the local console](http://127.0.0.1:8080/). The [risk package](https://github.com/heronlantern-pua/AtmosQuant-Risk) is pinned to a reviewed commit. The browser retains its own calculation path during outages.
 
-The first version of this project asked whether Shenzhen weather could help time a clean energy ETF. The model got 15 of 22 directions right. Predicting a decline every day did just as well. Extending the sample gave a more useful answer.
-
 ## Two historical studies
 
 | Question | Evidence | Finding |
 | --- | --- | --- |
-| Does weather improve the ETF forecast? | [1,408 closes and 47 monthly refits](docs/LONG-RUN.md) | Across 946 out-of-sample sessions, adding weather raised RMSE by 0.00458 percentage points. The 95% interval crosses zero. |
+| Does weather improve the ETF forecast? | [1,408 closes and 47 monthly refits](docs/LONG-RUN.md) | For 516160 the linear model covered 946 out-of-sample sessions. Adding weather raised RMSE by 0.00458 percentage points. The 95% interval crosses zero. |
 | When does a buyer exhaust its power reserve? | [52,608 hours in western Denmark](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md) | Low-wind days accounted for 150 of 193 reserve breaches. A shift in consumption lowered both the bill and CO₂ on 611 of 1,459 complete test days. |
 
 The ETF test uses historical adjusted prices and delayed weather reanalysis. The electricity study values a hypothetical portfolio using observed grid conditions, prices and emissions factors. Each study has its own calendar. Neither uses the interactive dashboard's synthetic forecast as an observation.
 
+<details>
+<summary>View the full ETF replay, including fees and forecast intervals</summary>
+
 [![Monthly test results, fees and forecast uncertainty](docs/images/etf-history-en.jpg)](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en)
+
+</details>
 
 **Reproduce the long ETF test** with Python 3.12 in a clean checkout. The first analysis downloads the public inputs. Subsequent runs reuse the local cache. These results are separate from the two short panels below.
 
@@ -79,7 +82,12 @@ Run `python -m atmosquant.downside --verify` to check the published aggregate ta
 
 A buyer pays customers to move 12 MWh of evening demand to midday, expecting strong solar generation. Change the wind, temperature and sunlight to see what happens when those expectations fail.
 
+<details>
+<summary>View the hourly weather screen for the simulated day</summary>
+
 [![Shenzhen on the synthetic day, with hourly weather and links to the three studies](docs/images/weather-en.jpg)](docs/images/weather-en.jpg)
+
+</details>
 
 ## One simulated day · How close is the buyer to the limit?
 
@@ -100,7 +108,7 @@ That narrow margin disappears when the simulation grows from 1,000 to 10,000 pat
 
 ## The two short ETF windows that prompted the longer test
 
-In the first window the weather model got 15 of 22 directions right. Predicting a decline every day, the most frequent direction in training, also scored 15 out of 22. In the later window that simple rule beat the model by one day.
+The training sample contained more down days than up days. That gave us a simple benchmark for direction. In the second window, always predicting a decline beat the weather model by one day.
 
 The more direct test adds three weather variables to a regression on the last available return. Both fits use identical dates. Smaller root mean squared error (RMSE) is better.
 
