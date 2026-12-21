@@ -1,6 +1,20 @@
 # AtmosQuant
 
-[Project summary (one page)](docs/AtmosQuant_Project_Summary.pdf) · [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md)
+**[Explore the results](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en#etf)** · [One-page summary](docs/AtmosQuant_Project_Summary.pdf) · [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [Replicate the tests](#reproduce-the-results) · [中文说明](docs/README.zh-CN.md)
+
+Does a city's weather tell us anything about a national ETF? We paired Shenzhen weather with three funds. Of nine out-of-sample comparisons, only two had lower forecast error after adding weather. Both 95% intervals included zero.
+
+## How the forecast performed in a portfolio
+
+Starting with 100, the combined linear rule ended at **48.92** and a buy-and-hold position at **59.94**. The rule held clean energy ETF 516160 on 518 of 946 sessions. With 214 one-way trades, fees reduced the cumulative result by 9.14 percentage points.
+
+[![Monthly value of an initial 100. Buy and hold ended at 59.94 and the strategy using the lagged return and weather at 48.92.](docs/etf-results.svg)](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en#etf)
+
+[Change the weather lag](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en#etf) · [Inspect the 47 months](docs/months.csv) · [Change transaction costs](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en)
+
+**Where weather mattered more.** In the [western Denmark power replay](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en#power), daily costs exceeded the 360-day reserve on 33.86% of low-wind days and 4.22% of other days. Cost and estimated CO₂ both fell on 611 of 1,459 complete days after demand shifted. This retrospective comparison uses a hypothetical buyer.
+
+## The two research questions
 
 Our first weather model got the direction of a clean energy ETF right on **15 of 22 days**. Predicting a decline every day would have scored exactly the same. We extended the test to three ETFs and compared each model with and without weather on the same dates.
 
@@ -8,7 +22,7 @@ Our first weather model got the direction of a clean energy ETF right on **15 of
 
 ![The two studies start with weather data. AtmosQuant tests ETF forecasts and trading rules. AtmosQuant-Risk estimates power shortfalls, purchase costs and emissions.](docs/research-flow.webp)
 
-[Open the diagram](docs/research-flow.webp) · [16 full-page screenshots](docs/GALLERY.md)
+[Open the diagram](docs/research-flow.webp) · [20 full-page screenshots](docs/GALLERY.md)
 
 The diagram splits at the weather variables. On the left, we test whether Shenzhen temperature, wind and sunlight improve a return forecast. On the right, [AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk) asks how much power a buyer has to purchase if demand rises and wind or solar output falls. The power calculation uses its own weather inputs and receives no ETF forecasts.
 
@@ -122,6 +136,15 @@ Weather increased the error in both windows, which share 19 test dates. In a sep
 [Inspect all 23 trading sessions](https://heronlantern-pua.github.io/AtmosQuant/#etf?case=calm&lang=en) · [Model results](docs/benchmarks.csv) · [Timing, data and contributions](docs/METHODS.md) · [Archived ETF report, 17 December 2026](https://github.com/heronlantern-pua/AtmosQuant/blob/b11f1982c18c666cfc527f78b2a7b2c599f37bfc/docs/AtmosQuant_Project_Summary.pdf)
 
 ## Reproduce the results
+
+The [results page](docs/results.html) opens offline. It uses the published monthly tables and an embedded snapshot of the power study. The Python builder compounds net returns, checks the nine pooled error differences and redraws the charts. In a checkout of this repository, run the first command. With both projects in sibling folders, run the second to check the power data and both figures too.
+
+~~~sh
+python docs/build_results.py --check
+python docs/build_results.py --risk ../AtmosQuant-Risk --check
+~~~
+
+See the [verification record](docs/VERIFICATION.md) for the data boundaries and checks.
 
 Open [index.html](index.html) after extracting the repository for the dashboard, or [demo/index.html](demo/index.html) for both archived ETF windows. The examples work offline. Requesting a new forecast requires an internet connection.
 

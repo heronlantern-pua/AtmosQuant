@@ -1,5 +1,12 @@
 # Research edition history
 
+## 21 December 2026 · Research results
+
+- [Compare the two studies](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en) in English or Chinese. Inspect net performance over 47 months, change the forecast lag or switch the power reserve window. The original research diagram and the one-page summary are linked from both views.
+- Added two README charts and [four complete screens](docs/GALLERY.md#research-results). The [Python builder](docs/build_results.py) checks both sources offline, with separate calendars for trading days and carbon declarations.
+- Recorded three-ETF comparisons across OLS, random forest and XGBoost, including a [monthly sensitivity check](docs/COMPARISON.md). The [downside study](docs/DOWNSIDE.md) examines the probability of a daily loss of at least 2%.
+- Linked the [scheduled six-city Flask service](SERVICE.md) and the independent [procurement scenarios](https://github.com/heronlantern-pua/AtmosQuant-Risk). No live orders or customer dispatches are involved.
+
 ## 20 December 2026 · Longer tests
 
 - Added 47 chronological monthly tests, two weather delays, paired block intervals and fee sensitivity for ETF 516160.
