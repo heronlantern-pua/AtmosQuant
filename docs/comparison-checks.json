@@ -1,0 +1,40 @@
+{
+  "database": {
+    "engine": "PGlite, local in-memory instance",
+    "summaryRows": 9,
+    "monthlyRows": 423,
+    "reaggregated": true,
+    "duplicateRejected": true,
+    "invalidTimingRejected": true,
+    "orphanRejected": true
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "xgboost": "3.4.1"
+  },
+  "quotes": {
+    "source": "https://qt.gtimg.cn/q=sh516160,sh510300,sh510500",
+    "received": "2026-12-21T19:26:07.918445+08:00",
+    "max_age_seconds": 300,
+    "purpose": "read-only validation, never passed to model or orders",
+    "records": {
+      "516160": {
+        "source_time": "2026-12-21T16:14:55+08:00",
+        "age_seconds": 11472,
+        "quality": "stale"
+      },
+      "510300": {
+        "source_time": "2026-12-21T16:14:42+08:00",
+        "age_seconds": 11485,
+        "quality": "stale"
+      },
+      "510500": {
+        "source_time": "2026-12-21T16:14:57+08:00",
+        "age_seconds": 11470,
+        "quality": "stale"
+      }
+    }
+  }
+}

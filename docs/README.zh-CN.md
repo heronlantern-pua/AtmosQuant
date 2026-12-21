@@ -1,5 +1,15 @@
 # 天象量化 AtmosQuant
 
+## 多 ETF 与机器学习对照
+
+[交互结果](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html) · [方法与复跑命令](COMPARISON.md) · [Python 实现](../atmosquant/multifund.py) · [九组汇总](comparison.csv) · [逐月误差](comparison-months.csv) · [数据库验证](../tests/database.mjs)
+
+深圳气温、风速、辐射能否改善次日 ETF 收益预测？选取 516160、510300、510500 三只 ETF，每只保留 1,408 个共同交易日收盘价。用相同的 946 个样本外目标日，按月重估线性回归、随机森林和 XGBoost，分别比较仅含滞后收益与加入气象因子的结果。每组有 47 个测试月。
+
+九组中，只有 516160 和 510500 的随机森林误差小幅下降，分别下降 0.00204 和 0.00137 个百分点，两组的 95% 区间都跨零。现有样本不足以证明天气能稳定提升预测精度。价格和再分析气象资料都可能修订，结论限于本次历史回放。
+
+用内存 PostgreSQL（PGlite）从 423 条月度记录重算九组误差差值，另测重复键、时间重叠、外键失配。在线天气页仍读取定时 Flask 产物，运行记录仍使用 SQLite。[购电风险联测](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)单独考察采购尾部成本、排放和用电约束。
+
 ## 长期历史研究
 
 [深圳气象与 ETF](https://heronlantern-pua.github.io/AtmosQuant/history.html) · [电力与碳排放](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html) · [逐月数据](months.csv)
