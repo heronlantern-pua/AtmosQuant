@@ -3,9 +3,11 @@
 *.png binary
 *.pdf binary
 
-# Include the two executable SQLite schemas, without opting in future data dumps.
+# Include the executable SQLite schemas, without opting in future data dumps.
 atmosquant/research.sql linguist-language=SQL linguist-detectable=true
 atmosquant/tail.sql linguist-language=SQL linguist-detectable=true
+
+atmosquant/forecast.sql linguist-language=SQL linguist-detectable=true
 
 # Rebuilt from hub/history.template.html and the checked research data.
 /history.html linguist-generated=true

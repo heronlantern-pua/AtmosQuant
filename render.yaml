@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: atmosquant-weather-risk
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: python -m atmosquant.service
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: AQ_REFRESH
+        value: "1"
+      - key: AQ_REQUIRE_RISK
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: AQ_DB
+        value: /tmp/atmosquant/weather.sqlite3

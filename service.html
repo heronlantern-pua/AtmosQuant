@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-api="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AtmosQuant · 气象与风控 / Forecast lab</title>
+<link rel="stylesheet" href="hub/service.css">
+</head>
+<body>
+<header><nav><a class="brand" href="https://heronlantern-pua.github.io/AtmosQuant/">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="24" cy="12" r="8" fill="#ffad48"/><path d="M3 28 14 9l9 15 5-9 9 15M5 34H35" stroke="#0c8077" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>AtmosQuant</a>
+<div class="tools"><a id="guide" href="https://github.com/heronlantern-pua/AtmosQuant/blob/main/SERVICE.md">API</a><a id="lang">EN</a></div></nav></header>
+<main>
+<div class="bar"><div><div class="tag">ATMOSQUANT / 01</div><h1 id="title"></h1></div><div class="tools">
+<select id="city"></select><button id="load"></button><button class="plain" id="reset"></button></div></div>
+<p class="caption" id="note"></p><p id="message" role="status" hidden></p>
+<section id="weather">
+<div class="bar"><h2 id="weatherTitle"></h2><span id="src"></span></div>
+<div id="legend"></div><div id="plot"></div>
+<div class="metrics" id="daily"></div><div class="caption" id="meta"></div>
+</section>
+<section><div class="bar"><div><div class="tag">02 / POWER &amp; CARBON</div><h2 id="riskTitle"></h2></div>
+<div class="tools"><select id="case"></select><select id="plan"></select><select id="mw"></select></div></div>
+<div class="metrics" id="risk" aria-live="polite"></div><p id="rule"></p>
+<div class="caption" id="riskNote"></div></section>
+<section><div class="bar"><div><div class="tag">03 / ETF 516160</div><h2 id="etfTitle"></h2></div>
+<div class="tools"><select id="panel"></select><label id="feeText" for="fee"></label><input id="fee" type="number" min="0" max="100" value="8" step="1"> bp</div></div>
+<div class="metrics" id="etf" aria-live="polite"></div><div class="caption" id="etfNote"></div></section>
+<footer><div class="tools"><a id="main"></a><a id="power"></a><a id="api" hidden>REST API ↗</a></div>
+<p><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://api.met.no/">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span id="credit"></span></p></footer>
+<noscript>请开启 JavaScript。 Please enable JavaScript.</noscript>
+</main>
+<script src="demo/engine.js"></script><script src="demo/quant.js"></script>
+<script src="demo/panels.js"></script><script src="hub/inputs.js"></script>
+<script src="hub/model.js"></script><script src="hub/service.js"></script>
+</body></html>

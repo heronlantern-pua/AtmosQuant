@@ -2,9 +2,13 @@
 
 [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
 
-**Source mix** · [Python 52.88%](atmosquant/downside.py) · [JavaScript 31.79%](hub/app.js) · [HTML 7.56%](hub/history.template.html) · [CSS 5.30%](hub/style.css) · [SQL 2.47%](atmosquant/tail.sql)
+[Forecast and risk console](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en) · [Flask API](atmosquant/service.py) · [Forecast SQL](atmosquant/forecast.sql) · [Installation and methods / 中文](SERVICE.md) · [Scheduled checks](https://github.com/heronlantern-pua/AtmosQuant/actions/workflows/weather.yml)
 
-<sub>Local Linguist 9.8.2 scan of <a href="https://github.com/heronlantern-pua/AtmosQuant/commit/5b4d8c0a00a3b17bcd7739c85c20e1c44a5c12d9">5b4d8c0</a> · <a href="#source-breakdown">How to reproduce</a></sub>
+## From a weather forecast to a procurement decision
+
+Choose one of six cities and select **Load forecast**. The chart compares hourly temperature forecasts from Open-Meteo and MET Norway. The simulation uses that delivery day to estimate power costs and grid emissions. Switch the load schedule or cap to see which limit binds. The ETF card replays archived Shenzhen sessions independently. The weather input is a forecast and all commercial terms in this exercise are illustrative.
+
+For the combined Python service, run `python -m pip install -r requirements-api.txt` and `python -m atmosquant.service`. Open [the local console](http://127.0.0.1:8080/). The [risk package](https://github.com/heronlantern-pua/AtmosQuant-Risk) is pinned to a reviewed commit. The browser retains its own calculation path during outages.
 
 The first version of this project asked whether Shenzhen weather could help time a clean energy ETF. The model got 15 of 22 directions right. Predicting a decline every day did just as well. Extending the sample gave a more useful answer.
 
@@ -105,10 +109,4 @@ The [original weather site](https://btbuweather.com/) and its [quant lab](https:
 
 ### Source breakdown
 
-The percentages above describe a specific revision. To inspect the files counted at that revision, run [GitHub Linguist](https://github.com/github-linguist/linguist) 9.8.2 in a full clone.
-
-```sh
-github-linguist --rev 5b4d8c0a00a3b17bcd7739c85c20e1c44a5c12d9 --breakdown
-```
-
-The scan includes tests and both SQLite programs, [ETF performance](atmosquant/research.sql) and [downside calibration](atmosquant/tail.sql). The sidebar is computed separately by GitHub for the default branch.
+The GitHub sidebar follows the default branch. To inspect the current revision in a full clone, run [GitHub Linguist](https://github.com/github-linguist/linguist) with `github-linguist --breakdown`. The three SQL programs handle [ETF performance](atmosquant/research.sql), [downside calibration](atmosquant/tail.sql) and [forecast quality](atmosquant/forecast.sql).
