@@ -8,6 +8,11 @@ const num = (x,n=2) => Number.isFinite(x) ? x.toLocaleString('en-US',{minimumFra
 const home = 'https://heronlantern-pua.github.io/AtmosQuant';
 const api = location.hostname.endsWith('.github.io') ? document.documentElement.dataset.api :
   (location.protocol==='file:' ? '' : location.origin);
+const feeds=window.AQFeeds;
+const refresh=document.createElement('button');
+refresh.type='button'; refresh.textContent=t('直连刷新','Refresh directly');
+refresh.hidden=true;
+$('load').after(refresh);
 const cities = {
   shenzhen:['深圳','Shenzhen',22.54,114.06], beijing:['北京','Beijing',39.90,116.40],
   shanghai:['上海','Shanghai',31.23,121.47], guangzhou:['广州','Guangzhou',23.13,113.26],
@@ -29,7 +34,7 @@ set('riskTitle',t('补电成本与排放','Cost & emissions'));
 set('etfTitle',t('深圳历史样本回测','Historical Shenzhen replay'));
 set('feeText',t('单边成本','One-way fee'));
 set('credit',t('预报经对时和计算，仅供非商业研究。','Forecasts aligned and adapted for noncommercial research.'));
-set('note',t('选择城市后获取预报。浏览器直连时，两家服务商会收到 IP 和城市中心坐标。时间均为北京时间。','Choose a city and load a forecast. Direct requests share your IP and the city center with both providers. Times are UTC+08.'));
+set('note',t('选择城市，获取北京时间次日的逐小时预报。浏览器直连时，两家服务商会收到 IP 和城市中心坐标。','Load the next day in UTC+08. Direct requests share your IP and the city center with both providers.'));
 fill('city',t('城市','City'),Object.entries(cities).map(([k,v])=>[k,t(...v)]));
 fill('case',t('压力情景','Stress'),[['base',t('基准','Base')],['heat',t('高温','Heat')],['calm',t('低风','Low wind')],['cloud',t('阴云','Cloud')],['joint',t('联合压力','Combined')]]);
 fill('plan',t('用电计划','Plan'),[['original',t('原计划','Original')],['shifted',t('移峰','Shifted')]]);
@@ -38,7 +43,14 @@ fill('panel',t('样本','Panel'),[['original',t('57 日','57 days')],['dec17',t(
 $('case').value='joint'; $('mw').value='20';
 
 let snapshot, simulation, riskTick=0, etfTick=0;
-const sourceName = online => online ? 'Flask · Python' : t('浏览器计算','Browser');
+function sourceName(online,publication){
+  if(online) return 'Flask · Python';
+  if(!publication) return t('浏览器计算','Browser');
+  $('api').hidden=false;
+  $('api').href=feeds.directory+'index.json';
+  set('api',t('Flask 发布记录 ↗','Flask build record ↗'));
+  return t('Flask · 定时生成','Flask · Scheduled');
+}
 function cards(id,items){
   $(id).replaceChildren(...items.map(([key,value])=>{
     const box=document.createElement('div'),strong=document.createElement('strong');
@@ -123,11 +135,12 @@ function chart(){
 }
 function show(doc){
   snapshot=doc; simulation=null;
+  refresh.hidden=!doc.publication;
   const rows=doc.hours, diff=key=>rows.map(r=>r[key]).filter(Number.isFinite);
   const mae=key=>{ const x=diff(key);return x.length?num(Climate.sum(x)/x.length):'—'; };
   const temps=diff('temp_c'), paired=diff('delta_c').length;
   set('weatherTitle',(doc.example?t('合成样例','Synthetic example'):t(...cities[doc.city]))+' · '+doc.day);
-  set('src',sourceName(doc.server));
+  set('src',doc.example?t('模拟气象','Synthetic weather'):sourceName(doc.server,doc.publication));
   cards('daily',[[t('气温范围 °C','Range °C'),num(Math.min(...temps),1)+' – '+num(Math.max(...temps),1)],
     [t('气温平均差 °C','Temp MAE °C'),mae('delta_c')],[t('10 米风速平均差 m/s','Wind MAE m/s · 10 m'),mae('delta_ms')],
     [t('差异预警小时','Flagged hours'),paired||diff('delta_ms').length?rows.filter(r=>r.flag).length:'—']]);
@@ -142,7 +155,7 @@ async function risk(){
   if(!doc.risk_ready || (!doc.example && doc.day!==tomorrow())){
     set('risk','—');set('riskNote',t('需要当期完整的气温、80 米风速和太阳辐射。请重新获取预报。','Current 24-hour temperature, 80 m wind and solar data required. Reload the forecast.'));return;
   }
-  let cost,carbon,decision,online=false;
+  let cost,carbon,decision,online=false,publication=null;
   if(api && (doc.example || doc.server)){
     const params=new URLSearchParams({case:key,plan,mw,mode:doc.example?'sample':'forecast'});
     if(!doc.example) params.set('city',doc.city);
@@ -152,7 +165,17 @@ async function risk(){
       cost=r.cost_cny;carbon=r.carbon_tco2e;decision=r.decision_all_cases;online=true;
     }
   }
-  if(!online){
+  if(!online && feeds && !api){
+    const packet=doc.example ? await feeds.get('sample') : doc.publication;
+    if(seq!==riskTick) return;
+    const choice=(doc.example ? packet?.mode==='sample' : feeds.current(packet,doc.city))
+      && feeds.selectRisk(packet,plan,key,mw);
+    if(choice){
+      ({cost,carbon,decision}=choice);
+      publication=packet;
+    }
+  }
+  if(!online && !publication){
     const rows=doc.hours.map((r,i)=>({...Sample.rows[i],timestamp:r.timestamp,temp_c:r.temp_c,wind_ms:r.wind80_ms,ghi_wm2:r.ghi_wm2}));
     simulation ||= Climate.simulate(rows);
     const picked=simulation[plan].cases[key];
@@ -161,13 +184,14 @@ async function risk(){
   cards('risk',[[t('平均成本 ¥','Mean ¥'),num(cost.mean,0)],['VaR 95% ¥',num(cost.var95,0)],['ES 95% ¥',num(cost.es95,0)],['P95 tCO₂e',num(carbon.p95)]]);
   set('rule',t('当前情景与容量','Selected case & cap')+' · '+(cost.es95<=300000 && carbon.p95<=230?t('均在限额内','Within both limits'):t('超出限额','Limit exceeded'))+
     '   /   '+t('五情景全容量筛选','All cases & caps')+' · '+(decision.status==='REVIEW'?t('有方案待复核','Candidate for review'):t('需升级审查','Escalate')));
-  set('riskNote',sourceName(online)+' · '+t('每情景 1,000 条路径。成本 ES 限额 30 万元，排放 P95 限额 230 吨。负荷、合同、电价和碳因子均为假设。','1,000 paths per case. Limits of ¥300,000 ES and 230 tCO₂e P95. Illustrative load, contract, prices and grid factors.'));
+  set('riskNote',sourceName(online,publication)+' · '+t('每情景 1,000 条路径。成本 ES 限额 30 万元，排放 P95 限额 230 吨。负荷、合同、电价和碳因子均为假设。','1,000 paths per case. Limits of ¥300,000 ES and 230 tCO₂e P95. Illustrative load, contract, prices and grid factors.'));
 }
 async function etf(){
   const seq=++etfTick, fee=$('fee').valueAsNumber, panel=$('panel').value;
   if(!$('fee').checkValidity() || !Number.isFinite(fee)){set('etf','0 – 100 bp');set('etfNote','');return;}
   set('etf','…'); set('etfNote','');
-  const r=api && await read(api+'/api/v1/backtest?panel='+panel+'&fee_bp='+fee).catch(()=>null);
+  const r=api ? await read(api+'/api/v1/backtest?panel='+panel+'&fee_bp='+fee).catch(()=>null) :
+    await feeds?.backtest(panel,fee);
   if(seq!==etfTick) return;
   let s=r?.summary;
   if(!s){
@@ -177,28 +201,37 @@ async function etf(){
   const pct=v=>num(v*100)+'%';
   cards('etf',[[t('扣费后收益','Net return'),pct(s.net)],[t('买入并持有','Buy & hold'),pct(s.buy_hold)],
     [t('最大回撤','Drawdown'),pct(s.max_drawdown)],[t('测试交易日','Test sessions'),s.test]]);
-  set('etfNote',sourceName(!!r)+' · '+t('只使用存档的深圳样本。城市和次日预报不会改变历史收益。','Frozen Shenzhen panel. City and forecast choices do not affect these historical returns.'));
+  set('etfNote',sourceName(!!r && !r.publication,r?.publication)+' · '+t('只使用存档的深圳样本。城市和次日预报不会改变历史收益。','Frozen Shenzhen panel. City and forecast choices do not affect these historical returns.'));
 }
 function example(){
   message('');
   show({example:true,risk_ready:true,day:Sample.rows[0].timestamp.slice(0,10),
     hours:Sample.rows.map(r=>({...r,wind80_ms:r.wind_ms}))});
 }
-$('load').onclick=async()=>{
+async function loadForecast(force){
+  refresh.disabled=true;
   const city=$('city').value;
   for(const id of ['load','city','reset']) $(id).disabled=true;
   message(t('正在读取次日预报…','Retrieving forecasts…'));
   try{
     let doc=api && await read(api+'/api/v1/weather?city='+city,15000).catch(()=>null);
     if(doc && doc.day===tomorrow()) doc.server=true;
-    else doc=await direct(city);
+    else if(force){
+      directCache.delete(city);
+      doc=await direct(city);
+    }else doc=await feeds?.forecast(city) || await direct(city);
     message(doc.stale?t('上游中断，使用六小时内的同日缓存。','Provider outage. Cached forecast under six hours old.'):
       doc.hours.some(r=>r.delta_c==null || r.delta_ms==null)?t('部分小时缺少双源对照，请核对覆盖率。','Incomplete provider coverage. Check paired hours.'):'');
     show(doc);
   }catch{
     message(t('未取得有效预报。下方保留上一次显示的内容，请核对城市和日期。','Forecast unavailable. Previous view retained. Check city and date.'));
-  }finally{for(const id of ['load','city','reset']) $(id).disabled=false;}
-};
+  }finally{
+    refresh.disabled=false;
+    for(const id of ['load','city','reset']) $(id).disabled=false;
+  }
+}
+$('load').onclick=()=>loadForecast(false);
+refresh.onclick=()=>loadForecast(true);
 $('reset').onclick=example;
 for(const id of ['case','plan','mw']) $(id).onchange=risk;
 $('panel').onchange=$('fee').onchange=etf;

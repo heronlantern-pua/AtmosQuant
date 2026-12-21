@@ -10,6 +10,7 @@ const cities=[
 ];
 const tabs=['weather','risk','esg','etf','brief'];
 let english=false, view='weather';
+let publication=null;
 let src='sample',dayRows=Sample.rows,stamp='',city=0,hour=14,metric='temp_c',paths=1000;
 let key='base',plan='original',q=20;
 let limit=300000,budget=230,shadow=95,fee=8,cut=0,windowId=1,factor='all';
@@ -63,7 +64,10 @@ const expr=k=>({base:t('原始输入','No stress applied'),heat:t('气温 +3°C'
 const getRun=()=>calc ||= Climate.simulate(dayRows,paths);
 function current(){
   const run=getRun(), arm=run[plan], c=arm.cases[key], cost=c.grid[q], screen=Climate.screen(run,limit,budget,shadow);
-  return {run,arm,c,cost,screen,now:arm.frontier[q],passes:arm.frontier[q].es<=limit && arm.p95<=budget};
+  // Preserve the local paths and all custom screens. Use the paired Flask values at 1,000 paths.
+  const result=publication && paths===1000 && window.AQFeeds?.selectRisk(publication,plan,key,q);
+  return {run,arm,c:result?{...c,carbon:result.carbon}:c,cost:result?result.cost:cost,
+    screen,now:arm.frontier[q],passes:arm.frontier[q].es<=limit && arm.p95<=budget};
 }
 const planToggle=()=>chips('plan',['original','shifted'].map(p=>[p,planName(p)]),plan);
 const pathsSwitch=()=>chips('paths',[[1000,t('1,000 条路径','1,000 paths')],[10000,t('10,000 条路径','10,000 paths')]],paths);
@@ -71,7 +75,10 @@ const origin=()=>name()+' · '+cityDay()+' · '+weatherCase(key)+' · '+planName
 const isDefault=()=>src==='sample' && paths===1000 && limit===300000 && budget===230 && shadow===95;
 const riskLink=()=>isDefault()?riskURL+'#'+new URLSearchParams({case:key,mw:q,plan,lang:english?'en':'zh',view:view==='esg'?'esg':'scenarios'}):riskURL;
 const riskJump=()=>link(riskLink(),isDefault()?t('在风控子站查看同一方案','Open matching Risk view'):t('子站默认样例（不传数据）','Risk sample only · no data shared'));
-const sourceText=()=>src==='sample'?t('天气、负荷、电价与排放因子均为模拟值。','Weather, demand, price and intensity are synthetic.'):src==='local'?t('使用本地文件，未上传。','Local file. No data uploaded.'):t('Open-Meteo 预报，其他经营参数沿用合成样例。','Open-Meteo forecast with simulated operating inputs.')+' '+stamp;
+const sourceText=()=>src==='sample'?t('天气、负荷、电价与排放因子均为模拟值。','Weather, demand, price and intensity are synthetic.'):src==='local'?t('使用本地文件，未上传。','Local file. No data uploaded.'):publication ?
+  'Flask · '+(publication.weather.sources.includes('met_no')?'Open-Meteo + MET Norway':'Open-Meteo')+
+  t(' 定时预报，经营参数为模拟值。',' scheduled forecast with synthetic operating inputs. ')+stamp :
+  t('Open-Meteo 预报，其他经营参数沿用合成样例。','Open-Meteo forecast with simulated operating inputs.')+' '+stamp;
 const teal='#07877b', blue='#317aca', orange='#de8238', grey='#8198ae';
 
 function chart(id,series,labels,unit,interactive=false,height=222) {
@@ -145,7 +152,8 @@ function weatherPage(){
   const r=current(),h=history();
   const entry=(k,title,value,info)=>'<a class="pathway" href="#'+k+'"><div class="row"><div class="flex"><span class="tile">'+icon(k)+'</span><h3>'+title+'</h3></div>'+icon('arrow')+'</div><p class="muted">'+info+'</p><div class="flex" style="margin-top:5px"><span class="val">'+value+'</span></div></a>';
   const citiesList=cities.map(([zh,en],i)=>'<option value="'+i+'" '+(cityChoice===i?'selected':'')+'>'+t(zh,en)+'</option>').join('');
-  return '<section class="hero '+(['cloud','joint'].includes(key)?'dim':'')+'"><div class="place">'+icon('pin')+'<h1>'+name()+'</h1>'+tag(weatherCase(key))+'</div><div class="temp" id="heroTemp"></div><div class="muted">'+t('全天气温 ','Daily range ')+fmt(lo,1)+' – '+fmt(hi,1)+' °C · '+t('最高温时刻 ','Peak ')+hrs[temp.indexOf(hi)]+'</div><div class="weatherdata" id="reading"></div><div class="city"><select id="city" aria-label="'+t('预报城市','Forecast city')+'">'+citiesList+'</select>'+action('live',icon('refresh')+t('获取明日预报','Get tomorrow’s forecast'),'primary')+'</div></section>'+
+  return '<section class="hero '+(['cloud','joint'].includes(key)?'dim':'')+'"><div class="place">'+icon('pin')+'<h1>'+name()+'</h1>'+tag(weatherCase(key))+'</div><div class="temp" id="heroTemp"></div><div class="muted">'+t('全天气温 ','Daily range ')+fmt(lo,1)+' – '+fmt(hi,1)+' °C · '+t('最高温时刻 ','Peak ')+hrs[temp.indexOf(hi)]+'</div><div class="weatherdata" id="reading"></div><div class="city"><select id="city" aria-label="'+t('预报城市','Forecast city')+'">'+citiesList+'</select>'+action('live',icon('refresh')+t('获取明日预报','Get tomorrow’s forecast'),'primary')+'</div>'+
+  (publication?'<div class="small">Flask · '+stamp+' · '+action('refresh-direct',t('直连刷新','Refresh directly'),'link')+'</div>':'')+'</section>'+
   '<section class="panel sep"><div class="row flow"><div class="flex"><h2>'+t('24 小时天气','24-hour weather')+'</h2><span class="muted">'+unit+'</span></div>'+chips('metric',Object.keys(m).map(k=>[k,m[k][0]]),metric)+'</div>'+
   chart('metChart',[{values:a,label,color}],hrs,unit,true,186)+
   '<div class="row under"><div class="group"><span class="dot"></span>'+label+' · '+t('峰值 ','Max ')+fmt(a[p],metric==='ghi_wm2'?0:1)+' '+unit+' · '+hrs[p]+'<span> / </span>'+expr(key)+'</div>'+download('wxCsv',t('逐小时数据','Hourly CSV'))+'</div></section>'+
@@ -359,7 +367,7 @@ function render(){
   $('notice').className=statusBad?'':'positive';
   $('page').innerHTML=({weather:weatherPage,risk:energyPage,esg:carbonPage,etf:etfPage,brief:briefing})[view]();
   $('foot').innerHTML='<div><b>AtmosQuant</b> · '+t('气象与金融研究','Weather & finance research')+'<br>'+
-    (src==='forecast'&&view!=='etf'?link('https://open-meteo.com/','Weather by Open-Meteo')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+t('小时对齐后使用','Hourly alignment')+' '+stamp:t('仅供研究与人工复核','Research and human review only'))+'</div><div class="group">'+
+    (src==='forecast'&&view!=='etf'?link('https://open-meteo.com/','Weather by Open-Meteo')+(publication?' · '+link('https://api.met.no/','MET Norway'):'')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+t('小时对齐后使用','Hourly alignment')+' '+stamp:t('仅供研究与人工复核','Research and human review only'))+'</div><div class="group">'+
     link('service.html?lang='+t('zh','en'),t('双源预报与风控','Forecast & risk'))+link('https://btbuweather.com/',t('原天气网站','Weather site'))+link(parentURL,t('主仓库','Main repo'))+link(parentURL+'-Risk',t('风控仓库','Risk repo'))+riskJump()+link(parentURL+'/blob/main/INTEGRATION.md',t('使用说明','Guide'))+'</div>';
   if(['etf','risk','esg','brief'].includes(view)){
     const power=view!=='etf';
@@ -387,7 +395,7 @@ function exportFile(which) {
     const scenarios=Climate.scenarios.map(k=>({weather:k,...arm.cases[k].grid[q],
       emissions:arm.cases[k].carbon,over:Climate.over(arm.cases[k].costs[q],limit)}));
     const result={schema:1,timestamp:new Date().toISOString(),source:src,place:name(),forecastRetrieved:stamp,
-      attribution:src==='forecast'?'Open-Meteo.com CC BY 4.0. Hourly alignment, synthetic economic assumptions.':null,
+      attribution:publication?publication.attribution:src==='forecast'?'Open-Meteo.com CC BY 4.0. Hourly alignment, synthetic economic assumptions.':null,
       sampleVersion:Sample.version,day:cityDay(),utcOffset:8,case:key,plan,mw:q,passes,paths,config:{...Sample.config,paths,limit},
       carbonSettings:{...Sample.carbon,shadow,budget},inputs:dayRows,scenarios,physical,decision:screen,seedReview:stabilityTable(),
       etf:{symbol:'516160',source:'frozen Shenzhen',feeBp:fee,thresholdBp:cut,factor,hit:hist.test.hit,matchedGapPP:hist.delta,comparison:hist.comparison,
@@ -406,12 +414,12 @@ function inputs(){
  '<div class="flex">'+action('template',icon('down')+t('下载模板','Template'))+action('input',t('导出当前输入','Current inputs'))+'</div>'+
  '<p class="muted">'+t('依次填写日期时间、气温、80 米风速、辐照、基础负荷、固定供电、现货价、排放因子、移峰量、同意额度和受保护负荷。','Timestamp, temperature, 80 m wind, irradiance, base load, firm supply, spot price, emissions intensity, shift, consent and protected load.')+'</p>'+
  '<input aria-label="CSV" id="local" type="file" accept=".csv,text/csv"><p role="alert" id="error" class="bad"></p><div class="rule"></div>'+
- '<p class="muted">'+t('天气页可按城市获取明日预报。仅向 Open-Meteo 发送所选城市坐标和预报参数，需求与价格仍为示例。重新加载页面会清除本地导入。','The optional forecast sends city coordinates and forecast parameters to Open-Meteo. Demand and prices remain examples. Reloading clears local inputs.')+'</p>'+
+ '<p class="muted">'+t('天气页优先使用 Flask 定时生成的城市预报。缺失时向 Open-Meteo 发送所选城市坐标和预报参数，需求与价格仍为示例。重新加载页面会清除本地导入。','The weather page checks the Flask publication first. Its fallback sends city coordinates and forecast parameters to Open-Meteo. Demand and prices remain examples. Reloading clears local inputs.')+'</p>'+
  '<div class="row wrap">'+link('https://open-meteo.com/en/terms',t('非商业预报使用条款','Noncommercial forecast terms'))+action('sample',t('恢复合成样例','Reset demo'),'primary')+'</div>';
  d.showModal();
 }
 function openData(rows,type,locationId=0) {
-  dayRows=Climate.validate(rows);src=type;calc=null;sweep=null;city=cityChoice=locationId;
+  dayRows=Climate.validate(rows);src=type;publication=null;calc=null;sweep=null;city=cityChoice=locationId;
   key='base';plan='original';hour=14;stamp=src==='forecast'?new Date().toISOString().slice(0,16).replace('T',' ')+' UTC':'';
   if($('modal').open)$('modal').close();
   status='';
@@ -438,8 +446,20 @@ async function working(task) {
   try {await task();render()}
   finally {$('busy').hidden=true}
 }
-async function fetchDay(){
+async function fetchDay(direct=false){
   const id=cityChoice, [, ,latitude,longitude]=cities[id];
+  const feeds=window.AQFeeds;
+  if(feeds && !direct){
+    const forecast=await feeds.forecast(feeds.names[id]);
+    if(forecast){
+      const rows=forecast.hours.map((h,i)=>({...Sample.rows[i],timestamp:h.timestamp,
+        temp_c:h.temp_c,wind_ms:h.wind80_ms,ghi_wm2:h.ghi_wm2}));
+      openData(rows,'forecast',id);
+      publication=forecast.publication;
+      stamp=new Date(Date.parse(forecast.fetched_at)+8*3600000).toISOString().slice(0,16).replace('T',' ')+' UTC+8';
+      return;
+    }
+  }
   const request=new URLSearchParams({latitude,longitude,timezone:'Asia/Shanghai',forecast_days:'3',
     hourly:'temperature_2m,wind_speed_80m,shortwave_radiation',wind_speed_unit:'ms'});
   const ctrl=new AbortController(),clock=setTimeout(()=>ctrl.abort(),12000);
@@ -478,6 +498,7 @@ document.addEventListener('click',async e=>{
  if(act==='template')return save('template.csv',Climate.csv(Sample.rows,Climate.fields));
  if(act==='close')return $('modal').close();
  if(act==='live')return working(fetchDay);
+ if(act==='refresh-direct')return working(()=>fetchDay(true));
  if(act==='repeat')return working(repeatRuns);
  if(act==='sample'){
    paths=1000;resetLimits();q=20;openData(Sample.rows,'sample');
