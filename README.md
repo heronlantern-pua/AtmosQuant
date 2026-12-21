@@ -2,13 +2,15 @@
 
 [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
 
-## How weather enters two financial decisions
+## Research framework
 
-[One-page project summary (PDF)](docs/AtmosQuant_Project_Summary.pdf) · [Full-size diagram](docs/research-map-en.png) · [中文研究逻辑图](docs/research-map-zh.png)
+[One-page project summary (PDF)](docs/AtmosQuant_Project_Summary.pdf) · [Full-size flowchart](docs/research-map-en.png) · [中文研究逻辑图](docs/research-map-zh.png)
 
-![Temperature, wind speed and solar radiation enter two separate studies. The ETF study compares forecasts with and without weather. The power study tests the cost and emissions of shifting demand.](docs/research-map-en.png)
+![Weather collection, cleaning and factor construction lead to AtmosQuant forecasts, strategy backtests and factor tests. AtmosQuant-Risk applies weather factors to energy costs, extreme events and carbon constraints, supporting a review of risk and low-carbon choices.](docs/research-map-en.png)
 
-Read each branch from top to bottom. The [ETF comparison](docs/COMPARISON.md) uses historical prices and lagged Shenzhen weather. The [power stress test](https://github.com/heronlantern-pua/AtmosQuant-Risk#what-happens-when-demand-moves) uses a simulated day to compare two load schedules. Neither study takes predictions from the other.
+The [weather dashboard](SERVICE.md) aligns Open-Meteo and MET Norway forecasts for six cities. The [ETF study](docs/COMPARISON.md) pairs historical Shenzhen weather with market data to test whether weather improves forecasts and trading decisions.
+
+The dashed arrow shows how the research question changes. Even if the weather signal has little predictive value for an ETF, heat can raise electricity demand while low wind and sunlight reduce renewable generation. [AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk) models that shortfall directly, then weighs purchase costs, emissions and operating limits before human review. The ETF forecasts never enter the power calculation.
 
 ## Does Shenzhen weather help across three ETFs?
 
