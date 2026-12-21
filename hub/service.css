@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;color:#143349;background:#f2f6f7;font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1110px;margin:auto;padding:0 24px}header,section{background:white;border-bottom:1px solid #dce6e9}
+nav,.brand,.tools,.bar,#legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,footer,.bar{justify-content:space-between}
+nav{min-height:68px}.brand{letter-spacing:-1px;font-size:21px;color:#143349;gap:7px}
+a{color:#006e67;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+main{padding-top:34px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,34px);line-height:1.35;letter-spacing:-.6px}h2{font-size:21px;line-height:1.4}
+.tag{font-size:12px;letter-spacing:1.6px;color:#00756a;font-weight:750;margin-bottom:6px}
+button,select,input,#lang{font:inherit;color:inherit;border:1px solid #cddee1;border-radius:8px;padding:8px 11px;background:white}button,select{cursor:pointer}
+#lang{padding:3px 12px;font-size:14px}button#load{background:#00776b;color:white;border-color:#00776b;font-weight:650}button:hover{box-shadow:0 0 0 3px #00817326}button:disabled{opacity:.6;cursor:wait}input{width:84px}
+section{border:1px solid #dae5e7;border-radius:16px;padding:24px 26px;margin-top:18px}
+#src{background:#e9f6f3;color:#006d64;font-size:13px;border-radius:6px;padding:4px 10px}
+#legend{font-size:13px;gap:18px;margin:14px 0 -4px}#legend span:before{content:"";display:inline-block;width:18px;border-bottom:3px solid var(--line);margin:0 6px 3px 0}
+#plot svg{display:block;width:100%;height:242px;overflow:visible}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e0e9ec;padding-top:16px;gap:12px;margin-top:18px}
+.metrics div,footer,.caption{color:#536b7a;font-size:14px}.metrics strong{font-size:clamp(22px,3vw,29px);letter-spacing:-.6px;font-weight:640;display:block;color:#103348}
+#rule{color:#006d64;margin-top:10px;font-weight:620}.caption{margin-top:12px}
+#message{margin:12px 0;padding:10px 14px;background:#fff1da;color:#884512;border-radius:8px}
+footer{padding:18px 2px 36px}
+@media(max-width:720px){nav,main{padding-inline:14px}main{padding-top:20px}section{padding:17px 15px}.metrics{grid-template-columns:1fr 1fr}#plot svg{height:192px}button,select,input{font-size:14px;padding:8px}.tools{gap:7px}#legend{gap:10px}h2{font-size:19px}.brand{font-size:19px}}

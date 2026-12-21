@@ -360,7 +360,7 @@ function render(){
   $('page').innerHTML=({weather:weatherPage,risk:energyPage,esg:carbonPage,etf:etfPage,brief:briefing})[view]();
   $('foot').innerHTML='<div><b>AtmosQuant</b> · '+t('气象与金融研究','Weather & finance research')+'<br>'+
     (src==='forecast'&&view!=='etf'?link('https://open-meteo.com/','Weather by Open-Meteo')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+t('小时对齐后使用','Hourly alignment')+' '+stamp:t('仅供研究与人工复核','Research and human review only'))+'</div><div class="group">'+
-    link('https://btbuweather.com/',t('原天气网站','Weather site'))+link(parentURL,t('主仓库','Main repo'))+link(parentURL+'-Risk',t('风控仓库','Risk repo'))+riskJump()+link(parentURL+'/blob/main/INTEGRATION.md',t('使用说明','Guide'))+'</div>';
+    link('service.html?lang='+t('zh','en'),t('双源预报与风控','Forecast & risk'))+link('https://btbuweather.com/',t('原天气网站','Weather site'))+link(parentURL,t('主仓库','Main repo'))+link(parentURL+'-Risk',t('风控仓库','Risk repo'))+riskJump()+link(parentURL+'/blob/main/INTEGRATION.md',t('使用说明','Guide'))+'</div>';
   if(['etf','risk','esg','brief'].includes(view)){
     const power=view!=='etf';
     const intro=power?t('丹麦西部 · 历史电价、风光出力与电网排放','West Denmark · Historical prices, renewables and grid emissions'):
