@@ -1,6 +1,20 @@
 # 天象量化 AtmosQuant
 
-[一页英文摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [六城天气预报](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=zh) · [ETF 回测](https://heronlantern-pua.github.io/AtmosQuant/history.html) · [购电与碳排放](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html) · [English](../README.md)
+**[查看交互结果](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=zh#etf)** · [一页英文摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [六城天气预报](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=zh) · [复核步骤](#本地复核) · [English](../README.md)
+
+我们把深圳天气与三只 ETF 的交易日对齐，分别检验线性回归、随机森林和 XGBoost。九组对照中，两组加入气象因子后预测误差略降，两组的 95% 区间都包含零。这个样本没有显示出稳定的预测优势。
+
+## 用预测结果决定仓位，能跑赢买入持有吗？
+
+以初始净值 100 计算，新能源 ETF 516160 的联合策略期末为 **48.92**，同期买入持有为 **59.94**。联合策略在 946 个交易日中持仓 518 天，发生 214 次单边交易。按每边 8 个基点收费，累计收益比费前低 9.14 个百分点。
+
+[![深色线表示买入持有，绿色线表示滞后收益与天气联合策略。2023 年 1 月至 2026 年 11 月的月末净值均已扣费。](etf-results.svg)](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=zh#etf)
+
+[切换 7 天或 14 天气象滞后](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=zh#etf) · [查看 47 个月度记录](months.csv) · [调整交易费](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=zh)
+
+换到[丹麦西部的购电案例](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=zh#power)，按前 360 天可用账单估算准备金，低风速日的超限率为 33.86%，其他日期为 4.22%。每天移峰 12 MWh，1,459 个排放数据完整日中有 611 天电费和估算排放同时下降。这里用的是假设采购组合。
+
+## 两项研究如何衔接
 
 最早做新能源 ETF 516160 的回测时，天气模型在 22 个交易日里猜对了 15 天的涨跌。那段时间恰好有 15 天下跌，每天都猜跌也能得到同样的结果。于是我们把样本扩展到三只 ETF，在同一批交易日上对照加入天气前后的预测误差。
 
@@ -8,7 +22,7 @@
 
 ![多源气象资料经过清洗与因子构建，分别用于 ETF 预测、回测与因子检验，以及购电风险、天气压力测试和碳排放分析。](research-flow.webp)
 
-[查看研究逻辑原图](research-flow.webp) · [16 张完整页面截图](GALLERY.md)
+[查看研究逻辑原图](research-flow.webp) · [20 张完整页面截图](GALLERY.md)
 
 图左边研究的是收益率。已知最近一期收益后，深圳的气温、风速和太阳辐射还能提供多少信息？右边的 [AtmosQuant-Risk](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md) 研究的是购电缺口。高温时用电需求上升，风小、日照弱时发电量可能下降，缺口要花多少钱补上？两个项目各自取数，购电模型不使用 ETF 的预测结果。
 
@@ -87,7 +101,7 @@ ORDER BY band;
 
 ## 原有短样本与单日模拟
 
-[在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [16 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
+[在线演示](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=zh) · [20 张整页截图](GALLERY.md) · [复现步骤与 SQL](../INTEGRATION.md) · [风控模型](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/GUIDE-ZH.md)
 
 天气页提供一段可调节的模拟数据。把中午的光照调低，观察光伏发电量、补电量和成本如何一起变化。切换到 ETF 页时，程序读取另存的历史行情。
 
@@ -118,6 +132,13 @@ ORDER BY band;
 表中使用相同日期比较均方根误差，单位为百分点。两个测试期有 19 天重叠。逐日重新拟合后，第二段样本只持仓 6 天。策略费前亏损 3.16%，按事后平均仓位每天持有 6/23 份额的组合亏损 1.16%。这解释了为什么仅和满仓亏损 4.75% 相比，容易高估择时表现。
 
 ## 本地复核
+
+下载仓库后，直接打开 [results.html](results.html) 就能离线查看两项研究。主仓库根目录运行以下命令。第一条核对 ETF 汇总与净值曲线。第二条还会从同级目录的风控仓库重新读取购电与碳排放数据，核对两张结果图和网页内嵌数据。
+
+~~~sh
+python docs/build_results.py --check
+python docs/build_results.py --risk ../AtmosQuant-Risk --check
+~~~
 
 解压后可直接打开 [index.html](../index.html)。如需切换两段历史样本，打开 [demo/index.html](../demo/index.html)。在仓库根目录用 Python 3.12 运行下列命令。
 

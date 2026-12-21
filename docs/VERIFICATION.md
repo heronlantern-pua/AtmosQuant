@@ -1,5 +1,23 @@
 # Verification record
 
+## 21 December 2026 · Results page
+
+The [bilingual page](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en) reads a fixed set of published aggregates. It contains no imported customer data. The charts in the two project introductions come from the same [standard-library Python script](build_results.py).
+
+With both checkouts in one parent directory, run from the AtmosQuant root with Python 3.12.
+
+~~~sh
+python docs/build_results.py --risk ../AtmosQuant-Risk --check
+python -m unittest discover -s tests -p 'test_results.py' -v
+~~~
+
+- **ETF wealth.** Compound 47 monthly net returns for each weather delay, starting from 100. Reconcile the last value with the published daily ledger summary. Monthly values cannot reproduce the daily drawdown. That statistic comes from [walkforward.json](walkforward.json).
+- **Forecast errors.** Weight the [423 monthly MSE rows](comparison-months.csv) by session count. Take the square root of each pooled error before differencing. Compare all nine results against [comparison.csv](comparison.csv). The intervals come from the paired daily bootstrap in the original study.
+- **Power reserves.** Sum both wind groups under each window and compare them with monthly and annual counts. Compute annual costs over all days. Use complete days for CO₂. Recheck the six pass counts for the shifted schedule against [the simulation trials](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/stability.csv).
+- **Scope.** Omitting the optional sibling checkout preserves the embedded power snapshot and checks only the ETF sources and chart. Omitting the check flag writes the selected build products. Review the explanatory text and figure limits whenever inputs change. These checks do not fetch or refit any market series.
+
+The two-language display was exercised at widths of 320, 390 and 1,240 pixels. The tests included both weather delays, the monthly cursor, both reserve windows, all four delivery years and language switching. See [screens 17–20](GALLERY.md#research-results).
+
 ## 20 December 2026 · Long-history checks
 
 - Fresh downloads and cached runs reproduced the published input fingerprints and aggregate statistics for [Shenzhen](LONG-RUN.md) and [western Denmark](https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md). The 98 closing prices overlapping the December project snapshot matched. This overlap is a consistency check on one source.

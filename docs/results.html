@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AtmosQuant research results. Compare three ETF forecasts with their benchmarks, then test power reserves against wind and emissions in western Denmark.">
+<title>Research results · AtmosQuant</title>
+<style>
+:root{--paper:#f7f8f4;--ink:#102d3e;--a:#007462;--line:#cfdad8;--muted:#4b626c;--rust:#aa4524;--pale:#e4f1eb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,92%);margin:auto}
+header,nav,.row,.key,.tabs,footer,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+header,.row,footer{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+a{color:var(--a);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}nav,footer,.actions{font-size:14px}
+.brand{font:bold 25px Georgia,serif;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.brand svg{width:30px;height:30px}p{margin:9px 0 14px;max-width:85ch}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.022em}
+h1{font-size:clamp(32px,4vw,48px);font-weight:500}
+h2{font-size:clamp(23px,3vw,30px);font-weight:500}
+h3{font-size:16px}small,.note,.key{color:var(--muted);font-size:14px}
+.eyebrow{color:var(--a);font-weight:700;letter-spacing:.085em;font-size:12px;text-transform:uppercase;margin:26px 0 9px}
+.tabs{gap:25px;border-bottom:1px solid var(--line);margin-top:8px}
+.tabs a{font-weight:640;color:var(--muted);padding:10px 0 11px;text-decoration:none;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--a);border-bottom-color:var(--a)}
+button,select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid #9db3b0;color:var(--ink);cursor:pointer;background:white;border-radius:6px}
+button:hover,select:hover{border-color:var(--a)}:focus-visible{outline:3px solid #c76a2c;outline-offset:3px}
+[hidden]{display:none!important}
+.figure{background:white;border:1px solid var(--line);border-radius:9px;margin:19px 0 10px;padding:25px 28px}
+.grid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(230px,1fr);gap:34px;align-items:center;margin-top:18px}
+aside{padding-left:26px;border-left:1px solid var(--line)}
+aside p{font-size:15px;margin:6px 0 0}
+strong.number span{font-size:.53em;letter-spacing:0}strong.number{white-space:nowrap;font-size:clamp(29px,3.5vw,42px);display:block;line-height:1.25;letter-spacing:-.04em;font-weight:600}
+.key{margin:0 0 8px;gap:7px 18px}
+.key b{color:var(--ink);font-weight:620}.key b:first-child{color:var(--a)}
+.key b:before{content:"";display:inline-block;background:currentColor;width:21px;height:3px;vertical-align:middle;margin-right:7px}
+#chart{display:block;width:100%;height:241px;touch-action:pan-y}
+#cursor{display:block;width:100%;accent-color:var(--a);margin:9px 0 0;cursor:pointer}
+.readout{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin-top:7px}
+.stats{margin-top:15px}
+.stats div{display:flex;justify-content:space-between;align-items:baseline;gap:9px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.stats span{color:var(--muted)}
+.section{margin-top:34px}.subgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:42px;margin-top:34px}
+table{border-collapse:collapse;width:100%;margin:13px 0 10px;font-size:15px}
+th,td{padding:10px 7px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-size:14px;font-weight:590}td:last-child,th:last-child{padding-right:0}
+.gain{background:var(--pale);color:#005946;font-weight:650}
+.bars{margin:6px 0 18px}
+.track{height:20px;background:#edf1f1;position:relative}
+.track i{display:block;height:100%;background:var(--a);transition:width .2s ease}
+.track:after{content:"";position:absolute;top:-4px;height:28px;left:12.5%;border-left:2px dashed var(--rust)}
+.barname{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:15px 0 7px;font-size:14px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two b{display:block;font-size:25px;font-weight:620}.two small{font-size:13px}
+.actions{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+footer{margin-top:38px;padding:18px 0 38px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:800px){
+.grid,.subgrid{grid-template-columns:1fr;gap:20px}.figure{padding:18px}
+aside{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+h1{font-size:34px}.tabs{gap:19px}.stats div{padding:5px 0}nav{gap:15px}
+}
+@media(max-width:500px){
+header{padding:12px 0;gap:7px}nav{width:100%;justify-content:space-between;font-size:13px;gap:6px}
+.brand{font-size:22px}button,select{font-size:13px;padding:6px 8px}.figure{padding:15px;margin-top:14px}
+body{font-size:15px}h1{font-size:30px}.eyebrow{font-size:11px;margin-top:20px}
+.tabs{font-size:14px;gap:17px}.readout{font-size:13px;gap:0 9px}
+#chart{height:193px}.key{font-size:13px;gap:4px 13px}
+th,td{font-size:13px;padding:8px 3px}.two b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+@media print{nav,button,.tabs,.actions,#cursor{display:none}.figure{break-inside:avoid}body{background:white}.track,td{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="25" cy="10" r="7" fill="#f5ac46"/><path d="M2 30 14 10 24 26 30 17 38 30" fill="none" stroke="#007462" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M6 36H25" stroke="#102d3e" stroke-width="3" stroke-linecap="round"/></svg>AtmosQuant</a>
+<nav><a id="weather" href="../service.html" data-zh="气象数据">Weather</a>
+<a href="research-flow.webp" data-zh="研究逻辑">Study diagram</a>
+<a href="AtmosQuant_Project_Summary.pdf" data-zh="一页摘要">Summary PDF</a>
+<a href="https://github.com/heronlantern-pua/AtmosQuant">GitHub</a>
+<button id="lang" type="button">中文</button></nav>
+</header>
+<main>
+<div class="tabs" aria-label="Studies" id="views"><a href="#etf" id="fundTab" data-zh="ETF 收益与回测">ETF returns</a><a href="#power" id="powerTab" data-zh="购电风险与碳排放">Power and carbon</a></div>
+<noscript>请启用 JavaScript 查看交互结果，或直接查阅 <a href="https://github.com/heronlantern-pua/AtmosQuant">GitHub</a>。 Enable JavaScript for interactive results or open the GitHub tables.</noscript>
+<article id="fundView" hidden>
+<div class="eyebrow" data-zh="深圳气象 · 516160 新能源 ETF · 2023 年 1 月至 2026 年 11 月">Shenzhen weather · Clean energy ETF 516160 · Jan 2023 to Nov 2026</div>
+<h1 data-zh="加入天气，能改善 ETF 收益预测吗？">Did weather improve ETF forecasts?</h1>
+<p data-zh="三只 ETF、三种模型，只有两组加入天气后误差略降。两组的 95% 区间都包含零。以新能源 ETF 为例，用预测决定仓位，结果又如何？">Only two of nine comparisons had smaller forecast errors with weather. Both 95% intervals included zero. How did a trading rule based on the linear forecast perform?</p>
+<section class="figure">
+<div class="row"><h2 data-zh="初始净值 100，期末还剩多少？">What remained of an initial 100?</h2>
+<label><small data-zh="气象滞后">Weather lag</small> <select id="lag"><option value="7" data-zh="7 天">7 days</option><option value="14" data-zh="14 天">14 days</option></select></label></div>
+<div class="grid">
+<div>
+<div class="key"><b data-zh="滞后收益与气象联合策略">OLS with returns and weather</b><b data-zh="买入持有">Buy and hold</b></div>
+<svg id="chart" role="img"></svg>
+<input type="range" id="cursor" min="0" max="47" value="47" step="1">
+<output class="readout" id="readout" for="cursor lag"></output>
+</div>
+<aside aria-live="polite"><small data-zh="联合策略相对持有的累计收益差">Strategy minus buy and hold</small>
+<strong id="gap" class="number"></strong>
+<div class="stats" id="fundStats"></div></aside></div>
+<p class="note" data-zh="月末净值按月收益复利计算。946 个样本外交易日，每月重估一次，预测为正时持有，否则持有现金。买卖每边收取 8 个基点，含最后一次卖出。回撤按逐日净值计算。">Month-end wealth compounds monthly returns over 946 test dates. We refit monthly and hold the fund only for positive forecasts. Each purchase and sale costs 8 bp, including the final exit. Drawdown uses daily values.</p>
+</section>
+<div class="subgrid">
+<section><h2 data-zh="气象因子改变了多少预测误差？">What changed across the three ETFs?</h2>
+<p class="note" data-zh="下表固定滞后 7 天，数值为加入天气后的均方根误差减去仅用滞后收益时的误差，单位为百分点。负值表示改善。">Seven-day lag throughout. Values are the change in daily return RMSE in percentage points after adding weather to a return-only forecast. Negative values favour weather.</p>
+<table><thead><tr><th>ETF</th><th data-zh="线性回归">OLS</th><th data-zh="随机森林">Random forest</th><th>XGBoost</th></tr></thead><tbody id="models"></tbody></table>
+<a href="comparison.html#sensitivity" data-zh="逐月剔除，查看结果是否反转（英文）">Leave out a month and check the sign</a></section>
+<section><h2 data-zh="能提前判断单日跌幅达到 2% 吗？">Did it flag large losses?</h2>
+<p id="lossText"></p>
+<p class="note" data-zh="布里尔分数越小越好。20 个交易日分块抽样的差值区间跨过零，未发现稳定改善。这项检验固定使用滞后 7 天的气象因子。">Lower Brier scores indicate more accurate probabilities. The paired 95% interval for the difference spans zero using 20-session blocks. This test uses a seven-day weather lag.</p>
+<a href="https://github.com/heronlantern-pua/AtmosQuant/blob/main/docs/DOWNSIDE.md" data-zh="查看校准与误差分解">Check calibration and errors</a></section>
+</div>
+<div class="actions">
+<a id="ledger" href="../history.html" data-zh="回测与交易费">Replay with different fees</a>
+<a href="months.csv" download data-zh="逐月收益 CSV">Monthly returns CSV</a>
+<a href="comparison.csv" download data-zh="九组对照 CSV">All nine estimates CSV</a>
+<a href="https://github.com/heronlantern-pua/AtmosQuant/blob/main/docs/COMPARISON.md" data-zh="样本与模型设定">Methods and sources</a></div>
+</article>
+<article id="powerView" hidden>
+<div class="eyebrow" data-zh="丹麦西部 DK1 · 历史电价与出力 · 2021 至 2024 年">Western Denmark · DK1 · Historical prices and generation · 2021–2024</div>
+<h1 data-zh="风小的时候，购电准备金够吗？">How often did the power reserve fall short?</h1>
+<p data-zh="用历史账单估算每天的购电准备金。把回看窗口从 360 天缩至 60 天，总超限天数少了 3 天，但低风速日多了 14 天，其他日期少了 17 天。">Shortening the lookback from 360 to 60 days produced three fewer breaches overall. There were 14 more breaches on low-wind days and 17 fewer on other days.</p>
+<section class="figure">
+<div class="row"><h2 data-zh="购电成本超过准备金的天数占比">Share of days above the reserve</h2>
+<label><small data-zh="回看窗口">Lookback</small> <select id="lookback"><option value="360" data-zh="360 天">360 days</option><option value="60" data-zh="60 天">60 days</option></select></label></div>
+<div class="grid">
+<div>
+<small style="color:var(--rust)" data-zh="虚线表示预期超限率 5%">Dashed line at the intended 5% breach rate</small>
+<div id="bars" class="bars" aria-live="polite"></div>
+<div class="scale"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
+</div>
+<aside aria-live="polite"><small data-zh="全部 1,461 天的超限率">Breach rate over all 1,461 days</small>
+<strong id="rate" class="number"></strong><div class="stats" id="windStats"></div>
+<p class="note" data-zh="按交付当天实际风速分组，只用于事后分析。">The groups use wind measured on the delivery day. They describe past exposure.</p></aside>
+</div>
+<p class="note" data-zh="假设组合按当地负荷和风光出力的 1% 计。每日准备金是截至 30 天前账单的第 95 百分位。低风速指比隆附近 10 米高度日均风速不超过 3.23 米/秒，阈值取自 2019 至 2020 年。">A hypothetical buyer takes 1% of regional demand and wind and solar output. The reserve is the 95th percentile of bills ending 30 days before delivery. Low wind means a daily mean at 10 m of at most 3.23 m/s near Billund, a threshold set using 2019–2020.</p>
+</section>
+<div class="subgrid">
+<section><div class="row"><h2 data-zh="移峰省钱，也减排吗？">Did cheaper hours cut CO₂?</h2>
+<select id="year" aria-label="Year"><option value="all" data-zh="全部年份">All years</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option></select></div>
+<p class="note" data-zh="每天将 12 MWh 从傍晚移到中午，已计入 96 欧元补偿。下方为移峰方案减去原方案。">Move 12 MWh a day from evening to midday, paying €96 in compensation. Differences are shifted minus original.</p>
+<div id="shift" aria-live="polite"></div>
+<p class="note" data-zh="两天的电网排放因子不完整，只计电费。排放仅涵盖补购电力，按电网平均因子估算。">Two days lack complete emissions data and count only toward cost. CO₂ uses average grid factors for incremental purchases.</p>
+<a id="powerReplay" href="https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html" data-zh="查看每月购电记录">Inspect monthly power costs</a>
+</section>
+<section><h2 data-zh="单日压力模拟">One-day stress test</h2>
+<p class="note" data-zh="另设人民币合约。移峰后，五组随机种子中有几组同时通过成本和排放限额？">A separate synthetic contract in CNY. For the shifted schedule, how many of five seeds met both limits across all weather cases?</p>
+<table><thead><tr><th data-zh="每情景路径数">Paths per case</th><th>20 MW</th><th>21 MW</th><th>22 MW</th></tr></thead><tbody id="stress"></tbody></table>
+<p class="note" data-zh="尾部平均成本上限 30 万元，排放第 95 百分位上限 230 tCO₂e。通过次数体现模拟波动，无法估算真实履约概率。">Limits are CNY 300,000 for cost ES95 and 230 tCO₂e for emissions P95. The counts describe simulation stability. They cannot estimate the probability of meeting a contract.</p>
+<a id="controls" href="../" data-zh="试算移峰、价格保护与用电约束">Change the schedule or price protection</a>
+</section>
+</div>
+<div class="actions">
+<a href="https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/observed.json" data-zh="风速分组与年度数据">Wind groups and annual data</a>
+<a href="https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/months.csv" data-zh="月度记录 CSV">Monthly records CSV</a>
+<a href="https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/stability.csv" data-zh="压力测试 CSV">Simulation CSV</a>
+<a href="https://github.com/heronlantern-pua/AtmosQuant-Risk/blob/main/docs/FIELD-STUDY.md" data-zh="数据来源与测算方法">Data sources and assumptions</a>
+</div>
+</article>
+<footer><span data-zh="历史回测与模拟研究。两个市场独立计算，未执行交易或调度。">Separate historical studies and simulations. No trades or dispatch orders.</span>
+<a href="https://github.com/heronlantern-pua/AtmosQuant/blob/main/docs/build_results.py" data-zh="复核结果的 Python 程序">Rebuild in Python</a></footer>
+</main>
+<script type="application/json" id="results">{"etf":{"months":["2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"models":{"516160":[[0.00458316,-0.0063149913,0.0161015233],[-0.00204397,-0.0186706252,0.0148848063],[0.01374075,-0.0068270626,0.0325338809]],"510300":[[0.00052377,-0.003147787,0.004299702],[0.00236162,-0.0045877761,0.0088293385],[0.00297655,-0.0056593424,0.0125880788]],"510500":[[0.00216392,-0.0010586913,0.005211877],[-0.00137067,-0.0095281673,0.0063874154],[0.01072416,7.23317e-05,0.0207564216]]},"studies":{"7":{"joint":[100.0,100.0,101.61745,105.25862,102.80356,94.64454,99.52269,97.31891,87.44989,83.79465,81.81373,80.13619,78.46785,75.82585,74.56764,72.58993,69.11133,66.78004,59.19618,59.18868,56.94252,59.2392,56.18328,60.52838,60.0476,59.88775,59.24342,58.7538,52.68819,51.5953,54.68337,54.9554,62.68896,74.72901,77.95456,70.74469,68.48125,68.48125,69.94428,68.88096,75.44995,73.603,70.26811,56.69065,56.01717,51.0702,46.30725,48.92245],"gross":-41.9384,"net":-51.0775,"sides":214,"held":518,"drawdown":-57.7318,"hold":-40.0584},"14":{"joint":[100.0,100.0,99.56713,99.38486,97.92125,92.97152,95.27449,92.58735,82.8466,79.55404,76.73273,76.63611,76.29673,72.96202,77.21794,75.26788,69.0747,67.45634,62.48228,62.13363,60.79464,60.22618,58.3225,58.33596,57.96948,57.96948,57.96948,57.96948,59.2958,58.28347,62.80889,66.14804,75.43556,94.99573,99.09607,99.18606,99.18606,99.18606,99.18606,96.79092,100.37949,94.50248,90.68236,73.85564,74.34074,67.91323,57.22557,55.65896],"gross":-35.4072,"net":-44.341,"sides":186,"held":480,"drawdown":-46.784,"hold":-40.0584}},"hold":[100.0,111.56116,102.54865,96.47772,91.815,86.15088,88.99859,86.5577,77.4513,72.78858,68.8456,64.089,65.30944,55.79623,61.74199,62.05492,60.83448,60.55283,53.26146,54.66966,52.63559,63.80735,67.71904,67.59386,61.89845,58.67523,61.64811,59.39498,54.60708,55.51459,59.17592,62.21139,71.84977,88.9047,91.59594,88.52918,89.46799,92.94156,97.63558,93.84907,102.83029,97.5417,93.59872,76.23086,76.73155,70.09734,59.61403,59.94156],"loss":{"n":108,"market":0.101799339,"joint":0.102239349,"ci":[-0.000201235,0.001131776]}},"power":{"years":{"2021":{"days":365,"co2_days":365,"both_days":132,"breaches360":117,"breaches60":66,"mean_delta_eur":-123.97912,"mean_delta_t":0.04058},"2022":{"days":365,"co2_days":364,"both_days":137,"breaches360":51,"breaches60":56,"mean_delta_eur":-858.37227,"mean_delta_t":0.11227},"2023":{"days":365,"co2_days":365,"both_days":170,"breaches360":0,"breaches60":29,"mean_delta_eur":-423.06751,"mean_delta_t":-0.07877},"2024":{"days":366,"co2_days":365,"both_days":172,"breaches360":25,"breaches60":39,"mean_delta_eur":-458.40943,"mean_delta_t":-0.08159},"all":{"days":1461,"co2_days":1459,"both_days":611,"breaches360":193,"breaches60":190,"mean_delta_eur":-465.95192,"mean_delta_t":-0.00196}},"wind":{"low":{"days":443,"breaches360":150,"breaches60":164},"other":{"days":1018,"breaches360":43,"breaches60":26}},"passes":{"1000":[1,1,5],"10000":[0,4,5]}}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {etf, power} = JSON.parse($('results').textContent);
+const labels = [...document.querySelectorAll('[data-zh]')].map(el => [el,el.textContent]);
+const query = new URLSearchParams(location.search);
+const zh = query.get('lang') === 'zh';
+const tr = (en,cn) => zh ? cn : en;
+const lang = tr('en','zh');
+const num = (n,d=2) => Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign = (n,d=2) => (n < 0 ? '−' : n > 0 ? '+' : '') + num(n,d);
+function row(label,value) {
+  const div = document.createElement('div');
+  const name = document.createElement('span'), entry = document.createElement('b');
+  name.textContent = label;
+  entry.textContent = value;
+  div.append(name,entry);
+  return div;
+}
+function table(id, data, fmt) {
+  for (const [key, values] of Object.entries(data)) {
+    const tr = $(id).insertRow();
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = key;
+    tr.append(name);
+    for (const v of values) fmt(tr.insertCell(), v);
+  }
+}
+function draw() {
+  const plot = $('chart'), pos = Number($('cursor').value);
+  const w = plot.clientWidth, h = plot.clientHeight;
+  if (!w || !h) return;
+  const study = etf.studies[$('lag').value];
+  const x = i => 34 + (w-48)*i/47, y = v => 11+(120-v)*(h-41)/80;
+  const label = pos ? etf.months[pos-1] : tr('Start','起点');
+  const series = [[etf.hold,'#102d3e'],[study.joint,'#007462']];
+  const parts = [];
+  function shape(name, attrs, title) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if (title!==undefined) el.textContent=title;
+    parts.push(el);
+  }
+  for (const v of [40,60,80,100,120]) {
+    shape('line',{x1:x(0),x2:x(47),y1:y(v),y2:y(v),stroke:'#dbe3e4'});
+    shape('text',{x:0,y:y(v)+4,fill:'#4b626c','font-size':12},v);
+  }
+  for (const i of [0,12,24,36,47]) {
+    shape('text',{x:x(i),y:h-4,fill:'#4b626c','font-size':12,'text-anchor':i===47?'end':i===0?'start':'middle'},
+      i ? (w < 430 ? etf.months[i-1].slice(2) : etf.months[i-1]) : tr('Start','起点'));
+  }
+  shape('line',{x1:x(pos),x2:x(pos),y1:10,y2:y(40),stroke:'#8da4a3','stroke-dasharray':'4 3'});
+  for (const [values,color] of series) {
+    shape('polyline',{points:values.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:color,'stroke-width':2.7,'stroke-linejoin':'round'});
+    shape('circle',{cx:x(pos),cy:y(values[pos]),r:4.5,fill:color,stroke:'white','stroke-width':1.5});
+  }
+  plot.replaceChildren(...parts);
+  const details = [label,tr('Strategy ','联合策略 ')+num(study.joint[pos]),tr('Hold ','买入持有 ')+num(etf.hold[pos])];
+  $('readout').replaceChildren(...details.map(s=>{const b=document.createElement('b');b.textContent=s;return b;}));
+  plot.setAttribute('aria-label',details.join(' · '));
+  $('cursor').setAttribute('aria-valuetext',details.join(' · '));
+}
+function fund() {
+  const s = etf.studies[$('lag').value];
+  const unit=document.createElement('span');
+  unit.textContent=tr(' pp',' 个百分点');
+  $('gap').replaceChildren(sign(s.net-s.hold),unit);
+  $('fundStats').replaceChildren(
+    row(tr('Net strategy return','策略累计净收益'),sign(s.net)+'%'),
+    row(tr('Buy and hold','持有累计净收益'),sign(s.hold)+'%'),
+    row(tr('Before fees','策略费前收益'),sign(s.gross)+'%'),
+    row(tr('Maximum drawdown','最大回撤'),sign(s.drawdown)+'%'),
+    row(tr('Days invested','持仓天数'),s.held+' / 946'),
+    row(tr('One-way trades','单边交易次数'),s.sides));
+  draw();
+}
+function wind() {
+  const key = 'breaches'+$('lookback').value;
+  const all = power.years.all;
+  const rate = g => 100 * g[key]/g.days;
+  $('rate').textContent = num(rate(all))+'%';
+  $('windStats').replaceChildren(
+    row(tr('Days above reserve','超限天数'),all[key]+' / '+num(all.days,0)),
+    row(tr('Low-wind vs other days','两组超限率之差'),sign(rate(power.wind.low)-rate(power.wind.other))+tr(' pp',' 个百分点')));
+  $('bars').replaceChildren();
+  for (const [keyName,name] of [['low',tr('Low wind','低风速日')],['other',tr('Other days','其他日期')]]) {
+    const g = power.wind[keyName];
+    const caption = row(name,g[key]+' / '+num(g.days,0)+'  ·  '+num(rate(g))+'%');
+    caption.className='barname';
+    const track=document.createElement('div'), fill=document.createElement('i');
+    track.className='track';
+    fill.style.width=rate(g)*2.5+'%';
+    track.append(fill);
+    $('bars').append(caption,track);
+  }
+}
+function shift() {
+  const y=power.years[$('year').value];
+  const list=document.createElement('div');
+  list.className='two';
+  for (const [value,label] of [[sign(y.mean_delta_eur),tr('EUR per day','欧元 / 日')],[sign(1000*y.mean_delta_t),tr('kg CO₂ per complete day','千克 CO₂ / 完整日')]]) {
+    const block=document.createElement('div'), v=document.createElement('b'), u=document.createElement('small');
+    v.textContent=value;u.textContent=label;block.append(v,u);list.append(block);
+  }
+  const p=document.createElement('p');
+  p.textContent=tr('Both fell on '+num(y.both_days,0)+' of '+num(y.co2_days,0)+' complete days. Costs cover '+num(y.days,0)+' days.',
+    '成本按 '+num(y.days,0)+' 天统计。排放数据完整的 '+num(y.co2_days,0)+' 天中，有 '+num(y.both_days,0)+' 天电费和排放同时下降。');
+  $('shift').replaceChildren(list,p);
+}
+function route() {
+  const powerOn=location.hash==='#power';
+  $('fundView').hidden=powerOn;
+  $('powerView').hidden=!powerOn;
+  $(powerOn?'fundTab':'powerTab').removeAttribute('aria-current');
+  $(powerOn?'powerTab':'fundTab').setAttribute('aria-current','page');
+  if (!powerOn) fund();
+}
+for (const [el,en] of labels) el.textContent=tr(en,el.dataset.zh);
+document.documentElement.lang=tr('en','zh-CN');
+document.title=tr('Research results','研究结果')+' · AtmosQuant';
+$('views').setAttribute('aria-label',tr('Studies','研究主题'));
+$('year').setAttribute('aria-label',tr('Delivery year','交付年份'));
+$('cursor').setAttribute('aria-label',tr('Inspect month-end wealth','逐月查看期末净值'));
+$('lang').textContent=tr('中文','English');
+// Preserve the selected cases when switching languages.
+const selectors=['lag','year','lookback'];
+for (const id of selectors) {
+  const value=query.get(id);
+  if ([...$(id).options].some(o=>o.value===value)) $(id).value=value;
+}
+if (/^(?:[0-9]|[1-3][0-9]|4[0-7])$/.test(query.get('month'))) $('cursor').value=query.get('month');
+$('lang').onclick=()=>{
+  const u=new URL(location.href);
+  u.searchParams.set('lang',tr('zh','en'));
+  for (const id of selectors) u.searchParams.set(id,$(id).value);
+  u.searchParams.set('month',$('cursor').value);
+  location.href=u.href;
+};
+for (const id of ['weather','ledger','powerReplay']) $(id).href+='?lang='+lang;
+$('controls').href='../#esg?case=joint&mw=20&plan=shifted&lang='+lang;
+$('cursor').oninput=draw;
+$('chart').onclick=e=>{
+  const rect=$('chart').getBoundingClientRect();
+  $('cursor').value=Math.round((e.clientX-rect.left-34)*47/(rect.width-48));
+  draw();
+};
+$('lag').onchange=fund;
+$('lookback').onchange=wind;
+$('year').onchange=shift;
+table('models',etf.models,(cell,[delta,low,high])=>{
+  cell.textContent=sign(delta,5);
+  if (delta<0) cell.className='gain';
+  cell.title=tr('95% interval','95% 区间')+' ['+sign(low,5)+', '+sign(high,5)+']';
+});
+table('stress',power.passes,(cell,n)=>cell.textContent=n+' / 5');
+const loss=etf.loss;
+$('lossText').textContent=tr('The ETF lost at least 2% on '+loss.n+' of 946 days. Adding weather changed the Brier score from '+num(loss.market,6)+' to '+num(loss.joint,6)+'.',
+  '946 天中有 '+loss.n+' 天跌幅达到或超过 2%。加入气象因子后，布里尔分数从 '+num(loss.market,6)+' 上升至 '+num(loss.joint,6)+'。');
+window.addEventListener('resize',draw);
+window.addEventListener('hashchange',route);
+wind();shift();route();
+</script>
+</body>
+</html>

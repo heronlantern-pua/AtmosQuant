@@ -1,17 +1,38 @@
-# AtmosQuant · 16 full-page screenshots
+# AtmosQuant · 20 full-page screenshots
 
 [Dashboard](https://heronlantern-pua.github.io/AtmosQuant/) · [Methods](METHODS.md) · [中文说明](README.zh-CN.md) · [Back to the project](../README.md)
 
-Captured on **20 December 2026**. Select any image to inspect the original file. Screens 01–12 document the earlier dashboard and live website. Screens 13–16 cover the new historical replays. The public dashboard starts at 1,000 paths per case. To reproduce screens 03–05 choose **10,000 paths** and **Run five seeds** on the power tab before opening the budget and brief.
+Screens 17–20 show the full results pages from **21 December 2026**. Screens 01–16 were captured on 20 December. Select any image to inspect the original file. Screens 01–12 document the earlier dashboard and live website. Screens 13–16 cover the new historical replays. The public dashboard starts at 1,000 paths per case. To reproduce screens 03–05 choose **10,000 paths** and **Run five seeds** on the power tab before opening the budget and brief.
 
 | Views | What to compare |
 | --- | --- |
+| [17–20 · Research results](#research-results) | Net performance, model errors, purchase reserves and emissions in English and Chinese |
 | [13–16 · Historical studies](#historical-studies) | 946 ETF sessions and 1,461 procurement days in English and Chinese |
 | [01–06 · Weather and finance](#weather-and-finance) | Weather, 24 hourly rows, two limits, five runs and the 23-date historical ledger |
 | [07–08 · Companion dashboard](#companion-dashboard) | A 20 MW reference run in both languages |
 | [09–12 · Original website](#original-website) | Newer rolling sample, 22-date ledger, company heatmap and Beijing option |
 
-新增的四张长图分别展示 47 期 ETF 检验和 48 个月电力风控回放。前 12 张保留新增入口前的页面记录。原站的行情已更新到 12 月 18 日，仓库中的两份固定样本分别截至 12 月 11 日和 17 日。请按日期区分这三次结果。
+第 17 至 20 张是中英文研究结果全页。第 13 至 16 张分别展示 47 期 ETF 检验和 48 个月电力风控回放。前 12 张保留新增入口前的页面记录。原站的行情已更新到 12 月 18 日，仓库中的两份固定样本分别截至 12 月 11 日和 17 日。请按日期区分这三次结果。
+
+## Research results
+
+The default views show seven-day weather lags, 8 bp per trade side, a 360-day reserve and all years of the power replay. Each image includes the controls, results and source links.
+
+### 17 · [ETF performance](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en#etf)
+
+[![Net monthly wealth, nine model comparisons and the 2% loss test](images/results-etf-en.png)](images/results-etf-en.png)
+
+### 18 · [ETF 收益与回测](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=zh#etf)
+
+[![联合策略与买入持有净值、预测误差和下跌概率](images/results-etf-zh.png)](images/results-etf-zh.png)
+
+### 19 · [Power reserves and emissions](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=en#power)
+
+[![Breach rates, changes in cost and carbon, and separate simulation checks](images/results-power-en.png)](images/results-power-en.png)
+
+### 20 · [购电风险与碳排放](https://heronlantern-pua.github.io/AtmosQuant/docs/results.html?lang=zh#power)
+
+[![不同风速下的超限率、移峰效果与模拟压力测试](images/results-power-zh.png)](images/results-power-zh.png)
 
 ## Historical studies
 
