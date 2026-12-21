@@ -2,6 +2,14 @@
 
 [Weather dashboard](https://heronlantern-pua.github.io/AtmosQuant/#weather?lang=en) · [ETF replay](https://heronlantern-pua.github.io/AtmosQuant/history.html?lang=en) · [Power and carbon replay](https://heronlantern-pua.github.io/AtmosQuant-Risk/history.html?lang=en) · [中文说明](docs/README.zh-CN.md) · [16 full-page screenshots](docs/GALLERY.md)
 
+## How weather enters two financial decisions
+
+[One-page project summary (PDF)](docs/AtmosQuant_Project_Summary.pdf) · [Full-size diagram](docs/research-map-en.png) · [中文研究逻辑图](docs/research-map-zh.png)
+
+![Temperature, wind speed and solar radiation enter two separate studies. The ETF study compares forecasts with and without weather. The power study tests the cost and emissions of shifting demand.](docs/research-map-en.png)
+
+Read each branch from top to bottom. The [ETF comparison](docs/COMPARISON.md) uses historical prices and lagged Shenzhen weather. The [power stress test](https://github.com/heronlantern-pua/AtmosQuant-Risk#what-happens-when-demand-moves) uses a simulated day to compare two load schedules. Neither study takes predictions from the other.
+
 ## Does Shenzhen weather help across three ETFs?
 
 [Explore the nine estimates](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html) · [Methods and replication](docs/COMPARISON.md) · [Python](atmosquant/multifund.py) · [Monthly errors](docs/comparison-months.csv) · [SQL checks](tests/database.mjs)
@@ -101,7 +109,7 @@ The more direct test adds three weather variables to a regression on the last av
 
 Weather increased the error in both windows, which share 19 test dates. In a separate trading replay the strategy held the ETF for just 6 of the later 23 sessions. Before fees it lost 3.16%, compared with a 1.16% loss at the same average exposure. That comparison uses the realised holding period in hindsight.
 
-[Inspect all 23 trading sessions](https://heronlantern-pua.github.io/AtmosQuant/#etf?case=calm&lang=en) · [Model results](docs/benchmarks.csv) · [Timing, data and contributions](docs/METHODS.md) · [Original one-page ETF report, 17 Dec](docs/AtmosQuant_Project_Summary.pdf)
+[Inspect all 23 trading sessions](https://heronlantern-pua.github.io/AtmosQuant/#etf?case=calm&lang=en) · [Model results](docs/benchmarks.csv) · [Timing, data and contributions](docs/METHODS.md) · [Archived ETF report, 17 December 2026](https://github.com/heronlantern-pua/AtmosQuant/blob/b11f1982c18c666cfc527f78b2a7b2c599f37bfc/docs/AtmosQuant_Project_Summary.pdf)
 
 ## Reproduce the results
 
