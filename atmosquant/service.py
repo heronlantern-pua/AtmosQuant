@@ -18,7 +18,7 @@ from .store import Store
 
 PANELS = {"original": PANEL, "dec17": ROOT / "data" / "shenzhen_1217.csv"}
 PAGES = "https://heronlantern-pua.github.io"
-ASSETS = {"hub/service.js", "hub/service.css", "demo/engine.js", "demo/quant.js",
+ASSETS = {"hub/publications.js", "hub/service.js", "hub/service.css", "demo/engine.js", "demo/quant.js",
           "demo/panels.js", "hub/model.js", "hub/inputs.js"}
 
 
