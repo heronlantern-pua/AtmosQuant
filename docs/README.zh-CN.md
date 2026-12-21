@@ -1,5 +1,13 @@
 # 天象量化 AtmosQuant
 
+## 气象数据怎样用于金融决策
+
+[一页英文项目摘要（PDF）](AtmosQuant_Project_Summary.pdf) · [查看中文原图](research-map-zh.png) · [English diagram](research-map-en.png)
+
+![研究逻辑图。气温、风速和太阳辐射分别用于三只 ETF 的收益预测检验，以及用电移峰的购电成本与碳排放压力测试。](research-map-zh.png)
+
+两条路径分别从上往下读。左侧用深圳历史天气和 ETF 价格检验预测误差，右侧用同一组模拟天气情景比较两种用电计划。两项研究共用气象变量，购电模型独立计算供需缺口，不使用 ETF 预测信号。
+
 ## 多 ETF 与机器学习对照
 
 [交互结果](https://heronlantern-pua.github.io/AtmosQuant/docs/comparison.html) · [方法与复跑命令](COMPARISON.md) · [Python 实现](../atmosquant/multifund.py) · [九组汇总](comparison.csv) · [逐月误差](comparison-months.csv) · [数据库验证](../tests/database.mjs)

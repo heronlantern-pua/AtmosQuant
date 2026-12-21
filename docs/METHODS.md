@@ -73,7 +73,7 @@ The full-exposure benchmark compounds all daily ETF returns. A second portfolio 
 
 I worked on the mini program’s pages, weather curves and interactive charts. I connected heatmap selections to matching dates and sample sizes, aligned weather observations with trading sessions and helped model and backtest the ETF. I also worked on the carbon purchase calculator and its alert display. Comparing forecast errors with individual trading decisions showed me why an interface should expose the assumptions behind its summary metrics.
 
-The public replication, integration with the power model, tests and documentation were developed with AI assistance. The [17 December report](AtmosQuant_Project_Summary.pdf) predates the paired regressions above.
+The public replication, integration with the power model, tests and documentation were developed with AI assistance. The [archived 17 December report](https://github.com/heronlantern-pua/AtmosQuant/blob/b11f1982c18c666cfc527f78b2a7b2c599f37bfc/docs/AtmosQuant_Project_Summary.pdf) predates the paired regressions above. The [current one-page summary](AtmosQuant_Project_Summary.pdf) maps both the ETF and power studies.
 
 A stronger test would use weather releases archived at decision time and weight operating sites by the fund’s holdings. Freeze the model and threshold before collecting a longer, non-overlapping set of observations. The current comparison cannot identify a causal effect of weather.
 
