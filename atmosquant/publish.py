@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 from datetime import datetime
+from functools import partial
 from http.client import HTTPConnection
 from importlib.metadata import version
 import json
@@ -10,10 +11,12 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 from threading import Thread
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 
-from .forecast import CITIES, UTC, delivery, iso
+from .forecast import CITIES, UTC, collect, delivery, download, iso
 from .service import PANELS, create_app
 from .store import Store
 
@@ -21,6 +24,22 @@ PLANS = ("original", "shifted")
 CASES = ("base", "heat", "calm", "cloud", "joint")
 SUMMARY = ("net", "buy_hold", "max_drawdown", "test", "fee_bp")
 PROVENANCE = "Open-Meteo and MET Norway. Hourly alignment and derived statistics. CC BY 4.0."
+
+
+def scheduled_fetch(url, modified):
+    """Retry a transient network failure once, only on the scheduled runner."""
+    try:
+        return download(url, modified, timeout=15)
+    except HTTPError as exc:
+        if exc.code not in (502, 503, 504) or (exc.headers and exc.headers.get("Retry-After")):
+            raise
+    except URLError as exc:
+        if not isinstance(exc.reason, (TimeoutError, ConnectionError)):
+            raise
+    except (TimeoutError, ConnectionError):
+        pass
+    sleep(2)
+    return download(url, modified, timeout=15)
 
 
 class QuietHandler(WSGIRequestHandler):
@@ -159,7 +178,7 @@ def main():
     if args.out.exists() and any(args.out.iterdir()):
         parser.error("Choose an empty output directory to avoid mixing releases")
     with TemporaryDirectory() as folder:
-        store = Store(Path(folder) / "build.sqlite3")
+        store = Store(Path(folder) / "build.sqlite3", partial(collect, fetch=scheduled_fetch))
         with local_api(store) as client:
             report = build(client, args.out, datetime.now(UTC))
     write_json(args.summary, report["cities"])

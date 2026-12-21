@@ -55,12 +55,12 @@ def endpoints(city):
     }
 
 
-def download(url, modified):
+def download(url, modified, *, timeout=7):
     headers = {"User-Agent": AGENT, "Accept": "application/json"}
     if modified:
         headers["If-Modified-Since"] = modified
     try:
-        with build_opener(NoRedirect()).open(Request(url, headers=headers), timeout=7) as res:
+        with build_opener(NoRedirect()).open(Request(url, headers=headers), timeout=timeout) as res:
             raw = res.read(MAX_BYTES + 1)
             if len(raw) > MAX_BYTES or res.status != 200:
                 raise ValueError("Unexpected provider response")
