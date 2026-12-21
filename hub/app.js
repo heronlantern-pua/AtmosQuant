@@ -140,6 +140,10 @@ function hourInfo(){
   $('heroTemp').innerHTML=fmt(r.temp_c,1)+'<sup>°C</sup><small>'+hrs[hour]+' · UTC+8</small>';
   el.innerHTML='<span>'+icon('wind')+t('80 米风速 ','80 m wind ')+fmt(r.wind_ms,1)+' m/s</span><span>'+icon('sun')+t('辐照 ','GHI ')+fmt(r.ghi_wm2)+' W/m²</span>';
 }
+function studyResults(){
+  return link('docs/results.html?lang='+t('zh','en')+
+    (['risk','esg','brief'].includes(view)?'#power':'#etf'),t('研究结果','Research results'));
+}
 function historicalLink(power=false){
   const destination=power ? riskURL+'history.html' : 'history.html';
   const title=power?t('1,461 天电力回测','1,461-day power replay'):t('946 日样本外研究','946-session ETF study');
@@ -157,7 +161,7 @@ function weatherPage(){
   '<section class="panel sep"><div class="row flow"><div class="flex"><h2>'+t('24 小时天气','24-hour weather')+'</h2><span class="muted">'+unit+'</span></div>'+chips('metric',Object.keys(m).map(k=>[k,m[k][0]]),metric)+'</div>'+
   chart('metChart',[{values:a,label,color}],hrs,unit,true,186)+
   '<div class="row under"><div class="group"><span class="dot"></span>'+label+' · '+t('峰值 ','Max ')+fmt(a[p],metric==='ghi_wm2'?0:1)+' '+unit+' · '+hrs[p]+'<span> / </span>'+expr(key)+'</div>'+download('wxCsv',t('逐小时数据','Hourly CSV'))+'</div></section>'+
-  '<div class="row sectionname"><h2>'+t('从天气到金融决策','From weather to financial decisions')+'</h2>'+'<div class="group">'+historicalLink()+historicalLink(true)+'</div>'+'</div><div class="grid3">'+
+  '<div class="row sectionname"><h2>'+t('从天气到金融决策','From weather to financial decisions')+'</h2>'+'<div class="group">'+studyResults()+historicalLink()+historicalLink(true)+'</div>'+'</div><div class="grid3">'+
   entry('risk',t('电力采购风险','Procurement risk'),cash(r.cost.es95),weatherCase(key)+' · '+t('最贵 5% 模拟日的平均成本','Mean of costliest 5% of days'))+
   entry('esg',t('碳预算与 ESG','Carbon & ESG'),fmt(r.c.carbon.p95,2)+' tCO₂e',weatherCase(key)+' · '+t('补电排放第 95 百分位','P95 of purchased-power emissions'))+
   entry('etf',t('新能源 ETF 研究','Clean energy ETF'),h.count+' / '+h.ledger.length+t(' 日',' days'),t('深圳历史样本 · 符合筛选条件的测试日','Shenzhen · matching historical test days'))+'</div>'+
@@ -368,7 +372,7 @@ function render(){
   $('page').innerHTML=({weather:weatherPage,risk:energyPage,esg:carbonPage,etf:etfPage,brief:briefing})[view]();
   $('foot').innerHTML='<div><b>AtmosQuant</b> · '+t('气象与金融研究','Weather & finance research')+'<br>'+
     (src==='forecast'&&view!=='etf'?link('https://open-meteo.com/','Weather by Open-Meteo')+(publication?' · '+link('https://api.met.no/','MET Norway'):'')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+t('小时对齐后使用','Hourly alignment')+' '+stamp:t('仅供研究与人工复核','Research and human review only'))+'</div><div class="group">'+
-    link('service.html?lang='+t('zh','en'),t('双源预报与风控','Forecast & risk'))+link('https://btbuweather.com/',t('原天气网站','Weather site'))+link(parentURL,t('主仓库','Main repo'))+link(parentURL+'-Risk',t('风控仓库','Risk repo'))+riskJump()+link(parentURL+'/blob/main/INTEGRATION.md',t('使用说明','Guide'))+'</div>';
+    studyResults()+link('service.html?lang='+t('zh','en'),t('双源预报与风控','Forecast & risk'))+link('https://btbuweather.com/',t('原天气网站','Weather site'))+link(parentURL,t('主仓库','Main repo'))+link(parentURL+'-Risk',t('风控仓库','Risk repo'))+riskJump()+link(parentURL+'/blob/main/INTEGRATION.md',t('使用说明','Guide'))+'</div>';
   if(['etf','risk','esg','brief'].includes(view)){
     const power=view!=='etf';
     const intro=power?t('丹麦西部 · 历史电价、风光出力与电网排放','West Denmark · Historical prices, renewables and grid emissions'):
