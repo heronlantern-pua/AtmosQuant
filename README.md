@@ -8,6 +8,8 @@
 
 Choose one of six cities and select **Load forecast**. The chart compares hourly temperature forecasts from Open-Meteo and MET Norway. The simulation uses that delivery day to estimate power costs and grid emissions. Switch the load schedule or cap to see which limit binds. The ETF card replays archived Shenzhen sessions independently. The weather input is a forecast and all commercial terms in this exercise are illustrative.
 
+**Where Flask runs.** [GitHub Actions](.github/workflows/weather.yml) starts the Python app on its own runner. [The publisher](atmosquant/publish.py) requests its weather, SQLite audit, risk and ETF endpoints over HTTP. Pages serves the resulting files alongside the website. [Check the latest build time and provider coverage](https://heronlantern-pua.github.io/AtmosQuant/published/v1/index.json). The public page reports which values came from the scheduled Flask run. **Refresh directly** requests newer forecasts from the providers and calculates in the browser.
+
 For the combined Python service, run `python -m pip install -r requirements-api.txt` and `python -m atmosquant.service`. Open [the local console](http://127.0.0.1:8080/). The [risk package](https://github.com/heronlantern-pua/AtmosQuant-Risk) is pinned to a reviewed commit. The browser retains its own calculation path during outages.
 
 The first version of this project asked whether Shenzhen weather could help time a clean energy ETF. The model got 15 of 22 directions right. Predicting a decline every day did just as well. Extending the sample gave a more useful answer.

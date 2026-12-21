@@ -2,6 +2,22 @@
 
 [中文操作说明](#中文操作说明) · [Open the console](https://heronlantern-pua.github.io/AtmosQuant/service.html?lang=en) · [Risk engine](https://github.com/heronlantern-pua/AtmosQuant-Risk) · [Coverage checks](https://github.com/heronlantern-pua/AtmosQuant/actions/workflows/weather.yml)
 
+## What powers the public site
+
+[Build record](https://heronlantern-pua.github.io/AtmosQuant/published/v1/index.json) · [Shenzhen forecast and scenarios](https://heronlantern-pua.github.io/AtmosQuant/published/v1/shenzhen.json) · [ETF summaries](https://heronlantern-pua.github.io/AtmosQuant/published/v1/etf.json)
+
+The main site and the console read the same release. A [workflow](.github/workflows/weather.yml) starts the actual Flask application on a loopback port in the runner. The [publisher](atmosquant/publish.py) sends HTTP GETs to the routes below and checks their responses. It joins each forecast to its matching risk table and SQLite audit before Pages publishes the complete directory. The runner exits after the build. Visitors retrieve same-origin JSON. No hosted Flask process, account registration or application key is needed to view it.
+
+| Page | Flask results | Browser calculations |
+| --- | --- | --- |
+| Main weather and power dashboard | Tomorrow's hourly inputs and selected cost and emissions at 1,000 paths | Hourly charts, further analysis, custom limits, 10,000 paths and local CSVs |
+| Forecast console | Each complete city, both plans, five cases, caps from 0 to 24 MW and the synthetic example | Direct refresh and fallback when results are missing |
+| Console ETF card | Two frozen Shenzhen panels at every integer fee from 0 to 100 bp | Same archived calculation if a file cannot load |
+
+Each file carries its schema and production time. The index also lists the workflow run, code revision, request counts and city coverage. A full run requests 6 forecasts, 6 SQL summaries, 1,750 scenario rows, 202 backtests and one health check. Individual ETF ledgers, private inputs and the temporary SQLite file stay outside the publication.
+
+The reader rejects incomplete or mismatched days, forecasts older than six hours and invalid energy inputs. It then tries the original direct weather path. **Refresh directly** bypasses the published forecast. The corporate assumptions remain synthetic. Unavailable weather never becomes an unlabeled synthetic day.
+
 ## Run both modules
 
 Use a clean Python 3.12 environment in the AtmosQuant repository. The integration requirements fetch a pinned public revision of AtmosQuant-Risk, including its example schedules. No exchange credentials or provider API keys are used.
@@ -49,9 +65,9 @@ sqlite3 results/weather.sqlite3 'SELECT * FROM forecast_audit ORDER BY fetched_a
 
 - `AQ_DB` overrides `results/weather.sqlite3`. A capture and its hourly rows commit together. Successful writes prune captures older than 14 days. A per-city lock coalesces simultaneous requests. Deploy one Waitress process per database.
 - Reads reuse captures for an hour. With both services unavailable, the API can return the same delivery date for up to six hours from collection with `stale=true`. A failed refresh enters a two-minute cooldown. There is no cross-date carry. Use `AQ_REFRESH=1` for hourly refresh while the process runs.
-- [GitHub Actions](.github/workflows/weather.yml) independently checks six cities every three hours and on manual dispatch. It writes temporary SQLite and retains aggregate JSON for 14 days. It neither writes to the repository nor populates a sleeping web instance. A run fails when no city has complete fresh risk inputs. Inspect individual coverage for partial failures.
-- [Render deployment](https://render.com/deploy?repo=https://github.com/heronlantern-pua/AtmosQuant) uses [one free web service](render.yaml). Verify `/healthz`, then both forecast and risk endpoints. A free instance can sleep and lose local SQL history on restart or deployment. For archival work run the collector on durable local storage.
-- The same console runs from Flask or GitHub Pages. Pages uses a verified HTTPS origin in `service.html`'s `data-api` when configured. With an empty origin, it runs the browser engine directly. Each panel labels its actual calculation path. Direct weather access requires clicking **Load forecast**. Failed retrieval leaves the previous dated view visible with a warning. The original pages do not depend on Flask.
+- GitHub Actions builds on pushes to main, manual dispatch and an approximately three-hour schedule at 00:11, 03:11 and so on in UTC+08. A scheduled start may be delayed. After midnight, the previous delivery day is rejected even if it was recently collected.
+- Only the deployment job can publish Pages. The build has read-only repository access. The workflow does not commit generated data to the repository. On test failure or zero complete cities, the previous successful site remains available. Aggregate coverage artifacts last 14 days.
+- Run `python -m atmosquant.publish` from a clean checkout to reproduce the JSON under `results/pages/published/v1/`. Choose an empty directory with `--out` for another run. Live interactive REST queries are available when running `python -m atmosquant.service` locally. Public Pages serves files only.
 
 ## 中文操作说明
 
@@ -63,4 +79,6 @@ sqlite3 results/weather.sqlite3 'SELECT * FROM forecast_audit ORDER BY fetched_a
 
 ETF 模块单独使用深圳 57 或 59 个交易日的存档数据重算。可调整单边交易成本。长期研究另见 [946 个样本外交易日](https://heronlantern-pua.github.io/AtmosQuant/history.html)。两项研究都不会用明天的预报改写过去的收益。
 
-按文首命令启动 Flask 后访问本机 8080 端口。`/api/v1/history` 查询 SQLite 存档。免费云主机重启时可能清空本机记录，定时检查只保存汇总。网页标明每次计算是在 Flask 还是浏览器内完成。原天气网站与两个 GitHub Pages 的旧入口继续独立运行。
+按文首命令启动 Flask 后访问本机 8080 端口。`/api/v1/history` 查询 SQLite 存档。本地数据库和线上每次发布的临时数据库互相独立。
+
+线上通过 GitHub Actions 约每三小时运行一次 Flask，读取气象、风控和回测接口，核对 SQLite 记录后与网页一起发布。打开[发布记录](https://heronlantern-pua.github.io/AtmosQuant/published/v1/index.json)可查看运行时间、来源覆盖率及调用次数。主站选择城市并获取明日预报，或在双源页切换情景、容量和交易费率，即可查看这次发布的结果。标有“Flask · 定时生成”的结果来自该批次。选择“直连刷新”时浏览器直接获取预报并重算。超过六小时、已跨日或数据缺失时，网页也会尝试原有路径。导入的 CSV 始终只在浏览器中处理。
